@@ -225,19 +225,28 @@
     });
   }
 
+  function getRestaurantMapUrl(r) {
+    if (r.mapUrl) return r.mapUrl;
+    if (r.name && r.name.includes("오기야")) {
+      return "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2yZiGaKnRjURQoVM00cg7Iw";
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.name || "") + " 벳푸")}`;
+  }
+
   function renderScheduleRow(item, dayTagLabel = "") {
     const restHtml = item.restaurants && item.restaurants.length ? `
       <div class="restaurants-section">
-        <div class="restaurants-heading">🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")}</div>
+        <div class="restaurants-heading">🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")} · 클릭 시 구글 지도 이동</div>
         <div class="restaurants-grid">
           ${item.restaurants.map(r => {
+            const mapUrl = getRestaurantMapUrl(r);
             const badgeCls = r.badge.includes("필수")
               ? "badge-required"
               : r.badge.includes("권장") || r.badge.includes("부분")
                 ? "badge-recommended"
                 : "badge-walkin";
             return `
-              <div class="rest-card">
+              <div class="rest-card" data-map-url="${escapeHtml(mapUrl)}" role="link" tabindex="0" title="${escapeHtml(r.name)} — 구글 지도 열기">
                 <div class="rest-top">
                   <span class="rest-name">${escapeHtml(r.name)}</span>
                   <span class="rest-badge ${badgeCls}">${escapeHtml(r.badge)}</span>
@@ -250,11 +259,9 @@
                   </div>
                 ` : ""}
                 ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
-                ${r.mapUrl ? `
-                  <div class="rest-map-btn">
-                    <a href="${r.mapUrl}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
-                  </div>
-                ` : ""}
+                <div class="rest-map-btn">
+                  <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
+                </div>
               </div>
             `;
           }).join("")}
@@ -593,6 +600,21 @@
       btn.addEventListener("click", () => {
         state.checklistFilter = btn.dataset.chkFilter;
         render();
+      });
+    });
+
+    main.querySelectorAll(".rest-card[data-map-url]").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        const url = card.dataset.mapUrl;
+        if (url) window.open(url, "_blank", "noopener,noreferrer");
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const url = card.dataset.mapUrl;
+          if (url) window.open(url, "_blank", "noopener,noreferrer");
+        }
       });
     });
 

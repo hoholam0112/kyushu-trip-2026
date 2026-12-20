@@ -793,6 +793,18 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.rest-card:hover {
+  border-color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.rest-card:hover .rest-name {
+  color: var(--teal);
 }
 
 .rest-top {
