@@ -1,0 +1,19 @@
+{
+  "name": "규슈 2026 여행 포켓 가이드",
+  "short_name": "규슈 2026",
+  "description": "벳푸·유후인·다자이후·후쿠오카 4박 5일 가족 여행 오프라인 가이드",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#111111",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

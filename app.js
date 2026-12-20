@@ -1124,6 +1124,11 @@
     if (!appInitialized) {
       appInitialized = true;
 
+      const topbarContactsBtn = document.getElementById("topbarContactsBtn");
+      if (topbarContactsBtn) {
+        topbarContactsBtn.addEventListener("click", openContactsSheet);
+      }
+
       document.getElementById("themeToggle").addEventListener("click", () => {
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(next);
@@ -1207,8 +1212,39 @@
     render();
   }
 
+  function initOfflinePWA() {
+    const banner = document.getElementById("offlineBanner");
+    const readyBadge = document.getElementById("offlineReadyBadge");
+
+    const syncOnlineStatus = () => {
+      if (!banner) return;
+      banner.classList.toggle("hidden", navigator.onLine);
+    };
+
+    window.addEventListener("online", () => {
+      syncOnlineStatus();
+      showToast("인터넷에 다시 연결되었습니다.");
+    });
+    window.addEventListener("offline", () => {
+      syncOnlineStatus();
+      showToast("오프라인 모드: 저장된 일정으로 계속 볼 수 있습니다.");
+    });
+    syncOnlineStatus();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then(() => {
+        return navigator.serviceWorker.ready;
+      }).then(() => {
+        if (readyBadge) readyBadge.classList.remove("hidden");
+      }).catch(() => {
+        // Ignore registration errors on non-HTTPS local file previews
+      });
+    }
+  }
+
   async function initGate() {
     initTheme();
+    initOfflinePWA();
 
     const form = document.getElementById("unlockForm");
     const input = document.getElementById("passwordInput");

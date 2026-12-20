@@ -376,6 +376,31 @@ button {
   height: 16px;
 }
 
+.offline-banner {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.offline-banner-inner {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+.offline-ready-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
 /* ============================================================
    Masthead (D-1 Bold 2px Bottom Rule)
    ============================================================ */
