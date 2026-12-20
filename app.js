@@ -311,6 +311,168 @@
     return "";
   }
 
+  function getSpotPhotos(item) {
+    const t = item.title || "";
+    if (t.includes("간나와 지옥순례")) {
+      return [
+        {
+          caption: "우미지고쿠 (코발트빛 열탕)",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Beppu_Umi-jigoku04n4272.jpg/960px-Beppu_Umi-jigoku04n4272.jpg",
+          mapUrl: gmapSearch("海地獄 別府")
+        },
+        {
+          caption: "벳푸 온천가 증기 풍경",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Beppu_City.jpg/960px-Beppu_City.jpg",
+          mapUrl: gmapSearch("鉄輪温泉 別府")
+        }
+      ];
+    }
+    if (t.includes("긴린코 호수")) {
+      return [
+        {
+          caption: "긴린코 호수 (金鱗湖)",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Lake_Kinrin_in_Yufuin%2C_Oita_-_Aug_24%2C_2018_%281%29.jpg/960px-Lake_Kinrin_in_Yufuin%2C_Oita_-_Aug_24%2C_2018_%281%29.jpg",
+          mapUrl: gmapSearch("金鱗湖 由布院")
+        }
+      ];
+    }
+    if (t.includes("유노쓰보 거리")) {
+      return [
+        {
+          caption: "유후인 온천 & 유후다케 전망",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Yufuin_Onsen_-Mus%C5%8Den_02.jpg/960px-Yufuin_Onsen_-Mus%C5%8Den_02.jpg",
+          mapUrl: gmapSearch("湯の坪街道 由布院")
+        }
+      ];
+    }
+    if (t.includes("다자이후 텐만구")) {
+      return [
+        {
+          caption: "다자이후 텐만구 본전",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/20100719_Dazaifu_Tenmangu_Shrine_3328.jpg/960px-20100719_Dazaifu_Tenmangu_Shrine_3328.jpg",
+          mapUrl: gmapSearch("太宰府天満宮")
+        },
+        {
+          caption: "쿠마 겐고 스타벅스 다자이후",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Dazaifu-sutaba.JPG/960px-Dazaifu-sutaba.JPG",
+          mapUrl: gmapSearch("スターバックス コーヒー 太宰府天満宮表参道店")
+        }
+      ];
+    }
+    if (t.includes("하카타역 일루미네이션")) {
+      return [
+        {
+          caption: "하카타역 겨울 일루미네이션",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Fukuoka-hakata-station-winter-illumination-2018.jpg/960px-Fukuoka-hakata-station-winter-illumination-2018.jpg",
+          mapUrl: gmapSearch("JR博多駅前広場")
+        }
+      ];
+    }
+    if (t.includes("구시다 신사")) {
+      return [
+        {
+          caption: "구시다 신사 (櫛田神社)",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kushidajinjafukuoka01.jpg/960px-Kushidajinjafukuoka01.jpg",
+          mapUrl: gmapSearch("櫛田神社 福岡")
+        }
+      ];
+    }
+    if (t.includes("캐널시티 분수쇼")) {
+      return [
+        {
+          caption: "캐널시티 하카타",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Canal_City_HAKATA_%2C_%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A_-_panoramio.jpg/960px-Canal_City_HAKATA_%2C_%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A_-_panoramio.jpg",
+          mapUrl: gmapSearch("キャナルシティ博多")
+        }
+      ];
+    }
+    if (t.includes("텐진 지하상가")) {
+      return [
+        {
+          caption: "텐진 지하상가 (天神地下街)",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Tenjin-underground-mall.jpg/960px-Tenjin-underground-mall.jpg",
+          mapUrl: gmapSearch("天神地下街 福岡")
+        }
+      ];
+    }
+    if (t.includes("오호리 공원")) {
+      return [
+        {
+          caption: "오호리 공원 (大濠公園)",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92_%283359545709%29.jpg/960px-%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92_%283359545709%29.jpg",
+          mapUrl: gmapSearch("大濠公園 福岡")
+        }
+      ];
+    }
+    if (t.includes("후쿠오카 타워")) {
+      return [
+        {
+          caption: "후쿠오카 타워 (福岡タワー)",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Fukuoka_Tower_2010-01-18.jpg/960px-Fukuoka_Tower_2010-01-18.jpg",
+          mapUrl: gmapSearch("福岡タワー")
+        }
+      ];
+    }
+    if (t.includes("모모치하마 해변")) {
+      return [
+        {
+          caption: "시사이드 모모치 해변공원",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Seaside_Momochi_Seaside_Park_Jigy%C5%8Dhama_Ch%C5%AB%C5%8D-ku_Momochihama_Sawara-ku_Fukuoka_City_20221225.jpg/960px-Seaside_Momochi_Seaside_Park_Jigy%C5%8Dhama_Ch%C5%AB%C5%8D-ku_Momochihama_Sawara-ku_Fukuoka_City_20221225.jpg",
+          mapUrl: gmapSearch("シーサイドももち海浜公園")
+        }
+      ];
+    }
+    if (t.includes("나카스 히카리노")) {
+      return [
+        {
+          caption: "나카스 강변 야경",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Nakasu02.jpg/960px-Nakasu02.jpg",
+          mapUrl: gmapSearch("中洲川端 福岡")
+        }
+      ];
+    }
+    return [];
+  }
+
+  function openPhotoLightbox(url, caption, mapUrl) {
+    let lb = document.getElementById("photoLightbox");
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.id = "photoLightbox";
+      lb.className = "lightbox";
+      lb.innerHTML = `
+        <div class="lightbox-dialog" role="dialog" aria-modal="true">
+          <button type="button" class="lightbox-close" aria-label="닫기">&times;</button>
+          <img class="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+          <div class="lightbox-footer">
+            <span class="lightbox-caption"></span>
+            <a class="cta-link lightbox-map" href="#" target="_blank" rel="noopener noreferrer">📍 구글 지도 열기 ↗</a>
+          </div>
+        </div>
+      `;
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb || e.target.closest(".lightbox-close")) {
+          lb.classList.remove("open");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lb.classList.remove("open");
+      });
+      document.body.appendChild(lb);
+    }
+    lb.querySelector(".lightbox-img").src = url;
+    lb.querySelector(".lightbox-img").alt = caption;
+    lb.querySelector(".lightbox-caption").textContent = caption;
+    const mapA = lb.querySelector(".lightbox-map");
+    if (mapUrl) {
+      mapA.href = mapUrl;
+      mapA.classList.remove("hidden");
+    } else {
+      mapA.classList.add("hidden");
+    }
+    lb.classList.add("open");
+  }
+
   function getRestaurantMapUrl(r) {
     if (r.mapUrl) return r.mapUrl;
     if (r.name && r.name.includes("오기야")) {
@@ -387,6 +549,18 @@
       </ul>
     ` : "";
 
+    const spotPhotos = getSpotPhotos(item);
+    const photosHtml = spotPhotos.length ? `
+      <div class="spot-photos ${spotPhotos.length === 1 ? "single" : ""}">
+        ${spotPhotos.map(p => `
+          <figure class="spot-photo-card" data-photo-url="${escapeHtml(p.url)}" data-photo-caption="${escapeHtml(p.caption)}" data-photo-map="${escapeHtml(p.mapUrl || "")}" tabindex="0" role="button" title="${escapeHtml(p.caption)} 크게 보기">
+            <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.spot-photo-card').style.display='none'" />
+            <figcaption>${escapeHtml(p.caption)}</figcaption>
+          </figure>
+        `).join("")}
+      </div>
+    ` : "";
+
     return `
       <article class="schedule-row">
         <div class="row-left">
@@ -402,6 +576,7 @@
 
         <div class="row-body">
           <h3 class="row-title">${escapeHtml(item.title)}</h3>
+          ${photosHtml}
           ${item.transit ? `<p class="row-transit">${linkifyPhones(item.transit)}</p>` : ""}
           ${item.cost && item.cost !== "-" ? `
             <div class="tag-row">
@@ -703,6 +878,17 @@
       btn.addEventListener("click", () => {
         state.checklistFilter = btn.dataset.chkFilter;
         render();
+      });
+    });
+
+    main.querySelectorAll(".spot-photo-card[data-photo-url]").forEach(fig => {
+      const open = () => openPhotoLightbox(fig.dataset.photoUrl, fig.dataset.photoCaption, fig.dataset.photoMap);
+      fig.addEventListener("click", open);
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
       });
     });
 

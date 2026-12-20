@@ -792,6 +792,122 @@ button {
 }
 
 /* ============================================================
+   Landmark Spot Photo Strip & Lightbox
+   ============================================================ */
+.spot-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.spot-photos.single {
+  grid-template-columns: minmax(0, 420px);
+}
+
+.spot-photo-card {
+  margin: 0;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  aspect-ratio: 16 / 10;
+  cursor: zoom-in;
+}
+
+.spot-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.spot-photo-card:hover img {
+  transform: scale(1.04);
+}
+
+.spot-photo-card figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 10px 7px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  background: var(--inner);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.65);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  background: #111111;
+}
+
+.lightbox-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.lightbox-caption {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* ============================================================
    Restaurant Candidate Inner White Cards
    ============================================================ */
 .restaurants-section {
