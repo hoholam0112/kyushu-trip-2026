@@ -1190,6 +1190,40 @@ button {
   color: var(--text-secondary);
 }
 
+.rest-wait {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  margin: 2px 0;
+}
+
+.rest-wait strong {
+  font-weight: 800;
+}
+
+.rest-wait span {
+  opacity: 0.9;
+}
+
+.rest-wait.wait-low {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.rest-wait.wait-mid {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.rest-wait.wait-high {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
 .rest-meta {
   font-size: 0.76rem;
   color: var(--text-muted);

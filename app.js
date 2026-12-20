@@ -755,6 +755,31 @@
     lb.classList.add("open");
   }
 
+  function getRestaurantWaitInfo(name = "") {
+    if (name.includes("이토 쇼텐")) return { level: "mid", time: "예상 웨이팅 30분~1시간", tip: "좌석 적음 · 17:30 오픈 직후 추천" };
+    if (name.includes("오기야")) return { level: "low", time: "예약 시 대기 없음", tip: "주말 워크인 만석 위험 · 전화 예약 권장" };
+    if (name.includes("지고쿠무시코보")) return { level: "high", time: "주말 1시간+ (번호표)", tip: "18:00 L.O. 주의 · 16~17시 전 접수 추천" };
+    if (name.includes("유후마부시 신 긴린코")) return { level: "high", time: "12시 피크 1시간~1.5시간+", tip: "10:00~10:30 사전 접수 또는 13:30 이후 추천" };
+    if (name.includes("이즈미소바")) return { level: "mid", time: "12시 피크 30분~1시간", tip: "면 요리라 회전 빠른 편 · 11시/13:30 이후 유리" };
+    if (name.includes("유후마부시 신 역전")) return { level: "high", time: "12시 피크 1시간~1.5시간+", tip: "역 앞이라 조기 마감 잦음 · 본점 대기 비교" };
+    if (name.includes("야키토리 쇼")) return { level: "low", time: "예약 시 대기 없음", tip: "주말 저녁 만석 대비 전화 예약 권장" };
+    if (name.includes("나미만")) return { level: "mid", time: "13시대 20~40분", tip: "13:30 이후 대기 감소 · 재료 소진 유의" };
+    if (name.includes("사이후우동")) return { level: "low", time: "13시대 15~30분", tip: "점심 피크 직후라 비교적 수월 · 회전 빠름" };
+    if (name.includes("키와미야")) return { level: "high", time: "13시대 1시간~1.5시간", tip: "돌판 구이라 회전 느림 · 14시 이후 완화" };
+    if (name.includes("마에다야 하카타점")) return { level: "high", time: "19시 워크인 40분~1시간+", tip: "연말 피크 · 온라인 사전 예약 필수" };
+    if (name.includes("오오야마")) return { level: "mid", time: "19시 워크인 40~50분+", tip: "하카타역 직결 혼잡 · 사전 예약 권장" };
+    if (name.includes("하나미도리")) return { level: "mid", time: "19시 워크인 만석 잦음", tip: "예약 비중 높음 · 온라인 사전 예약 권장" };
+    if (name.includes("이치란 캐널시티")) return { level: "mid", time: "11:30 기준 30~50분", tip: "12시 정각 전 방문 유리 · 회전 빠름" };
+    if (name.includes("효탄 스시")) return { level: "mid", time: "11:30 기준 30분~1시간", tip: "오픈 직후 줄 형성 · 11시 오픈런 추천" };
+    if (name.includes("멘타이쥬")) return { level: "high", time: "11:30 기준 1시간~1.5시간+", tip: "점심 최장 대기 · 15시 전후 또는 웹예약" };
+    if (name.includes("이치란 본사")) return { level: "high", time: "19:30 피크 40분~1시간 20분", tip: "회전 빠르나 저녁·야식 피크 줄 김" };
+    if (name.includes("마에다야 총본점")) return { level: "high", time: "19:30 워크인 1시간+", tip: "연말 저녁 피크 · 온라인 사전 예약 필수" };
+    if (name.includes("탄야 하카타")) return { level: "low", time: "10:15 기준 10~20분 (여유)", tip: "아침 피크(7:30~8:30) 이후라 수월 · 아침정식 10시 마감" };
+    if (name.includes("코짱 라멘") && name.includes("국내선")) return { level: "low", time: "10~11시대 10~20분", tip: "점심 러시 전 여유 · 회전 빠름" };
+    if (name.includes("코짱 라멘") && name.includes("국제선")) return { level: "low", time: "출국장 15~25분", tip: "출국 러시 따라 변동 · 회전 빠름" };
+    return null;
+  }
+
   function getRestaurantMapUrl(r) {
     if (r.mapUrl) return r.mapUrl;
     if (r.name && r.name.includes("오기야")) {
@@ -770,6 +795,7 @@
       <div class="restaurants-grid">
         ${item.restaurants.map(r => {
           const mapUrl = getRestaurantMapUrl(r);
+          const waitInfo = getRestaurantWaitInfo(r.name);
           const badgeCls = r.badge.includes("필수")
             ? "badge-required"
             : r.badge.includes("권장") || r.badge.includes("부분")
@@ -782,6 +808,12 @@
                 <span class="rest-badge ${badgeCls}">${escapeHtml(r.badge)}</span>
               </div>
               <div class="rest-menu">${escapeHtml(r.menu)}</div>
+              ${waitInfo ? `
+                <div class="rest-wait wait-${waitInfo.level}">
+                  <strong>⏱ ${escapeHtml(waitInfo.time)}</strong>
+                  <span>${escapeHtml(waitInfo.tip)}</span>
+                </div>
+              ` : ""}
               ${(r.rating || r.location) ? `
                 <div class="rest-meta">
                   ${r.rating ? `<span class="rest-rating">★ ${escapeHtml(r.rating)}</span>` : ""}
