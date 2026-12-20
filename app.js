@@ -12,12 +12,24 @@
 
   let state = {
     activeTab: "day1",
+    lastDayTab: "day1",
     categoryFilter: "전체",
     checklistFilter: "전체",
     searchQuery: "",
+    accordionsExpanded: null, // null = auto (open on desktop, collapsed on mobile)
     checks: loadJSON(STORAGE_KEYS.checks, {}),
     fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "9.3") || 9.3
   };
+
+  function isMobileViewport() {
+    return window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+  }
+
+  function shouldExpandDetails(forceOpen = false) {
+    if (forceOpen) return true;
+    if (state.accordionsExpanded !== null) return state.accordionsExpanded;
+    return !isMobileViewport();
+  }
 
   function loadJSON(key, fallback) {
     try {
@@ -175,6 +187,81 @@
     const done = DATA.checklist.filter(item => state.checks[item.id]).length;
     const pill = document.getElementById("heroCheckPill");
     if (pill) pill.textContent = `체크 ${done}/${total}`;
+    const mobBadge = document.getElementById("mobCheckBadge");
+    if (mobBadge) mobBadge.textContent = `${done}/${total}`;
+  }
+
+  function updateMobileBottomNav() {
+    const nav = document.getElementById("mobileBottomNav");
+    if (!nav) return;
+    const activeKey = state.activeTab === "reservations"
+      ? "reservations"
+      : state.activeTab === "checklist"
+        ? "checklist"
+        : "itinerary";
+    nav.querySelectorAll("[data-mob-nav]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mobNav === activeKey);
+    });
+  }
+
+  function openContactsSheet() {
+    const sheet = document.getElementById("contactsSheet");
+    const body = document.getElementById("contactsSheetBody");
+    if (!sheet || !body) return;
+
+    const contacts = [
+      {
+        role: "숙소 1 · 벳푸",
+        name: "오니야마 호텔 (おにやまホテル)",
+        sub: "체크인 15:00~18:00 (18시 이후 지연 시 필수 연락) · 확정번호 20261126282200298",
+        phone: "+81-977-66-1121",
+        mapUrl: ONIYAMA_MAP_URL
+      },
+      {
+        role: "숙소 2 · 하카타",
+        name: "에어비앤비 운영사 (주식회사 구스쿠)",
+        sub: "영업 10:00~19:00 · 긴급 22:00까지 · 미노시마 3丁目22-42",
+        phone: "+81-92-753-6509",
+        mapUrl: AIRBNB_MAP_URL
+      },
+      {
+        role: "고속버스",
+        name: "고속버스 예약센터 (47910 / 47905편)",
+        sub: "12/26 47910편 취소 마감 12:21 · 항공 지연 시 연락",
+        phone: "092-734-2727"
+      },
+      {
+        role: "벳푸 식당",
+        name: "오기야 칸나와점 (야키토리)",
+        sub: "18:00~00:30 (화 휴무) · 전화 예약 권장",
+        phone: "+81-977-67-7722",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ2yZiGaKnRjURQoVM00cg7Iw"
+      }
+    ];
+
+    body.innerHTML = contacts.map(c => `
+      <div class="contact-item">
+        <div class="contact-top">
+          <span class="contact-name">${escapeHtml(c.name)}</span>
+          <span class="contact-role">${escapeHtml(c.role)}</span>
+        </div>
+        <div class="contact-sub">${escapeHtml(c.sub)}</div>
+        <div class="contact-actions">
+          <a class="cta-link" href="tel:${c.phone.replace(/[^+\d]/g, "")}">📞 ${escapeHtml(c.phone)} 전화</a>
+          ${c.mapUrl ? `<a class="map-pill-link" href="${escapeHtml(c.mapUrl)}" target="_blank" rel="noopener noreferrer">📍 지도 ↗</a>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
+  }
+
+  function closeContactsSheet() {
+    const sheet = document.getElementById("contactsSheet");
+    if (!sheet) return;
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
   }
 
   function renderTabs() {
@@ -212,6 +299,7 @@
     container.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.activeTab = btn.dataset.tab;
+        if (state.activeTab.startsWith("day")) state.lastDayTab = state.activeTab;
         state.categoryFilter = "전체";
         if (state.searchQuery) {
           state.searchQuery = "";
@@ -481,40 +569,46 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.name || "") + " 벳푸")}`;
   }
 
-  function renderScheduleRow(item, dayTagLabel = "") {
-    const restHtml = item.restaurants && item.restaurants.length ? `
-      <div class="restaurants-section">
-        <div class="restaurants-heading">🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")} · 클릭 시 구글 지도 이동</div>
-        <div class="restaurants-grid">
-          ${item.restaurants.map(r => {
-            const mapUrl = getRestaurantMapUrl(r);
-            const badgeCls = r.badge.includes("필수")
-              ? "badge-required"
-              : r.badge.includes("권장") || r.badge.includes("부분")
-                ? "badge-recommended"
-                : "badge-walkin";
-            return `
-              <div class="rest-card" data-map-url="${escapeHtml(mapUrl)}" role="link" tabindex="0" title="${escapeHtml(r.name)} — 구글 지도 열기">
-                <div class="rest-top">
-                  <span class="rest-name">${escapeHtml(r.name)}</span>
-                  <span class="rest-badge ${badgeCls}">${escapeHtml(r.badge)}</span>
-                </div>
-                <div class="rest-menu">${escapeHtml(r.menu)}</div>
-                ${(r.rating || r.location) ? `
-                  <div class="rest-meta">
-                    ${r.rating ? `<span class="rest-rating">★ ${escapeHtml(r.rating)}</span>` : ""}
-                    ${r.location ? `<span>${escapeHtml(r.location)}</span>` : ""}
-                  </div>
-                ` : ""}
-                ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
-                <div class="rest-map-btn">
-                  <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
-                </div>
+  function renderScheduleRow(item, dayTagLabel = "", forceExpand = false) {
+    const expandOpen = shouldExpandDetails(forceExpand);
+
+    const restCardsHtml = item.restaurants && item.restaurants.length ? `
+      <div class="restaurants-grid">
+        ${item.restaurants.map(r => {
+          const mapUrl = getRestaurantMapUrl(r);
+          const badgeCls = r.badge.includes("필수")
+            ? "badge-required"
+            : r.badge.includes("권장") || r.badge.includes("부분")
+              ? "badge-recommended"
+              : "badge-walkin";
+          return `
+            <div class="rest-card" data-map-url="${escapeHtml(mapUrl)}" role="link" tabindex="0" title="${escapeHtml(r.name)} — 구글 지도 열기">
+              <div class="rest-top">
+                <span class="rest-name">${escapeHtml(r.name)}</span>
+                <span class="rest-badge ${badgeCls}">${escapeHtml(r.badge)}</span>
               </div>
-            `;
-          }).join("")}
-        </div>
+              <div class="rest-menu">${escapeHtml(r.menu)}</div>
+              ${(r.rating || r.location) ? `
+                <div class="rest-meta">
+                  ${r.rating ? `<span class="rest-rating">★ ${escapeHtml(r.rating)}</span>` : ""}
+                  ${r.location ? `<span>${escapeHtml(r.location)}</span>` : ""}
+                </div>
+              ` : ""}
+              ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
+              <div class="rest-map-btn">
+                <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("")}
       </div>
+    ` : "";
+
+    const restHtml = item.restaurants && item.restaurants.length ? `
+      <details class="detail-accordion" ${expandOpen ? "open" : ""}>
+        <summary>🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")} (${item.restaurants.length}곳 · 지도 이동)</summary>
+        <div class="detail-accordion-body">${restCardsHtml}</div>
+      </details>
     ` : "";
 
     const existingLinks = item.links || [];
@@ -543,11 +637,23 @@
       </div>
     ` : "";
 
-    const tipsHtml = item.tips && item.tips.length ? `
-      <ul class="tips-list">
-        ${item.tips.map(t => `<li>${linkifyPhones(t)}</li>`).join("")}
-      </ul>
-    ` : "";
+    const tipsNeedFold = item.tips && (item.tips.length >= 2 || (item.tips[0] && item.tips[0].length > 90));
+    const tipsHtml = item.tips && item.tips.length ? (
+      tipsNeedFold ? `
+        <details class="detail-accordion" ${expandOpen ? "open" : ""}>
+          <summary>💡 상세 팁 · 볼거리 (${item.tips.length})</summary>
+          <div class="detail-accordion-body">
+            <ul class="tips-list" style="margin-top:0;">
+              ${item.tips.map(t => `<li>${linkifyPhones(t)}</li>`).join("")}
+            </ul>
+          </div>
+        </details>
+      ` : `
+        <ul class="tips-list">
+          ${item.tips.map(t => `<li>${linkifyPhones(t)}</li>`).join("")}
+        </ul>
+      `
+    ) : "";
 
     const spotPhotos = getSpotPhotos(item);
     const photosHtml = spotPhotos.length ? `
@@ -604,18 +710,25 @@
       ? `<a class="day-strip-stay day-stay-link" href="${escapeHtml(stayMapUrl)}" target="_blank" rel="noopener noreferrer">🏨 ${escapeHtml(day.stay)} · 지도 ↗</a>`
       : `<span class="day-strip-stay">🏨 ${escapeHtml(day.stay)}</span>`;
 
+    const allExpanded = shouldExpandDetails(false);
+
     return `
       <div class="day-strip">
         <h2 class="day-strip-title">DAY ${day.dayNumber} · ${escapeHtml(day.fullTitle)}</h2>
         ${stayHtml}
       </div>
 
-      <div class="filter-bar" role="group" aria-label="카테고리 필터">
-        ${categories.map(cat => `
-          <button type="button" class="filter-chip ${state.categoryFilter === cat ? "active" : ""}" data-cat="${cat}">
-            ${cat}
-          </button>
-        `).join("")}
+      <div class="filter-bar-wrap">
+        <div class="filter-bar" role="group" aria-label="카테고리 필터">
+          ${categories.map(cat => `
+            <button type="button" class="filter-chip ${state.categoryFilter === cat ? "active" : ""}" data-cat="${cat}">
+              ${cat}
+            </button>
+          `).join("")}
+        </div>
+        <button type="button" id="toggleAllDetails" class="accordion-toggle-all">
+          ${allExpanded ? "상세 모두 접기 ▴" : "상세 모두 펼치기 ▾"}
+        </button>
       </div>
 
       <div class="schedule-list">
@@ -856,7 +969,7 @@
       </div>
       ${matches.length ? `
         <div class="schedule-list">
-          ${matches.map(m => renderScheduleRow(m.item, `${m.day.shortLabel} ${m.day.date}`)).join("")}
+          ${matches.map(m => renderScheduleRow(m.item, `${m.day.shortLabel} ${m.day.date}`, true)).join("")}
         </div>
       ` : `
         <div class="empty-state">일치하는 일정이나 식당을 찾지 못했습니다.</div>
@@ -866,6 +979,15 @@
 
   function bindContentEvents() {
     const main = document.getElementById("mainContent");
+
+    const toggleAllBtn = document.getElementById("toggleAllDetails");
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener("click", () => {
+        const next = !shouldExpandDetails(false);
+        state.accordionsExpanded = next;
+        render();
+      });
+    }
 
     main.querySelectorAll("[data-cat]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -964,6 +1086,7 @@
 
   function render() {
     renderTabs();
+    updateMobileBottomNav();
     const main = document.getElementById("mainContent");
 
     if (state.searchQuery.trim()) {
@@ -1039,6 +1162,7 @@
       document.querySelectorAll("[data-jump]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.activeTab = btn.dataset.jump;
+          if (state.activeTab.startsWith("day")) state.lastDayTab = state.activeTab;
           state.searchQuery = "";
           searchInput.value = "";
           clearBtn.classList.add("hidden");
@@ -1047,6 +1171,36 @@
           render();
           document.querySelector(".tabs-bar").scrollIntoView({ behavior: "smooth" });
         });
+      });
+
+      document.querySelectorAll("[data-mob-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.mobNav;
+          if (target === "contacts") {
+            openContactsSheet();
+            return;
+          }
+          state.activeTab = target === "itinerary" ? (state.lastDayTab || "day1") : target;
+          state.searchQuery = "";
+          searchInput.value = "";
+          clearBtn.classList.add("hidden");
+          localStorage.setItem(STORAGE_KEYS.activeTab, state.activeTab);
+          history.replaceState(null, "", `#${state.activeTab}`);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      const sheet = document.getElementById("contactsSheet");
+      const closeSheetBtn = document.getElementById("closeContactsSheet");
+      if (closeSheetBtn) closeSheetBtn.addEventListener("click", closeContactsSheet);
+      if (sheet) {
+        sheet.addEventListener("click", (e) => {
+          if (e.target === sheet) closeContactsSheet();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeContactsSheet();
       });
     }
 
