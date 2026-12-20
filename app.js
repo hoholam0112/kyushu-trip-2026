@@ -4,8 +4,26 @@
     checks: "kyushu2026_checks",
     fxRate: "kyushu2026_fxRate",
     activeTab: "kyushu2026_activeTab",
-    savedPass: "kyushu2026_pass"
+    savedPass: "kyushu2026_pass",
+    weatherCache: "kyushu2026_weather_v1"
   };
+
+  const DAY_DATES = {
+    day1: { date: "2026-12-26", cityKey: "beppu", cityLabel: "벳푸 간나와" },
+    day2: { date: "2026-12-27", cityKey: "yufuin", cityLabel: "유후인" },
+    day3: { date: "2026-12-28", cityKey: "fukuoka", cityLabel: "다자이후 · 후쿠오카" },
+    day4: { date: "2026-12-29", cityKey: "fukuoka", cityLabel: "후쿠오카 · 모모치" },
+    day5: { date: "2026-12-30", cityKey: "fukuoka", cityLabel: "후쿠오카" }
+  };
+
+  const WEATHER_COORDS = {
+    beppu: { lat: 33.2846, lon: 131.4912, label: "벳푸" },
+    yufuin: { lat: 33.2665, lon: 131.3550, label: "유후인" },
+    fukuoka: { lat: 33.5902, lon: 130.4017, label: "후쿠오카" }
+  };
+
+  let weatherData = loadJSON(STORAGE_KEYS.weatherCache, null);
+  let weatherLoading = false;
 
   let DATA = null;
   let appInitialized = false;
@@ -89,10 +107,183 @@
     return JSON.parse(jsonText);
   }
 
+  function getJstNow() {
+    const now = new Date();
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    return new Date(utcMs + 9 * 3600000);
+  }
+
+  function getJstDateString() {
+    const d = getJstNow();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function getTodayTripDayId() {
+    const todayStr = getJstDateString();
+    for (const [dayId, info] of Object.entries(DAY_DATES)) {
+      if (info.date === todayStr) return dayId;
+    }
+    return null;
+  }
+
+  function parseTimeRangeMinutes(timeStr = "") {
+    const m = timeStr.match(/(\d{1,2}):(\d{2})\s*[~-]\s*(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    return {
+      start: parseInt(m[1], 10) * 60 + parseInt(m[2], 10),
+      end: parseInt(m[3], 10) * 60 + parseInt(m[4], 10)
+    };
+  }
+
+  function getDayTimelineStatus(day) {
+    const todayDayId = getTodayTripDayId();
+    if (todayDayId !== day.id) return { isToday: false, statuses: [], focusIndex: -1 };
+
+    const jst = getJstNow();
+    const nowMin = jst.getHours() * 60 + jst.getMinutes();
+    let nextAssigned = false;
+    let focusIndex = -1;
+
+    const statuses = day.items.map((item, idx) => {
+      const range = parseTimeRangeMinutes(item.time);
+      if (!range) return null;
+      if (nowMin >= range.start && nowMin <= range.end) {
+        if (focusIndex === -1) focusIndex = idx;
+        return { kind: "now", label: "지금 진행 중" };
+      }
+      if (nowMin < range.start && !nextAssigned) {
+        nextAssigned = true;
+        if (focusIndex === -1) focusIndex = idx;
+        const diff = range.start - nowMin;
+        const waitText = diff >= 60
+          ? `${Math.floor(diff / 60)}시간 ${diff % 60 ? (diff % 60) + "분 " : ""}후`
+          : `${diff}분 후`;
+        return { kind: "next", label: `다음 일정 · ${waitText}` };
+      }
+      if (nowMin > range.end) {
+        return { kind: "past", label: "완료" };
+      }
+      return null;
+    });
+
+    return { isToday: true, statuses, focusIndex };
+  }
+
+  function wmoToInfo(code) {
+    if (code === 0) return { icon: "☀️", text: "맑음" };
+    if (code <= 2) return { icon: "⛅", text: "구름 조금" };
+    if (code === 3) return { icon: "☁️", text: "흐림" };
+    if (code === 45 || code === 48) return { icon: "🌫️", text: "안개" };
+    if (code >= 51 && code <= 67) return { icon: "🌧️", text: "비" };
+    if (code >= 71 && code <= 77) return { icon: "❄️", text: "눈" };
+    if (code >= 80 && code <= 82) return { icon: "🌦️", text: "소나기" };
+    if (code >= 85 && code <= 86) return { icon: "🌨️", text: "눈보라" };
+    if (code >= 95) return { icon: "⛈️", text: "뇌우" };
+    return { icon: "🌤️", text: "변동" };
+  }
+
+  async function fetchKyushuWeather() {
+    if (weatherLoading) return;
+    const now = Date.now();
+    if (weatherData && weatherData.fetchedAt && now - weatherData.fetchedAt < 30 * 60 * 1000) {
+      return;
+    }
+    if (!navigator.onLine) return;
+
+    weatherLoading = true;
+    try {
+      const entries = await Promise.all(
+        Object.entries(WEATHER_COORDS).map(async ([key, c]) => {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=14`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Weather HTTP " + res.status);
+          const json = await res.json();
+          return [key, json];
+        })
+      );
+      weatherData = {
+        fetchedAt: Date.now(),
+        cities: Object.fromEntries(entries)
+      };
+      localStorage.setItem(STORAGE_KEYS.weatherCache, JSON.stringify(weatherData));
+      if (DATA) render();
+    } catch {
+      // Keep cached weather or fail silently offline
+    } finally {
+      weatherLoading = false;
+    }
+  }
+
+  function renderWeatherStrip(day) {
+    const meta = DAY_DATES[day.id];
+    if (!meta) return "";
+    const city = weatherData && weatherData.cities && weatherData.cities[meta.cityKey];
+
+    if (!city) {
+      return `
+        <div class="weather-strip weather-loading">
+          <span>🌤️ ${escapeHtml(meta.cityLabel)} 현지 날씨 불러오는 중...</span>
+        </div>
+      `;
+    }
+
+    const cur = city.current;
+    const curInfo = cur ? wmoToInfo(cur.weather_code) : null;
+    const daily = city.daily;
+    let forecastHtml = "";
+    let tipBadge = "";
+
+    if (daily && daily.time) {
+      const idx = daily.time.indexOf(meta.date);
+      if (idx !== -1) {
+        const dInfo = wmoToInfo(daily.weather_code[idx]);
+        const tMin = Math.round(daily.temperature_2m_min[idx]);
+        const tMax = Math.round(daily.temperature_2m_max[idx]);
+        const rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : null;
+        forecastHtml = `
+          <div class="weather-main">
+            <span class="weather-icon" aria-hidden="true">${dInfo.icon}</span>
+            <div>
+              <div class="weather-title">${escapeHtml(meta.cityLabel)} · ${escapeHtml(day.date)} 예보</div>
+              <div class="weather-metrics mono-num">
+                <strong>${dInfo.text}</strong>
+                <span>최저 ${tMin}° / 최고 ${tMax}°</span>
+                ${rain !== null && rain !== undefined ? `<span>강수 ${rain}%</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+        if (rain >= 40) tipBadge = `<span class="weather-tip warn">☔ 우산 챙기기</span>`;
+        else if (tMin <= 4) tipBadge = `<span class="weather-tip">🧣 아침·저녁 방한 필수</span>`;
+      }
+    }
+
+    const currentHtml = cur && curInfo ? `
+      <div class="weather-now">
+        <span class="weather-now-label">현지 현재</span>
+        <strong class="mono-num">${curInfo.icon} ${Math.round(cur.temperature_2m)}°</strong>
+        <span class="weather-now-sub">체감 ${Math.round(cur.apparent_temperature)}°</span>
+        ${tipBadge}
+      </div>
+    ` : "";
+
+    return `
+      <div class="weather-strip">
+        ${forecastHtml || `<div class="weather-main"><strong>${escapeHtml(meta.cityLabel)} 현지 날씨</strong></div>`}
+        ${currentHtml}
+      </div>
+    `;
+  }
+
   function loadActiveTab() {
     const hash = window.location.hash.replace("#", "");
     const valid = [...DATA.days.map(d => d.id), "reservations", "checklist"];
     if (valid.includes(hash)) return hash;
+    const todayTripDay = getTodayTripDayId();
+    if (todayTripDay) return todayTripDay;
     const saved = localStorage.getItem(STORAGE_KEYS.activeTab);
     return valid.includes(saved) ? saved : "day1";
   }
@@ -269,11 +460,13 @@
     const doneCount = DATA.checklist.filter(i => state.checks[i.id]).length;
     const totalChecks = DATA.checklist.length;
 
+    const todayDayId = getTodayTripDayId();
     const tabs = [
       ...DATA.days.map(d => ({
         id: d.id,
         label: d.shortLabel,
-        sub: d.date.split(" ")[0]
+        sub: d.date.split(" ")[0],
+        isToday: d.id === todayDayId
       })),
       { id: "reservations", label: "확정 예약 · 비용", accent: true },
       { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
@@ -291,6 +484,7 @@
         >
           <span>${t.label}</span>
           ${t.sub ? `<span class="tab-sub">${t.sub}</span>` : ""}
+          ${t.isToday ? `<span class="today-dot-badge">오늘</span>` : ""}
           ${t.badge ? `<span class="tab-badge">${t.badge}</span>` : ""}
         </button>
       `;
@@ -569,8 +763,8 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.name || "") + " 벳푸")}`;
   }
 
-  function renderScheduleRow(item, dayTagLabel = "", forceExpand = false) {
-    const expandOpen = shouldExpandDetails(forceExpand);
+  function renderScheduleRow(item, dayTagLabel = "", forceExpand = false, liveStatus = null, rowId = "") {
+    const expandOpen = shouldExpandDetails(forceExpand || (liveStatus && (liveStatus.kind === "now" || liveStatus.kind === "next")));
 
     const restCardsHtml = item.restaurants && item.restaurants.length ? `
       <div class="restaurants-grid">
@@ -667,12 +861,18 @@
       </div>
     ` : "";
 
+    const statusCls = liveStatus ? `row-status-${liveStatus.kind}` : "";
+    const statusBadgeHtml = liveStatus
+      ? `<span class="live-badge live-${liveStatus.kind}">${escapeHtml(liveStatus.label)}</span>`
+      : "";
+
     return `
-      <article class="schedule-row">
+      <article class="schedule-row ${statusCls}" ${rowId ? `id="${rowId}"` : ""}>
         <div class="row-left">
           <div>
             ${dayTagLabel ? `<div class="row-day-tag">${escapeHtml(dayTagLabel)}</div>` : ""}
             <div class="row-time mono-num">${escapeHtml(item.time)}</div>
+            ${statusBadgeHtml}
           </div>
           <span class="row-cat cat-${escapeHtml(item.category)}">
             <span class="cat-dot" aria-hidden="true"></span>
@@ -711,12 +911,28 @@
       : `<span class="day-strip-stay">🏨 ${escapeHtml(day.stay)}</span>`;
 
     const allExpanded = shouldExpandDetails(false);
+    const liveInfo = getDayTimelineStatus(day);
+    const focusItem = liveInfo.focusIndex >= 0 ? day.items[liveInfo.focusIndex] : null;
+    const focusStatus = liveInfo.focusIndex >= 0 ? liveInfo.statuses[liveInfo.focusIndex] : null;
+
+    const liveBannerHtml = liveInfo.isToday && focusItem && focusStatus ? `
+      <div class="live-today-bar">
+        <div class="live-today-text">
+          <span class="live-badge live-${focusStatus.kind}">${escapeHtml(focusStatus.label)}</span>
+          <strong>${escapeHtml(focusItem.time)} · ${escapeHtml(focusItem.title)}</strong>
+        </div>
+        <button type="button" class="copy-btn" id="jumpLiveItem">바로 이동 ↓</button>
+      </div>
+    ` : "";
 
     return `
       <div class="day-strip">
         <h2 class="day-strip-title">DAY ${day.dayNumber} · ${escapeHtml(day.fullTitle)}</h2>
         ${stayHtml}
       </div>
+
+      ${renderWeatherStrip(day)}
+      ${liveBannerHtml}
 
       <div class="filter-bar-wrap">
         <div class="filter-bar" role="group" aria-label="카테고리 필터">
@@ -732,7 +948,12 @@
       </div>
 
       <div class="schedule-list">
-        ${filtered.map(item => renderScheduleRow(item)).join("")}
+        ${filtered.map(item => {
+          const origIdx = day.items.indexOf(item);
+          const st = liveInfo.isToday ? liveInfo.statuses[origIdx] : null;
+          const rid = origIdx === liveInfo.focusIndex ? "liveFocusCard" : "";
+          return renderScheduleRow(item, "", false, st, rid);
+        }).join("")}
       </div>
     `;
   }
@@ -980,6 +1201,14 @@
   function bindContentEvents() {
     const main = document.getElementById("mainContent");
 
+    const jumpLiveBtn = document.getElementById("jumpLiveItem");
+    if (jumpLiveBtn) {
+      jumpLiveBtn.addEventListener("click", () => {
+        const el = document.getElementById("liveFocusCard");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
     const toggleAllBtn = document.getElementById("toggleAllDetails");
     if (toggleAllBtn) {
       toggleAllBtn.addEventListener("click", () => {
@@ -1120,6 +1349,7 @@
 
     updateDDay();
     updateChecklistSummary();
+    fetchKyushuWeather();
 
     if (!appInitialized) {
       appInitialized = true;

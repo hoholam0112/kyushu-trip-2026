@@ -547,6 +547,163 @@ button {
   color: var(--cta-text);
 }
 
+.today-dot-badge {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--mustard);
+  color: var(--mustard-text);
+}
+
+/* ============================================================
+   Weather Strip & Live Trip Auto-Detection
+   ============================================================ */
+.weather-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.weather-loading {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.weather-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.weather-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.weather-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+}
+
+.weather-now-label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--inner);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.weather-now-sub {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.weather-tip {
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.weather-tip.warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.live-today-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.84rem;
+}
+
+.live-today-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.live-today-bar .live-badge {
+  margin-top: 0;
+}
+
+.live-now {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.live-next {
+  background: var(--mustard);
+  color: var(--mustard-text);
+}
+
+.live-past {
+  background: var(--inner);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.schedule-row.row-status-now {
+  border-color: var(--teal);
+  border-left: 4px solid var(--teal);
+}
+
+.schedule-row.row-status-next {
+  border-color: var(--mustard);
+  border-left: 4px solid var(--mustard);
+}
+
+.schedule-row.row-status-past {
+  opacity: 0.72;
+}
+
 /* ============================================================
    Main Content & Day Strip
    ============================================================ */
