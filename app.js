@@ -756,27 +756,26 @@
   }
 
   function getRestaurantWaitInfo(name = "") {
-    if (name.includes("이토 쇼텐")) return { level: "mid", time: "예상 웨이팅 30분~1시간", tip: "좌석 적음 · 17:30 오픈 직후 추천" };
-    if (name.includes("오기야")) return { level: "low", time: "예약 시 대기 없음", tip: "주말 워크인 만석 위험 · 전화 예약 권장" };
-    if (name.includes("지고쿠무시코보")) return { level: "high", time: "주말 1시간+ (번호표)", tip: "18:00 L.O. 주의 · 16~17시 전 접수 추천" };
-    if (name.includes("유후마부시 신 긴린코")) return { level: "high", time: "12시 피크 1시간~1.5시간+", tip: "10:00~10:30 사전 접수 또는 13:30 이후 추천" };
-    if (name.includes("이즈미소바")) return { level: "mid", time: "12시 피크 30분~1시간", tip: "면 요리라 회전 빠른 편 · 11시/13:30 이후 유리" };
-    if (name.includes("유후마부시 신 역전")) return { level: "high", time: "12시 피크 1시간~1.5시간+", tip: "역 앞이라 조기 마감 잦음 · 본점 대기 비교" };
-    if (name.includes("야키토리 쇼")) return { level: "low", time: "예약 시 대기 없음", tip: "주말 저녁 만석 대비 전화 예약 권장" };
+    if (name.includes("카메쇼")) return { level: "high", time: "저녁 피크 40분~1시간+", tip: "재료 소진 조기 마감 잦음 · 17시대 이른 방문 추천" };
+    if (name.includes("로바타 진")) return { level: "low", time: "예약 시 대기 없음", tip: "인기 화로구이 이자카야 · 주말 사전 예약 권장" };
+    if (name.includes("야키니쿠 본")) return { level: "low", time: "예약 시 대기 없음", tip: "한국어 메뉴 · 주말 저녁 만석 대비 예약 권장" };
+    if (name.includes("유후마부시 신")) return { level: "high", time: "12시 피크 1시간~1.5시간+", tip: "10:00~10:30 사전 접수 또는 13:30 이후 추천" };
+    if (name.includes("코하루 우동")) return { level: "mid", time: "12시 피크 20~40분", tip: "유후마부시 대안 1위 · 회전 빠른 편" };
+    if (name.includes("유노타케안")) return { level: "low", time: "예약 시 대기 없음 (워크인 20~30분)", tip: "11시 오픈 직후 또는 사전 예약 추천" };
     if (name.includes("나미만")) return { level: "mid", time: "13시대 20~40분", tip: "13:30 이후 대기 감소 · 재료 소진 유의" };
-    if (name.includes("사이후우동")) return { level: "low", time: "13시대 15~30분", tip: "점심 피크 직후라 비교적 수월 · 회전 빠름" };
-    if (name.includes("키와미야")) return { level: "high", time: "13시대 1시간~1.5시간", tip: "돌판 구이라 회전 느림 · 14시 이후 완화" };
+    if (name.includes("카구라")) return { level: "mid", time: "13시대 20~30분", tip: "참배길 초입 인기 덮밥 · 회전 무난" };
+    if (name.includes("이치란 다자이후")) return { level: "mid", time: "13시대 20~40분", tip: "오각형 합격 라멘 · 1인석 많아 회전 빠름" };
     if (name.includes("마에다야 하카타점")) return { level: "high", time: "19시 워크인 40분~1시간+", tip: "연말 피크 · 온라인 사전 예약 필수" };
     if (name.includes("오오야마")) return { level: "mid", time: "19시 워크인 40~50분+", tip: "하카타역 직결 혼잡 · 사전 예약 권장" };
     if (name.includes("하나미도리")) return { level: "mid", time: "19시 워크인 만석 잦음", tip: "예약 비중 높음 · 온라인 사전 예약 권장" };
-    if (name.includes("이치란 캐널시티")) return { level: "mid", time: "11:30 기준 30~50분", tip: "12시 정각 전 방문 유리 · 회전 빠름" };
     if (name.includes("효탄 스시")) return { level: "mid", time: "11:30 기준 30분~1시간", tip: "오픈 직후 줄 형성 · 11시 오픈런 추천" };
-    if (name.includes("멘타이쥬")) return { level: "high", time: "11:30 기준 1시간~1.5시간+", tip: "점심 최장 대기 · 15시 전후 또는 웹예약" };
-    if (name.includes("이치란 본사")) return { level: "high", time: "19:30 피크 40분~1시간 20분", tip: "회전 빠르나 저녁·야식 피크 줄 김" };
+    if (name.includes("사시스")) return { level: "mid", time: "11:30 기준 30~50분", tip: "오픈 직후 방문 유리 · 테이블 회전 빠른 편" };
+    if (name.includes("신신 라멘") && name.includes("텐진")) return { level: "mid", time: "11:30 기준 20~40분", tip: "라멘 특성상 회전 빠름 · 12시 전 방문 유리" };
+    if (name.includes("니쿠이치")) return { level: "high", time: "19:30 워크인 거의 불가", tip: "후쿠오카 1위 와규 · 온라인 사전 예약 필수" };
     if (name.includes("마에다야 총본점")) return { level: "high", time: "19:30 워크인 1시간+", tip: "연말 저녁 피크 · 온라인 사전 예약 필수" };
     if (name.includes("탄야 하카타")) return { level: "low", time: "10:15 기준 10~20분 (여유)", tip: "아침 피크(7:30~8:30) 이후라 수월 · 아침정식 10시 마감" };
-    if (name.includes("코짱 라멘") && name.includes("국내선")) return { level: "low", time: "10~11시대 10~20분", tip: "점심 러시 전 여유 · 회전 빠름" };
-    if (name.includes("코짱 라멘") && name.includes("국제선")) return { level: "low", time: "출국장 15~25분", tip: "출국 러시 따라 변동 · 회전 빠름" };
+    if (name.includes("다이치노 우동")) return { level: "low", time: "11시 오픈 직후 10~20분", tip: "키오스크 주문 · 회전 매우 빠름 (11:30 이후 혼잡)" };
+    if (name.includes("신신 라멘") && name.includes("데이토스")) return { level: "low", time: "10:15 기준 10~15분 (여유)", tip: "10시 오픈 직후라 대기 짧음 · 역 구내 이동 편리" };
     return null;
   }
 
