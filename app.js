@@ -225,6 +225,92 @@
     });
   }
 
+  const ONIYAMA_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("おにやまホテル 大分県別府市鉄輪335-1");
+  const AIRBNB_MAP_URL = "https://maps.app.goo.gl/2CszbbEwfZePvczN8";
+
+  function gmapSearch(query) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  }
+
+  function getPlaceMapLinks(item) {
+    const t = item.title || "";
+    const links = [];
+
+    if (t.includes("오니야마 호텔")) {
+      links.push({ label: "오니야마 호텔 지도", url: ONIYAMA_MAP_URL });
+    }
+    if (t.includes("간나와 지옥순례")) {
+      links.push(
+        { label: "우미지고쿠 지도", url: gmapSearch("海地獄 別府") },
+        { label: "오니야마 지옥 지도", url: gmapSearch("鬼山地獄 別府") },
+        { label: "가마도 지옥 지도", url: gmapSearch("かまど地獄 別府") }
+      );
+    }
+    if (t.includes("긴린코 호수")) {
+      links.push({ label: "긴린코 호수 지도", url: gmapSearch("金鱗湖 由布院") });
+    }
+    if (t.includes("유노쓰보 거리")) {
+      links.push(
+        { label: "유노쓰보 거리 지도", url: gmapSearch("湯の坪街道 由布院") },
+        { label: "플로랄 빌리지 지도", url: gmapSearch("湯布院フローラルヴィレッジ") }
+      );
+    }
+    if (t.includes("오후 유후인 산책")) {
+      links.push({ label: "유후인역 족욕 지도", url: gmapSearch("由布院駅 足湯") });
+    }
+    if (t.includes("다자이후 텐만구")) {
+      links.push(
+        { label: "다자이후 텐만구 지도", url: gmapSearch("太宰府天満宮") },
+        { label: "스타벅스 다자이후 지도", url: gmapSearch("スターバックス コーヒー 太宰府天満宮表参道店") },
+        { label: "코묘젠지 지도", url: gmapSearch("光明禅寺 太宰府") }
+      );
+    }
+    if (t.includes("하카타역 일루미네이션")) {
+      links.push({ label: "하카타역 앞 광장 지도", url: gmapSearch("JR博多駅前広場") });
+    }
+    if (t.includes("구시다 신사")) {
+      links.push(
+        { label: "구시다 신사 지도", url: gmapSearch("櫛田神社 福岡") },
+        { label: "가와바타 상점가 지도", url: gmapSearch("川端通商店街 福岡") }
+      );
+    }
+    if (t.includes("캐널시티 분수쇼")) {
+      links.push({ label: "캐널시티 하카타 지도", url: gmapSearch("キャナルシティ博多") });
+    }
+    if (t.includes("텐진 지하상가")) {
+      links.push({ label: "텐진 지하상가 지도", url: gmapSearch("天神地下街 福岡") });
+    }
+    if (t.includes("오호리 공원")) {
+      links.push({ label: "오호리 공원 지도", url: gmapSearch("大濠公園 福岡") });
+    }
+    if (t.includes("후쿠오카 타워")) {
+      links.push({ label: "후쿠오카 타워 지도", url: gmapSearch("福岡タワー") });
+    }
+    if (t.includes("모모치하마 해변")) {
+      links.push({ label: "모모치하마 해변 지도", url: gmapSearch("シーサイドももち海浜公園") });
+    }
+    if (t.includes("나카스 히카리노")) {
+      links.push({ label: "나카스 강변 지도", url: gmapSearch("中洲川端 福岡") });
+    }
+    if (t.includes("에어비앤비 체크아웃")) {
+      links.push({ label: "에어비앤비 숙소 지도", url: AIRBNB_MAP_URL });
+    }
+    if (t.includes("아뮤플라자")) {
+      links.push(
+        { label: "아뮤플라자 하카타 지도", url: gmapSearch("アミュプラザ博多") },
+        { label: "하카타 데이토스 지도", url: gmapSearch("博多デイトス") }
+      );
+    }
+
+    return links;
+  }
+
+  function getStayMapUrl(stayText = "") {
+    if (stayText.includes("오니야마")) return ONIYAMA_MAP_URL;
+    if (stayText.includes("Hakata Rivage") || stayText.includes("미노시마")) return AIRBNB_MAP_URL;
+    return "";
+  }
+
   function getRestaurantMapUrl(r) {
     if (r.mapUrl) return r.mapUrl;
     if (r.name && r.name.includes("오기야")) {
@@ -269,10 +355,16 @@
       </div>
     ` : "";
 
-    const linksHtml = item.links && item.links.length ? `
+    const existingLinks = item.links || [];
+    const autoMapLinks = getPlaceMapLinks(item).filter(
+      ml => !existingLinks.some(el => el.url === ml.url)
+    );
+    const allLinks = [...autoMapLinks.map(l => ({ ...l, isMap: true })), ...existingLinks];
+
+    const linksHtml = allLinks.length ? `
       <div class="action-links">
-        ${item.links.map(l => `
-          <a class="cta-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+        ${allLinks.map(l => `
+          <a class="${l.isMap ? "map-pill-link" : "cta-link"}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${l.isMap ? "📍 " : ""}${escapeHtml(l.label)} ↗</a>
         `).join("")}
       </div>
     ` : "";
@@ -332,10 +424,15 @@
       ? day.items
       : day.items.filter(i => i.category === state.categoryFilter);
 
+    const stayMapUrl = getStayMapUrl(day.stay);
+    const stayHtml = stayMapUrl
+      ? `<a class="day-strip-stay day-stay-link" href="${escapeHtml(stayMapUrl)}" target="_blank" rel="noopener noreferrer">🏨 ${escapeHtml(day.stay)} · 지도 ↗</a>`
+      : `<span class="day-strip-stay">🏨 ${escapeHtml(day.stay)}</span>`;
+
     return `
       <div class="day-strip">
         <h2 class="day-strip-title">DAY ${day.dayNumber} · ${escapeHtml(day.fullTitle)}</h2>
-        <span class="day-strip-stay">🏨 ${escapeHtml(day.stay)}</span>
+        ${stayHtml}
       </div>
 
       <div class="filter-bar" role="group" aria-label="카테고리 필터">
@@ -356,7 +453,12 @@
     const totalJPY = DATA.costs.confirmedTotal;
     const perPersonJPY = Math.round(totalJPY / DATA.meta.travelerCount);
 
-    const resCards = DATA.reservations.map(r => `
+    const resCards = DATA.reservations.map(r => {
+      const resLinks = [...(r.links || [])];
+      if (r.title && r.title.includes("오니야마") && !resLinks.some(l => l.url === ONIYAMA_MAP_URL)) {
+        resLinks.unshift({ label: "구글 지도", url: ONIYAMA_MAP_URL });
+      }
+      return `
       <article class="res-card">
         <div class="res-card-top">
           <span class="res-type">${escapeHtml(r.type)}</span>
@@ -396,15 +498,16 @@
           </ul>
         ` : ""}
 
-        ${r.links && r.links.length ? `
+        ${resLinks.length ? `
           <div class="action-links" style="margin-top:4px;">
-            ${r.links.map(l => `
-              <a class="cta-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+            ${resLinks.map(l => `
+              <a class="cta-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${l.label.includes("지도") ? "📍 " : ""}${escapeHtml(l.label)} ↗</a>
             `).join("")}
           </div>
         ` : ""}
       </article>
-    `).join("");
+    `;
+    }).join("");
 
     return `
       <h2 class="section-title">확정 예약 요약 <span class="info-tag">성인 3명 기준</span></h2>

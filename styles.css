@@ -555,6 +555,15 @@ button {
   color: var(--text-muted);
 }
 
+.day-stay-link {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.day-stay-link:hover {
+  text-decoration: underline;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -758,6 +767,27 @@ button {
 
 .cta-link:hover {
   opacity: 0.85;
+  text-decoration: none;
+}
+
+.map-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: var(--inner);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.77rem;
+  font-weight: 800;
+  transition: border-color 0.14s, background-color 0.14s, color 0.14s;
+}
+
+.map-pill-link:hover {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-text);
   text-decoration: none;
 }
 
