@@ -1,0 +1,806 @@
+(() => {
+  const STORAGE_KEYS = {
+    theme: "kyushu2026_theme",
+    checks: "kyushu2026_checks",
+    fxRate: "kyushu2026_fxRate",
+    activeTab: "kyushu2026_activeTab",
+    savedPass: "kyushu2026_pass"
+  };
+
+  let DATA = null;
+  let appInitialized = false;
+
+  let state = {
+    activeTab: "day1",
+    categoryFilter: "전체",
+    checklistFilter: "전체",
+    searchQuery: "",
+    checks: loadJSON(STORAGE_KEYS.checks, {}),
+    fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "9.3") || 9.3
+  };
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function decryptTripData(password) {
+    const enc = window.ENCRYPTED_TRIP;
+    if (!enc) throw new Error("암호화된 데이터를 찾을 수 없습니다.");
+
+    const salt = b64ToBytes(enc.salt);
+    const iv = b64ToBytes(enc.iv);
+    const mac = b64ToBytes(enc.mac);
+    const ct = b64ToBytes(enc.ct);
+
+    const pwBytes = new TextEncoder().encode(password);
+    const baseKey = await crypto.subtle.importKey("raw", pwBytes, "PBKDF2", false, ["deriveBits"]);
+    const derived = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt, iterations: enc.iter, hash: "SHA-256" },
+      baseKey,
+      512
+    );
+
+    const keyBytes = new Uint8Array(derived);
+    const encKeyRaw = keyBytes.slice(0, 32);
+    const macKeyRaw = keyBytes.slice(32, 64);
+
+    const macKey = await crypto.subtle.importKey(
+      "raw",
+      macKeyRaw,
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["verify"]
+    );
+
+    const macInput = new Uint8Array(iv.length + ct.length);
+    macInput.set(iv, 0);
+    macInput.set(ct, iv.length);
+
+    const valid = await crypto.subtle.verify("HMAC", macKey, mac, macInput);
+    if (!valid) throw new Error("INVALID_PASSWORD");
+
+    const encKey = await crypto.subtle.importKey("raw", encKeyRaw, { name: "AES-CBC" }, false, ["decrypt"]);
+    const plainBuf = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, encKey, ct);
+    const jsonText = new TextDecoder().decode(plainBuf);
+    return JSON.parse(jsonText);
+  }
+
+  function loadActiveTab() {
+    const hash = window.location.hash.replace("#", "");
+    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist"];
+    if (valid.includes(hash)) return hash;
+    const saved = localStorage.getItem(STORAGE_KEYS.activeTab);
+    return valid.includes(saved) ? saved : "day1";
+  }
+
+  function escapeHtml(str = "") {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function linkifyPhones(text = "") {
+    const safe = escapeHtml(text);
+    return safe.replace(/(\+81-\d{2,3}-\d{2,4}-\d{4}|\b0\d{1,2}-\d{3,4}-\d{4}\b)/g, (m) => {
+      const tel = m.replace(/[^+\d]/g, "");
+      return `<a href="tel:${tel}" title="전화 걸기">${m}</a>`;
+    });
+  }
+
+  function formatJPY(n) {
+    return "¥" + Number(n).toLocaleString("ko-KR");
+  }
+
+  function formatKRW(jpy) {
+    return "₩" + Math.round(Number(jpy) * state.fxRate).toLocaleString("ko-KR");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  async function copyText(text, label = "텍스트") {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`${label} 복사 완료!`);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(`${label} 복사 완료!`);
+    }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const moon = document.querySelector(".icon-moon");
+    const sun = document.querySelector(".icon-sun");
+    if (!moon || !sun) return;
+    if (theme === "dark") {
+      moon.classList.add("hidden");
+      sun.classList.remove("hidden");
+    } else {
+      moon.classList.remove("hidden");
+      sun.classList.add("hidden");
+    }
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(STORAGE_KEYS.theme);
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
+  }
+
+  function updateDDay() {
+    const badge = document.getElementById("ddayBadge");
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const start = new Date(2026, 11, 26);
+    const end = new Date(2026, 11, 30);
+    const diff = Math.round((start - today) / (1000 * 60 * 60 * 24));
+    if (diff > 0) {
+      badge.textContent = `출발 D-${diff}`;
+    } else if (today <= end) {
+      const dayNum = Math.round((today - start) / (1000 * 60 * 60 * 24)) + 1;
+      badge.textContent = `여행 ${dayNum}일차 진행 중`;
+    } else {
+      badge.textContent = "2026 겨울 규슈 여행";
+    }
+  }
+
+  function updateChecklistSummary() {
+    const total = DATA.checklist.length;
+    const done = DATA.checklist.filter(item => state.checks[item.id]).length;
+    document.getElementById("heroCheckStat").textContent = `${done} / ${total}`;
+    document.getElementById("heroCheckSub").textContent =
+      done === total ? "모든 준비 완료!" : `남은 항목 ${total - done}건`;
+  }
+
+  function renderTabs() {
+    const container = document.getElementById("tabsContainer");
+    const doneCount = DATA.checklist.filter(i => state.checks[i.id]).length;
+    const totalChecks = DATA.checklist.length;
+
+    const tabs = [
+      ...DATA.days.map(d => ({
+        id: d.id,
+        label: d.shortLabel,
+        sub: d.date.split(" ")[0]
+      })),
+      { id: "reservations", label: "확정 예약 · 비용" },
+      { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
+    ];
+
+    container.innerHTML = tabs.map(t => `
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${state.activeTab === t.id && !state.searchQuery}"
+        class="tab-btn ${state.activeTab === t.id && !state.searchQuery ? "active" : ""}"
+        data-tab="${t.id}"
+      >
+        <span>${t.label}</span>
+        ${t.sub ? `<span class="tab-sub">${t.sub}</span>` : ""}
+        ${t.badge ? `<span class="tab-badge">${t.badge}</span>` : ""}
+      </button>
+    `).join("");
+
+    container.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        state.categoryFilter = "전체";
+        if (state.searchQuery) {
+          state.searchQuery = "";
+          document.getElementById("globalSearch").value = "";
+          document.getElementById("clearSearch").classList.add("hidden");
+        }
+        localStorage.setItem(STORAGE_KEYS.activeTab, state.activeTab);
+        history.replaceState(null, "", `#${state.activeTab}`);
+        render();
+      });
+    });
+  }
+
+  function renderEventCard(item, dayColor, dayTagLabel = "") {
+    const restHtml = item.restaurants && item.restaurants.length ? `
+      <div class="restaurants-section">
+        <div class="restaurants-heading">🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")}</div>
+        <div class="restaurants-grid">
+          ${item.restaurants.map(r => {
+            const badgeCls = r.badge.includes("필수")
+              ? "badge-required"
+              : r.badge.includes("권장") || r.badge.includes("부분")
+                ? "badge-recommended"
+                : "badge-walkin";
+            return `
+              <div class="rest-card">
+                <div class="rest-top">
+                  <span class="rest-name">${escapeHtml(r.name)}</span>
+                  <span class="rest-badge ${badgeCls}">${escapeHtml(r.badge)}</span>
+                </div>
+                <div class="rest-menu">${escapeHtml(r.menu)}</div>
+                ${(r.rating || r.location) ? `
+                  <div class="rest-meta">
+                    ${r.rating ? `<span class="rest-rating">★ ${escapeHtml(r.rating)}</span>` : ""}
+                    ${r.location ? `<span>📍 ${escapeHtml(r.location)}</span>` : ""}
+                  </div>
+                ` : ""}
+                ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
+                ${r.mapUrl ? `
+                  <a class="rest-map-btn" href="${r.mapUrl}" target="_blank" rel="noopener noreferrer">
+                    구글 지도 열기 ↗
+                  </a>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    const linksHtml = item.links && item.links.length ? `
+      <div class="action-links">
+        ${item.links.map(l => `
+          <a class="pill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+        `).join("")}
+      </div>
+    ` : "";
+
+    const alertsHtml = item.alerts && item.alerts.length ? item.alerts.map(a => `
+      <div class="callout callout-alert">
+        <span class="callout-label">주의</span>${linkifyPhones(a)}
+      </div>
+    `).join("") : "";
+
+    const planBHtml = item.planB ? `
+      <div class="callout callout-planb">
+        <span class="callout-label">Plan B</span>${linkifyPhones(item.planB)}
+      </div>
+    ` : "";
+
+    const tipsHtml = item.tips && item.tips.length ? `
+      <ul class="tips-list">
+        ${item.tips.map(t => `<li>${linkifyPhones(t)}</li>`).join("")}
+      </ul>
+    ` : "";
+
+    return `
+      <div class="timeline-item" style="--day-color: ${dayColor}">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <article class="event-card">
+          <div class="event-header">
+            <div class="event-meta">
+              ${dayTagLabel ? `<span class="day-area">${escapeHtml(dayTagLabel)}</span>` : ""}
+              <span class="time-badge">🕒 ${escapeHtml(item.time)}</span>
+              <span class="cat-badge cat-${escapeHtml(item.category)}">${escapeHtml(item.category)}</span>
+            </div>
+          </div>
+          <h3 class="event-title">${escapeHtml(item.title)}</h3>
+          ${item.transit ? `
+            <div class="event-transit">
+              <span class="event-transit-icon">이동</span>
+              <div>${linkifyPhones(item.transit)}</div>
+            </div>
+          ` : ""}
+          ${item.cost && item.cost !== "-" ? `
+            <div class="event-cost">💴 ${linkifyPhones(item.cost)}</div>
+          ` : ""}
+          ${alertsHtml}
+          ${planBHtml}
+          ${tipsHtml}
+          ${linksHtml}
+          ${restHtml}
+        </article>
+      </div>
+    `;
+  }
+
+  function renderDayView(day) {
+    const categories = ["전체", ...new Set(day.items.map(i => i.category))];
+    const filtered = state.categoryFilter === "전체"
+      ? day.items
+      : day.items.filter(i => i.category === state.categoryFilter);
+
+    return `
+      <section class="day-banner" style="--day-color: ${day.themeColor}">
+        <div class="day-banner-top">
+          <span class="day-tag">DAY ${day.dayNumber} · ${escapeHtml(day.date)}</span>
+          <span class="day-area">${escapeHtml(day.area)}</span>
+        </div>
+        <h2 class="day-title">${escapeHtml(day.fullTitle)}</h2>
+        <div class="day-stay">🏨 ${escapeHtml(day.stay)}</div>
+      </section>
+
+      <div class="filter-bar" role="group" aria-label="카테고리 필터">
+        ${categories.map(cat => `
+          <button type="button" class="filter-chip ${state.categoryFilter === cat ? "active" : ""}" data-cat="${cat}">
+            ${cat}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="timeline">
+        ${filtered.map(item => renderEventCard(item, day.themeColor)).join("")}
+      </div>
+    `;
+  }
+
+  function renderReservationsView() {
+    const totalJPY = DATA.costs.confirmedTotal;
+    const perPersonJPY = Math.round(totalJPY / DATA.meta.travelerCount);
+
+    const resCards = DATA.reservations.map(r => `
+      <article class="res-card">
+        <div class="res-card-top">
+          <span class="res-type">${escapeHtml(r.type)}</span>
+          <span class="res-pax">${escapeHtml(r.pax)}</span>
+        </div>
+        <h3 class="res-title">${escapeHtml(r.title)}</h3>
+        <div class="res-datetime">📅 ${escapeHtml(r.datetime)}</div>
+
+        <div class="res-code-row">
+          <div>
+            <small style="color:var(--text-muted);display:block;font-size:0.72rem;">${escapeHtml(r.codeLabel || "예약번호 / 편명")}</small>
+            <span class="res-code">${escapeHtml(r.code)}</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy="${escapeHtml(r.code)}" data-label="예약번호">복사</button>
+        </div>
+
+        <div class="res-status ${r.urgentDeadline ? "urgent" : ""}">
+          ${escapeHtml(r.paymentStatus)}
+        </div>
+
+        ${r.address ? `
+          <div class="res-info-line">
+            <span>📍 ${escapeHtml(r.address)}</span>
+            <button type="button" class="copy-btn" data-copy="${escapeHtml(r.address)}" data-label="주소">주소 복사</button>
+          </div>
+        ` : ""}
+
+        ${r.phone ? `
+          <div class="res-info-line">
+            <span>📞 ${linkifyPhones(r.phone)}</span>
+          </div>
+        ` : ""}
+
+        ${r.notes && r.notes.length ? `
+          <ul class="tips-list" style="margin-top:2px;">
+            ${r.notes.map(n => `<li>${linkifyPhones(n)}</li>`).join("")}
+          </ul>
+        ` : ""}
+
+        ${r.links && r.links.length ? `
+          <div class="action-links" style="margin-top:4px;">
+            ${r.links.map(l => `
+              <a class="pill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+            `).join("")}
+          </div>
+        ` : ""}
+      </article>
+    `).join("");
+
+    return `
+      <h2 class="section-title">확정 예약 요약 <span class="day-area">성인 3명 기준</span></h2>
+      <div class="res-grid">${resCards}</div>
+
+      <h2 class="section-title">확정 비용 요약 &amp; 1/N 환산</h2>
+      <div class="budget-panel">
+        <div class="fx-bar">
+          <label class="fx-input-group">
+            <span>적용 환율: ¥1 =</span>
+            <input id="fxRateInput" type="number" step="0.1" min="1" max="50" value="${state.fxRate}" />
+            <span>원</span>
+          </label>
+          <div class="fx-summary">
+            <span>팀 합계: <strong>${formatJPY(totalJPY)}</strong> (<span id="fxTotalKRW">${formatKRW(totalJPY)}</span>)</span>
+            <span>1인 (÷3): <strong>${formatJPY(perPersonJPY)}</strong> (<span id="fxPerPersonKRW">${formatKRW(perPersonJPY)}</span>)</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>항목</th>
+                <th class="num">단가</th>
+                <th class="num">수량</th>
+                <th class="num">금액 (JPY)</th>
+                <th class="num">원화 환산</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${DATA.costs.confirmed.map(c => `
+                <tr>
+                  <td>${escapeHtml(c.category)}</td>
+                  <td><strong>${escapeHtml(c.item)}</strong></td>
+                  <td class="num">${formatJPY(c.unitPrice)}</td>
+                  <td class="num">${c.qty}</td>
+                  <td class="num">${formatJPY(c.total)}</td>
+                  <td class="num fx-cell" data-jpy="${c.total}">${formatKRW(c.total)}</td>
+                  <td style="color:var(--text-secondary);font-size:0.82rem;">${escapeHtml(c.note)}</td>
+                </tr>
+              `).join("")}
+              <tr class="total-row">
+                <td colspan="4">확정 비용 합계 (${escapeHtml(DATA.costs.confirmedNote)})</td>
+                <td class="num">${formatJPY(totalJPY)}</td>
+                <td class="num fx-cell" data-jpy="${totalJPY}">${formatKRW(totalJPY)}</td>
+                <td>1인 ${formatJPY(perPersonJPY)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="font-size:1.02rem;margin-top:24px;">참고 비용 (미확정 · 정가 기준, 합계 제외)</h3>
+      <div class="budget-panel">
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>항목</th>
+                <th class="num">단가</th>
+                <th class="num">수량</th>
+                <th class="num">예상 금액</th>
+                <th class="num">원화 환산</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${DATA.costs.reference.map(c => `
+                <tr>
+                  <td>${escapeHtml(c.category)}</td>
+                  <td>${escapeHtml(c.item)}</td>
+                  <td class="num">${formatJPY(c.unitPrice)}</td>
+                  <td class="num">${c.qty}</td>
+                  <td class="num">${formatJPY(c.total)}</td>
+                  <td class="num fx-cell" data-jpy="${c.total}">${formatKRW(c.total)}</td>
+                  <td style="color:var(--text-secondary);font-size:0.82rem;">${escapeHtml(c.note)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderChecklistView() {
+    const total = DATA.checklist.length;
+    const done = DATA.checklist.filter(i => state.checks[i.id]).length;
+    const pct = Math.round((done / total) * 100);
+
+    const filters = ["전체", "미완료", "완료", "마감 주의"];
+    const items = DATA.checklist.filter(i => {
+      if (state.checklistFilter === "미완료") return !state.checks[i.id];
+      if (state.checklistFilter === "완료") return !!state.checks[i.id];
+      if (state.checklistFilter === "마감 주의") return !!i.urgent;
+      return true;
+    });
+
+    return `
+      <div class="checklist-header-card">
+        <div class="progress-row">
+          <div>
+            <strong style="font-size:1.05rem;">출발 전 체크리스트</strong>
+            <span style="color:var(--text-muted);font-size:0.85rem;margin-left:8px;">${done} / ${total}건 완료 (${pct}%)</span>
+          </div>
+          ${done > 0 ? `<button type="button" id="resetChecks" class="copy-btn">초기화</button>` : ""}
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        ${filters.map(f => `
+          <button type="button" class="filter-chip ${state.checklistFilter === f ? "active" : ""}" data-chk-filter="${f}">
+            ${f}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="checklist-list">
+        ${items.length ? items.map(item => {
+          const isDone = !!state.checks[item.id];
+          return `
+            <div class="chk-card ${isDone ? "done" : ""}">
+              <input type="checkbox" class="chk-box" id="${item.id}" data-chk="${item.id}" ${isDone ? "checked" : ""} />
+              <div class="chk-body">
+                <div class="chk-badges">
+                  <span class="chk-cat">${escapeHtml(item.category)}</span>
+                  <span class="chk-target">${escapeHtml(item.target)}</span>
+                  <span class="chk-deadline ${item.urgent ? "urgent" : ""}">⏰ ${escapeHtml(item.deadline)}</span>
+                </div>
+                <label class="chk-title" for="${item.id}">${escapeHtml(item.task)}</label>
+                <p class="chk-note">${linkifyPhones(item.note)}</p>
+                ${item.links && item.links.length ? `
+                  <div class="action-links" style="margin-top:8px;">
+                    ${item.links.map(l => `
+                      <a class="pill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">해당 조건의 체크리스트 항목이 없습니다.</div>`}
+      </div>
+    `;
+  }
+
+  function renderSearchResults(query) {
+    const q = query.trim().toLowerCase();
+    const matches = [];
+
+    DATA.days.forEach(day => {
+      day.items.forEach(item => {
+        const blob = JSON.stringify(item).toLowerCase();
+        if (blob.includes(q)) {
+          matches.push({ day, item });
+        }
+      });
+    });
+
+    return `
+      <div class="search-banner">
+        <span><strong>"${escapeHtml(query)}"</strong> 검색 결과: <strong>${matches.length}건</strong></span>
+        <button type="button" class="copy-btn" id="exitSearchBtn">검색 닫기</button>
+      </div>
+      ${matches.length ? `
+        <div class="timeline">
+          ${matches.map(m => renderEventCard(m.item, m.day.themeColor, `${m.day.shortLabel} ${m.day.date}`)).join("")}
+        </div>
+      ` : `
+        <div class="empty-state">일치하는 일정이나 식당을 찾지 못했습니다.</div>
+      `}
+    `;
+  }
+
+  function bindContentEvents() {
+    const main = document.getElementById("mainContent");
+
+    main.querySelectorAll("[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.categoryFilter = btn.dataset.cat;
+        render();
+      });
+    });
+
+    main.querySelectorAll("[data-chk-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.checklistFilter = btn.dataset.chkFilter;
+        render();
+      });
+    });
+
+    main.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        copyText(btn.dataset.copy, btn.dataset.label || "텍스트");
+      });
+    });
+
+    main.querySelectorAll("[data-chk]").forEach(box => {
+      box.addEventListener("change", () => {
+        state.checks[box.dataset.chk] = box.checked;
+        localStorage.setItem(STORAGE_KEYS.checks, JSON.stringify(state.checks));
+        updateChecklistSummary();
+        render();
+      });
+    });
+
+    const resetBtn = document.getElementById("resetChecks");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.checks = {};
+        localStorage.setItem(STORAGE_KEYS.checks, JSON.stringify(state.checks));
+        updateChecklistSummary();
+        showToast("체크리스트를 초기화했습니다.");
+        render();
+      });
+    }
+
+    const fxInput = document.getElementById("fxRateInput");
+    if (fxInput) {
+      fxInput.addEventListener("input", () => {
+        const val = parseFloat(fxInput.value);
+        if (!isNaN(val) && val > 0) {
+          state.fxRate = val;
+          localStorage.setItem(STORAGE_KEYS.fxRate, String(val));
+          const totalJPY = DATA.costs.confirmedTotal;
+          const perPersonJPY = Math.round(totalJPY / DATA.meta.travelerCount);
+          document.getElementById("fxTotalKRW").textContent = formatKRW(totalJPY);
+          document.getElementById("fxPerPersonKRW").textContent = formatKRW(perPersonJPY);
+          main.querySelectorAll(".fx-cell").forEach(cell => {
+            cell.textContent = formatKRW(cell.dataset.jpy);
+          });
+        }
+      });
+    }
+
+    const exitSearch = document.getElementById("exitSearchBtn");
+    if (exitSearch) {
+      exitSearch.addEventListener("click", () => {
+        state.searchQuery = "";
+        document.getElementById("globalSearch").value = "";
+        document.getElementById("clearSearch").classList.add("hidden");
+        render();
+      });
+    }
+  }
+
+  function render() {
+    renderTabs();
+    const main = document.getElementById("mainContent");
+
+    if (state.searchQuery.trim()) {
+      main.innerHTML = renderSearchResults(state.searchQuery);
+    } else if (state.activeTab === "reservations") {
+      main.innerHTML = renderReservationsView();
+    } else if (state.activeTab === "checklist") {
+      main.innerHTML = renderChecklistView();
+    } else {
+      const day = DATA.days.find(d => d.id === state.activeTab) || DATA.days[0];
+      main.innerHTML = renderDayView(day);
+    }
+
+    bindContentEvents();
+  }
+
+  function bootApp(decryptedData) {
+    DATA = decryptedData;
+    state.activeTab = loadActiveTab();
+
+    document.title = `${DATA.meta.title} 4박 5일 일정 (${DATA.meta.dateRange})`;
+    document.getElementById("heroTitle").textContent = DATA.meta.title;
+    document.getElementById("heroSubtitle").textContent = `${DATA.meta.dateRange} · 4박 5일 온천 & 시티 여행 가이드`;
+    document.getElementById("footerTitle").textContent = `${DATA.meta.title} 4박 5일 일정`;
+    document.getElementById("sheetLink").href = DATA.meta.sheetUrl;
+
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("appShell").classList.remove("hidden");
+
+    updateDDay();
+    updateChecklistSummary();
+
+    if (!appInitialized) {
+      appInitialized = true;
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem(STORAGE_KEYS.theme, next);
+      });
+
+      document.getElementById("lockBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEYS.savedPass);
+        sessionStorage.removeItem(STORAGE_KEYS.savedPass);
+        DATA = null;
+        document.title = "가족 여행 일정 | 2026";
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("lockScreen").classList.remove("hidden");
+        document.getElementById("passwordInput").value = "";
+        document.getElementById("lockError").classList.add("hidden");
+        document.getElementById("passwordInput").focus();
+        showToast("일정이 잠겼습니다.");
+      });
+
+      const searchInput = document.getElementById("globalSearch");
+      const clearBtn = document.getElementById("clearSearch");
+
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value;
+        clearBtn.classList.toggle("hidden", !state.searchQuery);
+        render();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        render();
+      });
+
+      document.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.jump;
+          state.searchQuery = "";
+          searchInput.value = "";
+          clearBtn.classList.add("hidden");
+          localStorage.setItem(STORAGE_KEYS.activeTab, state.activeTab);
+          history.replaceState(null, "", `#${state.activeTab}`);
+          render();
+          document.querySelector(".tabs-bar").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    render();
+  }
+
+  async function initGate() {
+    initTheme();
+
+    const form = document.getElementById("unlockForm");
+    const input = document.getElementById("passwordInput");
+    const btn = document.getElementById("unlockBtn");
+    const remember = document.getElementById("rememberPass");
+    const errEl = document.getElementById("lockError");
+    const card = document.getElementById("lockCard");
+
+    async function tryUnlock(pw, silent = false) {
+      btn.disabled = true;
+      btn.textContent = "확인 중...";
+      errEl.classList.add("hidden");
+
+      try {
+        const decrypted = await decryptTripData(pw);
+        if (!silent) {
+          if (remember.checked) {
+            localStorage.setItem(STORAGE_KEYS.savedPass, pw);
+          } else {
+            sessionStorage.setItem(STORAGE_KEYS.savedPass, pw);
+            localStorage.removeItem(STORAGE_KEYS.savedPass);
+          }
+        }
+        bootApp(decrypted);
+      } catch (e) {
+        if (silent) {
+          localStorage.removeItem(STORAGE_KEYS.savedPass);
+          sessionStorage.removeItem(STORAGE_KEYS.savedPass);
+        } else {
+          errEl.textContent = e.message === "INVALID_PASSWORD"
+            ? "비밀번호가 올바르지 않습니다. 다시 확인해 주세요."
+            : "복호화 중 오류가 발생했습니다. HTTPS 환경에서 열어주세요.";
+          errEl.classList.remove("hidden");
+          card.classList.remove("shake");
+          void card.offsetWidth;
+          card.classList.add("shake");
+          input.select();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "열기";
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pw = input.value.trim();
+      if (!pw) return;
+      tryUnlock(pw, false);
+    });
+
+    // Auto-unlock if previously remembered on this device
+    const saved = localStorage.getItem(STORAGE_KEYS.savedPass) || sessionStorage.getItem(STORAGE_KEYS.savedPass);
+    if (saved) {
+      await tryUnlock(saved, true);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", initGate);
+})();
