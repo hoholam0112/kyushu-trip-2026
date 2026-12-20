@@ -3,28 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>가족 여행 일정 | 2026</title>
-  <meta name="description" content="가족 전용 여행 일정 안내 페이지" />
+  <title>가족 여행 가이드 | 2026</title>
+  <meta name="description" content="가족 전용 여행 포켓 가이드북" />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Password Lock Screen -->
+  <!-- Password Lock Screen (D-1 Pocket Guidebook) -->
   <section id="lockScreen" class="lock-screen" aria-label="비밀번호 입력">
     <div class="lock-card" id="lockCard">
-      <div class="lock-icon-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-      </div>
-      <span class="lock-eyebrow">FAMILY TRAVEL GUIDE</span>
+      <span class="eyebrow-badge">POCKET GUIDE · 2026</span>
       <h1 class="lock-title">가족 전용 여행 일정</h1>
-      <p class="lock-desc">비밀번호를 입력하면 일정과 예약 정보를 확인할 수 있습니다.</p>
+      <p class="lock-desc">비밀번호를 입력하면 4박 5일 일정과<br />확정 예약 정보를 확인할 수 있습니다.</p>
 
       <form id="unlockForm" class="lock-form" autocomplete="off">
         <div class="lock-input-row">
@@ -45,7 +36,7 @@
         </label>
         <p id="lockError" class="lock-error hidden" role="alert"></p>
       </form>
-      <p class="lock-footnote">AES-256 암호화로 보호되는 비공개 일정입니다.</p>
+      <p class="lock-footnote">AES-256 암호화로 보호되는 비공개 일정</p>
     </div>
   </section>
 
@@ -55,12 +46,12 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="brand-text">KYUSHU 2026</span>
+          <span class="brand-mark" aria-hidden="true">KYUSHU</span>
+          <span class="brand-year">2026</span>
         </div>
         <div class="topbar-actions">
           <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="globalSearch" type="search" placeholder="장소, 식당, 버스 검색..." aria-label="일정 검색" />
             <button id="clearSearch" class="clear-search hidden" type="button" aria-label="검색어 지우기">&times;</button>
           </div>
@@ -75,60 +66,39 @@
       </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-top">
-          <span class="hero-badge" id="ddayBadge">2026 겨울 규슈</span>
-          <span class="hero-pill">성인 3명 · 동행자 공유용</span>
-        </div>
-        <h1 class="hero-title" id="heroTitle"></h1>
-        <p class="hero-subtitle" id="heroSubtitle"></p>
-
-        <div class="hero-stats">
-          <button class="stat-card" type="button" data-jump="day1">
-            <span class="stat-label">여행 일정</span>
-            <strong class="stat-value">4박 5일</strong>
-            <span class="stat-sub">벳푸 2박 · 하카타 2박</span>
-          </button>
-          <button class="stat-card" type="button" data-jump="reservations">
-            <span class="stat-label">확정 예약</span>
-            <strong class="stat-value">6건 완료</strong>
-            <span class="stat-sub">항공 2 · 버스 2 · 숙소 2</span>
-          </button>
-          <button class="stat-card" type="button" data-jump="reservations">
-            <span class="stat-label">확정 예산 (3인)</span>
-            <strong class="stat-value">¥130,805</strong>
-            <span class="stat-sub">1인 약 ¥43,602</span>
-          </button>
-          <button class="stat-card" type="button" data-jump="checklist">
-            <span class="stat-label">출발 전 체크리스트</span>
-            <strong class="stat-value" id="heroCheckStat">0 / 11</strong>
-            <span class="stat-sub" id="heroCheckSub">미완료 항목 확인</span>
-          </button>
+    <!-- Masthead (Monocle Pocket Guidebook Style) -->
+    <section class="masthead">
+      <div class="container">
+        <div class="masthead-inner">
+          <div class="masthead-left">
+            <span class="eyebrow-badge">POCKET GUIDE · 2026</span>
+            <h1 class="masthead-title" id="heroTitle"></h1>
+            <p class="masthead-sub" id="heroSubtitle"></p>
+          </div>
+          <div class="masthead-pills">
+            <button type="button" class="pill-dark" id="ddayBadge" data-jump="day1">D-6</button>
+            <button type="button" class="pill-light" id="heroCheckPill" data-jump="checklist">체크 0/11</button>
+            <button type="button" class="pill-teal" data-jump="reservations">예산 ¥130,805</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sticky Tab Navigation -->
+    <!-- Sticky Segmented Navigation -->
     <nav class="tabs-bar" aria-label="일정 탭 탐색">
       <div class="container">
-        <div class="tabs-scroll" id="tabsContainer" role="tablist">
-          <!-- Populated by app.js -->
-        </div>
+        <div class="tabs-scroll" id="tabsContainer" role="tablist"></div>
       </div>
     </nav>
 
     <!-- Main Content -->
-    <main class="container main-content" id="mainContent">
-      <!-- Rendered dynamically by app.js -->
-    </main>
+    <main class="container main-content" id="mainContent"></main>
 
     <!-- Footer -->
     <footer class="footer">
       <div class="container footer-inner">
         <div>
-          <strong id="footerTitle">여행 일정</strong>
+          <strong id="footerTitle">여행 포켓 가이드</strong>
           <p class="footer-note">체크리스트 완료 상태와 환율 설정은 현재 브라우저에 자동 저장됩니다.</p>
         </div>
         <div class="footer-actions">

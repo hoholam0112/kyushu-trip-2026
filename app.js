@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEYS = {
-    theme: "kyushu2026_theme",
+    theme: "kyushu2026_theme_d1",
     checks: "kyushu2026_checks",
     fxRate: "kyushu2026_fxRate",
     activeTab: "kyushu2026_activeTab",
@@ -147,10 +147,10 @@
     }
   }
 
+  // D-1 defaults to crisp Pocket Guidebook Light Mode unless user toggles dark
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEYS.theme);
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    applyTheme(saved || (prefersDark ? "dark" : "light"));
+    applyTheme(saved || "light");
   }
 
   function updateDDay() {
@@ -161,21 +161,20 @@
     const end = new Date(2026, 11, 30);
     const diff = Math.round((start - today) / (1000 * 60 * 60 * 24));
     if (diff > 0) {
-      badge.textContent = `출발 D-${diff}`;
+      badge.textContent = `D-${diff}`;
     } else if (today <= end) {
       const dayNum = Math.round((today - start) / (1000 * 60 * 60 * 24)) + 1;
-      badge.textContent = `여행 ${dayNum}일차 진행 중`;
+      badge.textContent = `DAY ${dayNum}`;
     } else {
-      badge.textContent = "2026 겨울 규슈 여행";
+      badge.textContent = "4박 5일";
     }
   }
 
   function updateChecklistSummary() {
     const total = DATA.checklist.length;
     const done = DATA.checklist.filter(item => state.checks[item.id]).length;
-    document.getElementById("heroCheckStat").textContent = `${done} / ${total}`;
-    document.getElementById("heroCheckSub").textContent =
-      done === total ? "모든 준비 완료!" : `남은 항목 ${total - done}건`;
+    const pill = document.getElementById("heroCheckPill");
+    if (pill) pill.textContent = `체크 ${done}/${total}`;
   }
 
   function renderTabs() {
@@ -189,23 +188,26 @@
         label: d.shortLabel,
         sub: d.date.split(" ")[0]
       })),
-      { id: "reservations", label: "확정 예약 · 비용" },
+      { id: "reservations", label: "확정 예약 · 비용", accent: true },
       { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
     ];
 
-    container.innerHTML = tabs.map(t => `
-      <button
-        type="button"
-        role="tab"
-        aria-selected="${state.activeTab === t.id && !state.searchQuery}"
-        class="tab-btn ${state.activeTab === t.id && !state.searchQuery ? "active" : ""}"
-        data-tab="${t.id}"
-      >
-        <span>${t.label}</span>
-        ${t.sub ? `<span class="tab-sub">${t.sub}</span>` : ""}
-        ${t.badge ? `<span class="tab-badge">${t.badge}</span>` : ""}
-      </button>
-    `).join("");
+    container.innerHTML = tabs.map(t => {
+      const isActive = state.activeTab === t.id && !state.searchQuery;
+      return `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${isActive}"
+          class="tab-btn ${t.accent ? "tab-accent" : ""} ${isActive ? "active" : ""}"
+          data-tab="${t.id}"
+        >
+          <span>${t.label}</span>
+          ${t.sub ? `<span class="tab-sub">${t.sub}</span>` : ""}
+          ${t.badge ? `<span class="tab-badge">${t.badge}</span>` : ""}
+        </button>
+      `;
+    }).join("");
 
     container.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -223,7 +225,7 @@
     });
   }
 
-  function renderEventCard(item, dayColor, dayTagLabel = "") {
+  function renderScheduleRow(item, dayTagLabel = "") {
     const restHtml = item.restaurants && item.restaurants.length ? `
       <div class="restaurants-section">
         <div class="restaurants-heading">🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")}</div>
@@ -244,14 +246,14 @@
                 ${(r.rating || r.location) ? `
                   <div class="rest-meta">
                     ${r.rating ? `<span class="rest-rating">★ ${escapeHtml(r.rating)}</span>` : ""}
-                    ${r.location ? `<span>📍 ${escapeHtml(r.location)}</span>` : ""}
+                    ${r.location ? `<span>${escapeHtml(r.location)}</span>` : ""}
                   </div>
                 ` : ""}
                 ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
                 ${r.mapUrl ? `
-                  <a class="rest-map-btn" href="${r.mapUrl}" target="_blank" rel="noopener noreferrer">
-                    구글 지도 열기 ↗
-                  </a>
+                  <div class="rest-map-btn">
+                    <a href="${r.mapUrl}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
+                  </div>
                 ` : ""}
               </div>
             `;
@@ -263,7 +265,7 @@
     const linksHtml = item.links && item.links.length ? `
       <div class="action-links">
         ${item.links.map(l => `
-          <a class="pill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+          <a class="cta-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
         `).join("")}
       </div>
     ` : "";
@@ -287,33 +289,33 @@
     ` : "";
 
     return `
-      <div class="timeline-item" style="--day-color: ${dayColor}">
-        <span class="timeline-dot" aria-hidden="true"></span>
-        <article class="event-card">
-          <div class="event-header">
-            <div class="event-meta">
-              ${dayTagLabel ? `<span class="day-area">${escapeHtml(dayTagLabel)}</span>` : ""}
-              <span class="time-badge">🕒 ${escapeHtml(item.time)}</span>
-              <span class="cat-badge cat-${escapeHtml(item.category)}">${escapeHtml(item.category)}</span>
-            </div>
+      <article class="schedule-row">
+        <div class="row-left">
+          <div>
+            ${dayTagLabel ? `<div class="row-day-tag">${escapeHtml(dayTagLabel)}</div>` : ""}
+            <div class="row-time mono-num">${escapeHtml(item.time)}</div>
           </div>
-          <h3 class="event-title">${escapeHtml(item.title)}</h3>
-          ${item.transit ? `
-            <div class="event-transit">
-              <span class="event-transit-icon">이동</span>
-              <div>${linkifyPhones(item.transit)}</div>
-            </div>
-          ` : ""}
+          <span class="row-cat cat-${escapeHtml(item.category)}">
+            <span class="cat-dot" aria-hidden="true"></span>
+            ${escapeHtml(item.category)}
+          </span>
+        </div>
+
+        <div class="row-body">
+          <h3 class="row-title">${escapeHtml(item.title)}</h3>
+          ${item.transit ? `<p class="row-transit">${linkifyPhones(item.transit)}</p>` : ""}
           ${item.cost && item.cost !== "-" ? `
-            <div class="event-cost">💴 ${linkifyPhones(item.cost)}</div>
+            <div class="tag-row">
+              <span class="info-tag">💴 ${linkifyPhones(item.cost)}</span>
+            </div>
           ` : ""}
           ${alertsHtml}
           ${planBHtml}
           ${tipsHtml}
           ${linksHtml}
           ${restHtml}
-        </article>
-      </div>
+        </div>
+      </article>
     `;
   }
 
@@ -324,14 +326,10 @@
       : day.items.filter(i => i.category === state.categoryFilter);
 
     return `
-      <section class="day-banner" style="--day-color: ${day.themeColor}">
-        <div class="day-banner-top">
-          <span class="day-tag">DAY ${day.dayNumber} · ${escapeHtml(day.date)}</span>
-          <span class="day-area">${escapeHtml(day.area)}</span>
-        </div>
-        <h2 class="day-title">${escapeHtml(day.fullTitle)}</h2>
-        <div class="day-stay">🏨 ${escapeHtml(day.stay)}</div>
-      </section>
+      <div class="day-strip">
+        <h2 class="day-strip-title">DAY ${day.dayNumber} · ${escapeHtml(day.fullTitle)}</h2>
+        <span class="day-strip-stay">🏨 ${escapeHtml(day.stay)}</span>
+      </div>
 
       <div class="filter-bar" role="group" aria-label="카테고리 필터">
         ${categories.map(cat => `
@@ -341,8 +339,8 @@
         `).join("")}
       </div>
 
-      <div class="timeline">
-        ${filtered.map(item => renderEventCard(item, day.themeColor)).join("")}
+      <div class="schedule-list">
+        ${filtered.map(item => renderScheduleRow(item)).join("")}
       </div>
     `;
   }
@@ -358,11 +356,11 @@
           <span class="res-pax">${escapeHtml(r.pax)}</span>
         </div>
         <h3 class="res-title">${escapeHtml(r.title)}</h3>
-        <div class="res-datetime">📅 ${escapeHtml(r.datetime)}</div>
+        <div class="res-datetime mono-num">📅 ${escapeHtml(r.datetime)}</div>
 
         <div class="res-code-row">
           <div>
-            <small style="color:var(--text-muted);display:block;font-size:0.72rem;">${escapeHtml(r.codeLabel || "예약번호 / 편명")}</small>
+            <small style="color:var(--text-muted);display:block;font-size:0.71rem;font-weight:700;">${escapeHtml(r.codeLabel || "예약번호 / 편명")}</small>
             <span class="res-code">${escapeHtml(r.code)}</span>
           </div>
           <button type="button" class="copy-btn" data-copy="${escapeHtml(r.code)}" data-label="예약번호">복사</button>
@@ -394,7 +392,7 @@
         ${r.links && r.links.length ? `
           <div class="action-links" style="margin-top:4px;">
             ${r.links.map(l => `
-              <a class="pill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+              <a class="cta-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
             `).join("")}
           </div>
         ` : ""}
@@ -402,7 +400,7 @@
     `).join("");
 
     return `
-      <h2 class="section-title">확정 예약 요약 <span class="day-area">성인 3명 기준</span></h2>
+      <h2 class="section-title">확정 예약 요약 <span class="info-tag">성인 3명 기준</span></h2>
       <div class="res-grid">${resCards}</div>
 
       <h2 class="section-title">확정 비용 요약 &amp; 1/N 환산</h2>
@@ -414,8 +412,8 @@
             <span>원</span>
           </label>
           <div class="fx-summary">
-            <span>팀 합계: <strong>${formatJPY(totalJPY)}</strong> (<span id="fxTotalKRW">${formatKRW(totalJPY)}</span>)</span>
-            <span>1인 (÷3): <strong>${formatJPY(perPersonJPY)}</strong> (<span id="fxPerPersonKRW">${formatKRW(perPersonJPY)}</span>)</span>
+            <span>팀 합계: <strong class="mono-num">${formatJPY(totalJPY)}</strong> (<span id="fxTotalKRW" class="mono-num">${formatKRW(totalJPY)}</span>)</span>
+            <span>1인 (÷3): <strong class="mono-num">${formatJPY(perPersonJPY)}</strong> (<span id="fxPerPersonKRW" class="mono-num">${formatKRW(perPersonJPY)}</span>)</span>
           </div>
         </div>
 
@@ -441,7 +439,7 @@
                   <td class="num">${c.qty}</td>
                   <td class="num">${formatJPY(c.total)}</td>
                   <td class="num fx-cell" data-jpy="${c.total}">${formatKRW(c.total)}</td>
-                  <td style="color:var(--text-secondary);font-size:0.82rem;">${escapeHtml(c.note)}</td>
+                  <td style="color:var(--text-muted);font-size:0.8rem;">${escapeHtml(c.note)}</td>
                 </tr>
               `).join("")}
               <tr class="total-row">
@@ -455,7 +453,7 @@
         </div>
       </div>
 
-      <h3 class="section-title" style="font-size:1.02rem;margin-top:24px;">참고 비용 (미확정 · 정가 기준, 합계 제외)</h3>
+      <h3 class="section-title" style="font-size:1rem;margin-top:22px;">참고 비용 (미확정 · 정가 기준, 합계 제외)</h3>
       <div class="budget-panel">
         <div class="table-wrap">
           <table class="cost-table">
@@ -479,7 +477,7 @@
                   <td class="num">${c.qty}</td>
                   <td class="num">${formatJPY(c.total)}</td>
                   <td class="num fx-cell" data-jpy="${c.total}">${formatKRW(c.total)}</td>
-                  <td style="color:var(--text-secondary);font-size:0.82rem;">${escapeHtml(c.note)}</td>
+                  <td style="color:var(--text-muted);font-size:0.8rem;">${escapeHtml(c.note)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -507,7 +505,7 @@
         <div class="progress-row">
           <div>
             <strong style="font-size:1.05rem;">출발 전 체크리스트</strong>
-            <span style="color:var(--text-muted);font-size:0.85rem;margin-left:8px;">${done} / ${total}건 완료 (${pct}%)</span>
+            <span class="mono-num" style="color:var(--text-muted);font-size:0.84rem;margin-left:8px;">${done} / ${total}건 완료 (${pct}%)</span>
           </div>
           ${done > 0 ? `<button type="button" id="resetChecks" class="copy-btn">초기화</button>` : ""}
         </div>
@@ -541,7 +539,7 @@
                 ${item.links && item.links.length ? `
                   <div class="action-links" style="margin-top:8px;">
                     ${item.links.map(l => `
-                      <a class="pill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+                      <a class="cta-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
                     `).join("")}
                   </div>
                 ` : ""}
@@ -572,8 +570,8 @@
         <button type="button" class="copy-btn" id="exitSearchBtn">검색 닫기</button>
       </div>
       ${matches.length ? `
-        <div class="timeline">
-          ${matches.map(m => renderEventCard(m.item, m.day.themeColor, `${m.day.shortLabel} ${m.day.date}`)).join("")}
+        <div class="schedule-list">
+          ${matches.map(m => renderScheduleRow(m.item, `${m.day.shortLabel} ${m.day.date}`)).join("")}
         </div>
       ` : `
         <div class="empty-state">일치하는 일정이나 식당을 찾지 못했습니다.</div>
@@ -675,10 +673,12 @@
     DATA = decryptedData;
     state.activeTab = loadActiveTab();
 
-    document.title = `${DATA.meta.title} 4박 5일 일정 (${DATA.meta.dateRange})`;
+    const perPersonJPY = Math.round(DATA.costs.confirmedTotal / DATA.meta.travelerCount);
+    document.title = `${DATA.meta.title} 4박 5일 가이드`;
     document.getElementById("heroTitle").textContent = DATA.meta.title;
-    document.getElementById("heroSubtitle").textContent = `${DATA.meta.dateRange} · 4박 5일 온천 & 시티 여행 가이드`;
-    document.getElementById("footerTitle").textContent = `${DATA.meta.title} 4박 5일 일정`;
+    document.getElementById("heroSubtitle").textContent =
+      `${DATA.meta.dateRange} · ${DATA.meta.travelers} · 확정 예산 ${formatJPY(DATA.costs.confirmedTotal)} (1인 ${formatJPY(perPersonJPY)})`;
+    document.getElementById("footerTitle").textContent = `${DATA.meta.title} 4박 5일 포켓 가이드`;
     document.getElementById("sheetLink").href = DATA.meta.sheetUrl;
 
     document.getElementById("lockScreen").classList.add("hidden");
@@ -700,7 +700,7 @@
         localStorage.removeItem(STORAGE_KEYS.savedPass);
         sessionStorage.removeItem(STORAGE_KEYS.savedPass);
         DATA = null;
-        document.title = "가족 여행 일정 | 2026";
+        document.title = "가족 여행 가이드 | 2026";
         document.getElementById("appShell").classList.add("hidden");
         document.getElementById("lockScreen").classList.remove("hidden");
         document.getElementById("passwordInput").value = "";
@@ -795,7 +795,6 @@
       tryUnlock(pw, false);
     });
 
-    // Auto-unlock if previously remembered on this device
     const saved = localStorage.getItem(STORAGE_KEYS.savedPass) || sessionStorage.getItem(STORAGE_KEYS.savedPass);
     if (saved) {
       await tryUnlock(saved, true);
