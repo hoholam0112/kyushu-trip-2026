@@ -550,13 +550,16 @@
     if (t.includes("하카타역 일루미네이션")) {
       links.push({ label: "하카타역 앞 광장 지도", url: gmapSearch("JR博多駅前広場") });
     }
+    if (t.includes("치이카와 랜드")) {
+      links.push({ label: "치이카와 랜드(파르코 8F) 지도", url: gmapSearch("ちいかわらんど 福岡パルコ店") });
+    }
     if (t.includes("구시다 신사")) {
       links.push(
         { label: "구시다 신사 지도", url: gmapSearch("櫛田神社 福岡") },
         { label: "가와바타 상점가 지도", url: gmapSearch("川端通商店街 福岡") }
       );
     }
-    if (t.includes("캐널시티 분수쇼")) {
+    if (t.includes("캐널시티")) {
       links.push({ label: "캐널시티 하카타 지도", url: gmapSearch("キャナルシティ博多") });
     }
     if (t.includes("텐진 지하상가")) {
@@ -570,6 +573,9 @@
     }
     if (t.includes("모모치하마 해변")) {
       links.push({ label: "모모치하마 해변 지도", url: gmapSearch("シーサイドももち海浜公園") });
+    }
+    if (t.includes("나카스 리버크루즈")) {
+      links.push({ label: "리버크루즈 승선장(후쿠하쿠 데아이 다리) 지도", url: gmapSearch("福博であい橋 乗船場 福岡") });
     }
     if (t.includes("나카스 히카리노")) {
       links.push({ label: "나카스 강변 지도", url: gmapSearch("中洲川端 福岡") });
@@ -659,7 +665,7 @@
         }
       ];
     }
-    if (t.includes("캐널시티 분수쇼")) {
+    if (t.includes("캐널시티")) {
       return [
         {
           caption: "캐널시티 하카타",
@@ -704,12 +710,12 @@
         }
       ];
     }
-    if (t.includes("나카스 히카리노")) {
+    if (t.includes("나카스 히카리노") || t.includes("나카스 리버크루즈")) {
       return [
         {
-          caption: "나카스 강변 야경",
+          caption: "나카스 강변 야경 (리버크루즈)",
           url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Nakasu02.jpg/960px-Nakasu02.jpg",
-          mapUrl: gmapSearch("中洲川端 福岡")
+          mapUrl: gmapSearch("福博であい橋 乗船場 福岡")
         }
       ];
     }
