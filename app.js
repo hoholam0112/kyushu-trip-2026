@@ -24,7 +24,7 @@
           priceLabel: "약 ¥160~¥173",
           tag: "규슈 필수",
           tip: "바닐라 아이스크림에 초콜릿과 바삭한 쿠키 크런치가 듬뿍 · 막대 당첨 뽑기 재미까지!",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ghiacciolo_alla_menta.jpg/960px-Ghiacciolo_alla_menta.jpg"
+          photo: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Black_Mont_Blanc_2.JPG"
         },
         {
           id: "kb-k-2",
