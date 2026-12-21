@@ -1664,6 +1664,22 @@
         priceJpy: 4708
       };
     }
+    if (name.includes("라 루슈") || name.includes("LA RUCHE")) {
+      return {
+        photo: "https://cafelaruche.jp/wp-content/uploads/2020/08/420ec2827c242fea85c264f0ac37a1e4-750x750.jpg",
+        dish: "긴린코 호수 테라스 · 베이커리 & 커피",
+        priceLabel: "음료 ¥600~¥800 · 빵·디저트 ¥400~",
+        priceJpy: 700
+      };
+    }
+    if (name.includes("텐죠사지키")) {
+      return {
+        photo: "https://www.kamenoi-bessou.jp/assets/img/orig/a__mg_7789.jpg",
+        dish: "시그니처 치즈케이크 몽유후(モン・ユフ) & 커피",
+        priceLabel: "몽유후 약 ¥600대 · 커피 약 ¥700대",
+        priceJpy: 1300
+      };
+    }
     return null;
   }
 
