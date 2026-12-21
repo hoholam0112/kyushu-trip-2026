@@ -703,6 +703,8 @@
   let state = {
     activeTab: "day1",
     lastDayTab: "day1",
+    lastShoppingTab: "convenience",
+    lastPrepTab: "packing",
     categoryFilter: "전체",
     checklistFilter: "전체",
     konbiniFilter: "all",
@@ -1061,14 +1063,23 @@
     if (mobBadge) mobBadge.textContent = `${done}/${total}`;
   }
 
+  function getSectionForTab(tabId) {
+    if (tabId === "reservations") return "reservations";
+    if (tabId === "convenience" || tabId === "souvenirs") return "shopping";
+    if (tabId === "packing" || tabId === "checklist") return "prep";
+    return "itinerary";
+  }
+
+  function rememberTabForSection(tabId) {
+    if (tabId.startsWith("day")) state.lastDayTab = tabId;
+    else if (tabId === "convenience" || tabId === "souvenirs") state.lastShoppingTab = tabId;
+    else if (tabId === "packing" || tabId === "checklist") state.lastPrepTab = tabId;
+  }
+
   function updateMobileBottomNav() {
     const nav = document.getElementById("mobileBottomNav");
     if (!nav) return;
-    const activeKey = state.activeTab === "reservations"
-      ? "reservations"
-      : state.activeTab === "checklist"
-        ? "checklist"
-        : "itinerary";
+    const activeKey = getSectionForTab(state.activeTab);
     nav.querySelectorAll("[data-mob-nav]").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.mobNav === activeKey);
     });
@@ -1134,37 +1145,100 @@
     sheet.setAttribute("aria-hidden", "true");
   }
 
+  function switchToTab(tabId) {
+    state.activeTab = tabId;
+    rememberTabForSection(tabId);
+    state.categoryFilter = "전체";
+    if (state.searchQuery) {
+      state.searchQuery = "";
+      document.getElementById("globalSearch").value = "";
+      document.getElementById("clearSearch").classList.add("hidden");
+    }
+    localStorage.setItem(STORAGE_KEYS.activeTab, state.activeTab);
+    history.replaceState(null, "", `#${state.activeTab}`);
+    render();
+  }
+
   function renderTabs() {
-    const container = document.getElementById("tabsContainer");
+    const primaryContainer = document.getElementById("primaryTabsContainer");
+    const subWrap = document.getElementById("subTabsWrap");
+    const subContainer = document.getElementById("tabsContainer");
+
     const doneCount = DATA.checklist.filter(i => state.checks[i.id]).length;
     const totalChecks = DATA.checklist.length;
     const allPackingItems = [...PACKING_DATA.flatMap(c => c.items), ...state.packingCustom];
     const packedDone = allPackingItems.filter(i => state.packingChecks[i.id]).length;
     const packedTotal = allPackingItems.length;
+    const konbiniTotal = KONBINI_DATA.reduce((s, b) => s + b.items.length, 0);
+    const souvenirTotal = SOUVENIR_DATA.reduce((s, c) => s + c.items.length, 0);
 
+    const activeSection = getSectionForTab(state.activeTab);
     const todayDayId = getTodayTripDayId();
-    const tabs = [
-      ...DATA.days.map(d => ({
+
+    const primaryTabs = [
+      { id: "itinerary", icon: "📅", label: "일정", target: state.lastDayTab || "day1" },
+      { id: "reservations", icon: "🎫", label: "예약 · 비용", target: "reservations" },
+      { id: "shopping", icon: "🛍️", label: "쇼핑 · 먹거리", target: state.lastShoppingTab || "convenience" },
+      { id: "prep", icon: "✅", label: "출발 준비", target: state.lastPrepTab || "packing" }
+    ];
+
+    primaryContainer.innerHTML = primaryTabs.map(p => {
+      const isActive = activeSection === p.id && !state.searchQuery;
+      return `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${isActive}"
+          class="primary-tab-btn ${isActive ? "active" : ""}"
+          data-primary-target="${p.target}"
+        >
+          <span class="primary-tab-icon" aria-hidden="true">${p.icon}</span>
+          <span>${p.label}</span>
+        </button>
+      `;
+    }).join("");
+
+    primaryContainer.querySelectorAll(".primary-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchToTab(btn.dataset.primaryTarget);
+      });
+    });
+
+    let subTabs = [];
+    if (activeSection === "itinerary") {
+      subTabs = DATA.days.map(d => ({
         id: d.id,
         label: d.shortLabel,
         sub: d.date.split(" ")[0],
         isToday: d.id === todayDayId
-      })),
-      { id: "reservations", label: "확정 예약 · 비용", accent: true },
-      { id: "convenience", label: "편의점" },
-      { id: "souvenirs", label: "기념품" },
-      { id: "packing", label: "준비물", badge: `${packedDone}/${packedTotal}` },
-      { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
-    ];
+      }));
+    } else if (activeSection === "shopping") {
+      subTabs = [
+        { id: "convenience", label: "🏪 편의점", badge: `${konbiniTotal}` },
+        { id: "souvenirs", label: "🎁 기념품 · 특산품", badge: `${souvenirTotal}` }
+      ];
+    } else if (activeSection === "prep") {
+      subTabs = [
+        { id: "packing", label: "🧳 준비물", badge: `${packedDone}/${packedTotal}` },
+        { id: "checklist", label: "📋 출발 체크리스트", badge: `${doneCount}/${totalChecks}` }
+      ];
+    }
 
-    container.innerHTML = tabs.map(t => {
+    if (subTabs.length === 0 || state.searchQuery) {
+      subWrap.classList.add("hidden");
+      subContainer.innerHTML = "";
+      return;
+    }
+
+    subWrap.classList.remove("hidden");
+    subContainer.innerHTML = subTabs.map(t => {
       const isActive = state.activeTab === t.id && !state.searchQuery;
       return `
         <button
           type="button"
           role="tab"
           aria-selected="${isActive}"
-          class="tab-btn ${t.accent ? "tab-accent" : ""} ${isActive ? "active" : ""}"
+          class="tab-btn ${isActive ? "active" : ""}"
           data-tab="${t.id}"
         >
           <span>${t.label}</span>
@@ -1175,19 +1249,9 @@
       `;
     }).join("");
 
-    container.querySelectorAll(".tab-btn").forEach(btn => {
+    subContainer.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.activeTab = btn.dataset.tab;
-        if (state.activeTab.startsWith("day")) state.lastDayTab = state.activeTab;
-        state.categoryFilter = "전체";
-        if (state.searchQuery) {
-          state.searchQuery = "";
-          document.getElementById("globalSearch").value = "";
-          document.getElementById("clearSearch").classList.add("hidden");
-        }
-        localStorage.setItem(STORAGE_KEYS.activeTab, state.activeTab);
-        history.replaceState(null, "", `#${state.activeTab}`);
-        render();
+        switchToTab(btn.dataset.tab);
       });
     });
   }
@@ -2427,6 +2491,7 @@
   function bootApp(decryptedData) {
     DATA = decryptedData;
     state.activeTab = loadActiveTab();
+    rememberTabForSection(state.activeTab);
 
     const perPersonJPY = Math.round(DATA.costs.confirmedTotal / DATA.meta.travelerCount);
     document.title = `${DATA.meta.title} 4박 5일 가이드`;
@@ -2507,13 +2572,14 @@
             openContactsSheet();
             return;
           }
-          state.activeTab = target === "itinerary" ? (state.lastDayTab || "day1") : target;
-          state.searchQuery = "";
-          searchInput.value = "";
-          clearBtn.classList.add("hidden");
-          localStorage.setItem(STORAGE_KEYS.activeTab, state.activeTab);
-          history.replaceState(null, "", `#${state.activeTab}`);
-          render();
+          const nextTab = target === "itinerary"
+            ? (state.lastDayTab || "day1")
+            : target === "shopping"
+              ? (state.lastShoppingTab || "convenience")
+              : target === "prep"
+                ? (state.lastPrepTab || "packing")
+                : target;
+          switchToTab(nextTab);
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });

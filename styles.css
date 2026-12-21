@@ -474,7 +474,7 @@ button {
 }
 
 /* ============================================================
-   Sticky Segmented Tabs
+   Sticky 2-Level Navigation (Primary 4 Sections + Sub-tabs)
    ============================================================ */
 .tabs-bar {
   position: sticky;
@@ -484,11 +484,54 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.primary-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px 0 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.primary-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px 11px;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.primary-tab-btn:hover {
+  color: var(--text);
+}
+
+.primary-tab-btn.active {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+.primary-tab-icon {
+  font-size: 0.92rem;
+}
+
+.sub-tabs-wrap {
+  background: var(--bg);
+}
+
 .tabs-scroll {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 12px 0;
+  padding: 10px 0;
   scrollbar-width: none;
 }
 
@@ -2238,9 +2281,21 @@ button {
    Responsive & Print
    ============================================================ */
 @media (max-width: 720px) {
+  .primary-tabs {
+    gap: 2px;
+    padding-top: 6px;
+  }
+  .primary-tab-btn {
+    font-size: 0.78rem;
+    padding: 8px 4px 9px;
+    gap: 4px;
+  }
+  .primary-tab-icon {
+    font-size: 0.82rem;
+  }
   .mobile-bottom-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     left: 0;
     right: 0;
