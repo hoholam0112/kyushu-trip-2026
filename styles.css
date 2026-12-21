@@ -1233,6 +1233,68 @@ button {
   color: var(--text-secondary);
 }
 
+.rest-photo-wrap {
+  position: relative;
+  width: calc(100% + 26px);
+  margin: -12px -13px 6px;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
+  overflow: hidden;
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+  border-bottom: 1px solid var(--border);
+  cursor: zoom-in;
+}
+
+.rest-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.rest-photo-wrap:hover img {
+  transform: scale(1.04);
+}
+
+.rest-photo-zoom {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(17, 17, 17, 0.72);
+  color: #FFFFFF;
+  font-size: 0.67rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.rest-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.rest-price strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.rest-price span {
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
 .rest-wait {
   display: flex;
   flex-direction: column;

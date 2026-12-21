@@ -1543,6 +1543,130 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.name || "") + " 벳푸")}`;
   }
 
+  function getRestaurantMedia(name = "") {
+    if (name.includes("카메쇼")) {
+      return {
+        photo: "https://ximg.retty.me/crop/s800x800/q80/das/-/retty/img_repo/2l/01/40122448.jpg",
+        dish: "제철 회전초밥 (세키아지·참치 등)",
+        priceLabel: "¥130~¥450/접시 · 1인 약 ¥2,000",
+        priceJpy: 2000
+      };
+    }
+    if (name.includes("로바타 진")) {
+      return {
+        photo: "https://ximg.retty.me/crop/s800x800/q80/das/-/retty/img_repo/2l/01/39452075.jpg",
+        dish: "토리텐 · 제철 사시미 & 화로구이",
+        priceLabel: "토리텐 ¥580 · 사시미 ¥1,200 · 1인 약 ¥3,500",
+        priceJpy: 3500
+      };
+    }
+    if (name.includes("야키니쿠 본")) {
+      return {
+        photo: "https://www.yakitoribon.com/shared/img/yakiniku/sec3_img01.jpg",
+        dish: "오이타 분고규 · 와규 야키니쿠",
+        priceLabel: "갈비 ¥990~ · 1인 약 ¥3,500",
+        priceJpy: 3500
+      };
+    }
+    if (name.includes("유후마부시")) {
+      return {
+        photo: "https://yufumabushi-shin.com/img/menu_001_beef.jpg",
+        dish: "분고규 · 장어 · 토종닭 마부시 솥밥",
+        priceLabel: "분고규/장어 ¥3,200 · 토종닭 ¥2,850",
+        priceJpy: 3200
+      };
+    }
+    if (name.includes("코하루 우동")) {
+      return {
+        photo: "https://ximg.retty.me/crop/s800x800/q80/das/-/retty/img_repo/2l/01/16778232.jpg",
+        dish: "고보텐(우엉튀김) 우동",
+        priceLabel: "고보텐 우동 ¥780 (런치 ~¥1,000)",
+        priceJpy: 780
+      };
+    }
+    if (name.includes("유노타케안")) {
+      return {
+        photo: "https://www.kamenoi-bessou.jp/assets/img/orig/1_yunotakean_0411_001.jpg",
+        dish: "분고규 스테이크 덮밥 · 장어덮밥",
+        priceLabel: "스테이크 덮밥 ¥2,980 · 장어 ¥5,500",
+        priceJpy: 2980
+      };
+    }
+    if (name.includes("탄야")) {
+      return {
+        photo: "https://www.hakata-1bangai.com/data/recommends/330/330_1_l.jpg",
+        dish: "우설 아침 정식 · 우설 구이 정식",
+        priceLabel: "아침 정식 ¥790 · 일반 정식 ¥1,780~",
+        priceJpy: 790
+      };
+    }
+    if (name.includes("다이치노 우동")) {
+      return {
+        photo: "https://daichinoudon.com/wp-content/uploads/2020/02/20200211_menu_image03.jpg",
+        dish: "거대 우엉튀김(고보텐) 우동",
+        priceLabel: "고보텐 우동 ¥600 · 고기 우엉 ¥800",
+        priceJpy: 800
+      };
+    }
+    if (name.includes("신신") || name.includes("ShinShin")) {
+      return {
+        photo: "https://www.hakata-shinshin.com/wordpress/wp-content/uploads/2013/12/1.jpg",
+        dish: "하카타 신신 돈코츠 라멘",
+        priceLabel: "하카타 라멘 ¥870 (교자·볶음밥 별도)",
+        priceJpy: 870
+      };
+    }
+    if (name.includes("마에다야")) {
+      return {
+        photo: "https://motsunabe-maedaya.com/media/CACHE/images/maedaya/pot/2025/09/18/b3b0832b-9cbc-419c-98df-199c47de5bf7/e5bb13c640e2b6ff4bf758716bdf1efb.png",
+        dish: "와규 미소 모츠나베",
+        priceLabel: "와규 모츠나베 1인 ¥2,068 (2인 이상)",
+        priceJpy: 2068
+      };
+    }
+    if (name.includes("오오야마")) {
+      return {
+        photo: "https://www.motu-ooyama.com/wp/wp-content/themes/motu-ooyama/common/images/visual.jpg",
+        dish: "미소 모츠나베 · 런치 정식",
+        priceLabel: "1인 ¥2,398 (런치 정식 ¥2,068)",
+        priceJpy: 2398
+      };
+    }
+    if (name.includes("하나미도리")) {
+      return {
+        photo: "https://www.hanamidori.net/img/menu/course_aji.jpg",
+        dish: "하카타 미즈타키 (닭전골 아지 코스)",
+        priceLabel: "미즈타키 코스 1인 ¥4,500~",
+        priceJpy: 4500
+      };
+    }
+    if (name.includes("효탄")) {
+      return {
+        photo: "https://ximg.retty.me/crop/s388x388/q80/das/-/retty/img_repo/2l/01/40096816.jpg",
+        dish: "효탄 모듬 스시 · 런치 정식",
+        priceLabel: "런치 정식 ¥1,300~¥1,400대 · 오마카세 ¥2,000~",
+        priceJpy: 1500
+      };
+    }
+    if (name.includes("사시스")) {
+      return {
+        photo: "https://ximg.retty.me/crop/s388x388/q80/das/-/retty/img_repo/2l/01/33227744.jpg",
+        dish: "토로텟카마키 (참치 김밥) · 스시",
+        priceLabel: "토로텟카 ¥1,078 · 초밥 2피스 ¥165~",
+        priceJpy: 1078
+      };
+    }
+    if (name.includes("니쿠이치")) {
+      return {
+        photo: "https://www.yakiniku-nikuichi.com/shared_new/img/menu/sec2_img.jpg",
+        dish: "특선 규슈 와규 7종 모듬",
+        priceLabel: "7종 모듬(2~3인) ¥4,708 (1인 약 ¥3,500)",
+        priceJpy: 4708
+      };
+    }
+    return null;
+  }
+
   function renderScheduleRow(item, dayTagLabel = "", forceExpand = false, liveStatus = null, rowId = "") {
     const expandOpen = shouldExpandDetails(forceExpand || (liveStatus && (liveStatus.kind === "now" || liveStatus.kind === "next")));
 
@@ -1551,6 +1675,7 @@
         ${item.restaurants.map(r => {
           const mapUrl = getRestaurantMapUrl(r);
           const waitInfo = getRestaurantWaitInfo(r.name);
+          const media = getRestaurantMedia(r.name);
           const badgeCls = r.badge.includes("필수")
             ? "badge-required"
             : r.badge.includes("권장") || r.badge.includes("부분")
@@ -1558,11 +1683,23 @@
               : "badge-walkin";
           return `
             <div class="rest-card" data-map-url="${escapeHtml(mapUrl)}" role="link" tabindex="0" title="${escapeHtml(r.name)} — 구글 지도 열기">
+              ${media && media.photo ? `
+                <div class="rest-photo-wrap" data-photo-url="${escapeHtml(media.photo)}" data-photo-caption="${escapeHtml(r.name + " · " + media.dish + " (" + media.priceLabel + ")")}" data-photo-map="${escapeHtml(mapUrl)}" title="대표 메뉴 사진 크게 보기">
+                  <img src="${escapeHtml(media.photo)}" alt="${escapeHtml(r.name + " 대표 메뉴")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.rest-photo-wrap').style.display='none'" />
+                  <span class="rest-photo-zoom">확대</span>
+                </div>
+              ` : ""}
               <div class="rest-top">
                 <span class="rest-name">${escapeHtml(r.name)}</span>
                 <span class="rest-badge ${badgeCls}">${escapeHtml(r.badge)}</span>
               </div>
               <div class="rest-menu">${escapeHtml(r.menu)}</div>
+              ${media && media.priceLabel ? `
+                <div class="rest-price mono-num">
+                  <strong>💴 ${escapeHtml(media.priceLabel)}</strong>
+                  <span>(약 ${formatKRW(media.priceJpy)})</span>
+                </div>
+              ` : ""}
               ${waitInfo ? `
                 <div class="rest-wait wait-${waitInfo.level}">
                   <strong>⏱ ${escapeHtml(waitInfo.time)}</strong>
@@ -2393,9 +2530,16 @@
       });
     });
 
+    main.querySelectorAll(".rest-photo-wrap[data-photo-url]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openPhotoLightbox(el.dataset.photoUrl, el.dataset.photoCaption, el.dataset.photoMap || "");
+      });
+    });
+
     main.querySelectorAll(".rest-card[data-map-url]").forEach(card => {
       card.addEventListener("click", (e) => {
-        if (e.target.closest("a")) return;
+        if (e.target.closest("a") || e.target.closest(".rest-photo-wrap")) return;
         const url = card.dataset.mapUrl;
         if (url) window.open(url, "_blank", "noopener,noreferrer");
       });
