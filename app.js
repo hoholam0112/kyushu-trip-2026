@@ -2,11 +2,159 @@
   const STORAGE_KEYS = {
     theme: "kyushu2026_theme_d1",
     checks: "kyushu2026_checks",
+    konbiniChecks: "kyushu2026_konbini_checks",
     fxRate: "kyushu2026_fxRate",
     activeTab: "kyushu2026_activeTab",
     savedPass: "kyushu2026_pass",
     weatherCache: "kyushu2026_weather_v1"
   };
+
+  const KONBINI_DATA = [
+    {
+      brandId: "seven",
+      brandName: "세븐일레븐",
+      brandEn: "7-Eleven",
+      brandColor: "#007B43",
+      items: [
+        {
+          id: "kb-7-1",
+          name: "타마고 산도 (달걀 샌드위치)",
+          jpName: "たまごサンド",
+          priceJpy: 280,
+          priceLabel: "약 ¥280",
+          tag: "부동의 1위",
+          tip: "촉촉한 식빵에 진하고 부드러운 달걀 샐러드가 듬뿍 · 3사 중 달걀 풍미 1위",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Egg_salad_01.jpg/960px-Egg_salad_01.jpg"
+        },
+        {
+          id: "kb-7-2",
+          name: "저지 우유 푸딩",
+          jpName: "ジャージー牛乳プリン",
+          priceJpy: 190,
+          priceLabel: "약 ¥190",
+          tag: "디저트 필수",
+          tip: "위는 부드러운 크림, 아래는 진한 우유 푸딩 · 부모님도 부담 없이 좋아하는 달콤함",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Japanese_pudding_from_Sonia_Coffee.jpg/960px-Japanese_pudding_from_Sonia_Coffee.jpg"
+        },
+        {
+          id: "kb-7-3",
+          name: "7프리미엄 커스터드 슈크림",
+          jpName: "たっぷりカスタードシュー",
+          priceJpy: 190,
+          priceLabel: "약 ¥180~¥220",
+          tag: "가성비 디저트",
+          tip: "얇은 슈 안에 바닐라빈 향 진한 커스터드 크림이 꽉 차 있음 · 온천 후 간식 추천",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/9/95/Shu-cream.jpg"
+        },
+        {
+          id: "kb-7-4",
+          name: "7프리미엄 명점 컵라멘 (잇푸도·스미레)",
+          jpName: "セブンプレミアム 名店カップ麺",
+          priceJpy: 300,
+          priceLabel: "약 ¥298~¥330",
+          tag: "야식 · 선물",
+          tip: "세븐 단독 협업 컵라멘 · 국물 퀄리티가 가게 수준이라 숙소 야식이나 기념품으로 인기",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Nissin_Cup_Noodles_shrimp_flavor_cooked.JPG/960px-Nissin_Cup_Noodles_shrimp_flavor_cooked.JPG"
+        }
+      ]
+    },
+    {
+      brandId: "lawson",
+      brandName: "로손",
+      brandEn: "LAWSON",
+      brandColor: "#0068B7",
+      items: [
+        {
+          id: "kb-l-1",
+          name: "우치카페 프리미엄 롤케이크",
+          jpName: "プレミアムロールケーキ",
+          priceJpy: 227,
+          priceLabel: "약 ¥227",
+          tag: "로손 시그니처",
+          tip: "진한 홋카이도 생크림을 숟가락으로 떠먹는 로손 대표 디저트 · 저녁엔 품절 잦음",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Swiss_roll_004.jpg/960px-Swiss_roll_004.jpg"
+        },
+        {
+          id: "kb-l-2",
+          name: "가라아게군 (레귤러 · 레드 · 치즈)",
+          jpName: "からあげクン",
+          priceJpy: 250,
+          priceLabel: "약 ¥248~¥259",
+          tag: "핫스낵 1위",
+          tip: "계산대 옆 따뜻한 한입 치킨 너겟 · 레드(매콤)와 치즈 맛이 한국인에게 가장 인기",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Fast_foods_of_Lawson_convenience_store.jpg/960px-Fast_foods_of_Lawson_convenience_store.jpg"
+        },
+        {
+          id: "kb-l-3",
+          name: "바스치 (바스크 치즈케이크)",
+          jpName: "バスチー バスク風チーズケーキ",
+          priceJpy: 286,
+          priceLabel: "약 ¥286",
+          tag: "꾸덕 치즈",
+          tip: "겉은 은은한 카라멜, 속은 촉촉하고 진한 치즈 · 커피와 찰떡궁합",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E3%81%AE%E5%8C%97%E9%83%A8%E3%81%AE%E7%94%BA%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%90%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%81%AB%E3%81%82%E3%82%8B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3La_Vi%C3%B1a%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD.jpg"
+        },
+        {
+          id: "kb-l-4",
+          name: "야키소바빵 (볶음면 빵)",
+          jpName: "焼きそばパン",
+          priceJpy: 210,
+          priceLabel: "약 ¥200~¥230",
+          tag: "든든한 간식",
+          tip: "일본 특유의 짭조름한 볶음면이 들어간 빵 · 아침 대용이나 버스 이동 전 간식으로 딱",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Yakisobapan_001.jpg/960px-Yakisobapan_001.jpg"
+        }
+      ]
+    },
+    {
+      brandId: "famima",
+      brandName: "패밀리마트",
+      brandEn: "FamilyMart",
+      brandColor: "#00A040",
+      items: [
+        {
+          id: "kb-f-1",
+          name: "파미치키 (시그니처 치킨)",
+          jpName: "ファミチキ",
+          priceJpy: 230,
+          priceLabel: "약 ¥230~¥240",
+          tag: "3사 치킨 1위",
+          tip: "뼈 없는 바삭·촉촉 닭다리살 치킨 · 계산대에서 '파미치키 쿠다사이' 한 마디로 주문!",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Famichiki_of_FamilyMart.jpg/960px-Famichiki_of_FamilyMart.jpg"
+        },
+        {
+          id: "kb-f-2",
+          name: "후르츠 산도 (과일 생크림 샌드)",
+          jpName: "フルーツサンド",
+          priceJpy: 360,
+          priceLabel: "약 ¥350~¥398",
+          tag: "겨울 딸기",
+          tip: "12월 겨울철 달콤한 딸기와 부드러운 생크림이 꽉 찬 인기 디저트 샌드위치",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Fruit_sandwich_in_Da-cafe%2C_Tokyo_2022-06-29_as%281%29.jpg/960px-Fruit_sandwich_in_Da-cafe%2C_Tokyo_2022-06-29_as%281%29.jpg"
+        },
+        {
+          id: "kb-f-3",
+          name: "명란마요 · 참치마요 오니기리",
+          jpName: "手巻おむすび (明太マヨ)",
+          priceJpy: 180,
+          priceLabel: "약 ¥160~¥220",
+          tag: "규슈 명란",
+          tip: "후쿠오카·규슈 지역 한정 명란(멘타이코) 삼각김밥 · 바삭한 김과 짭조름한 명란 조합",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Onigiri_002.jpg/960px-Onigiri_002.jpg"
+        },
+        {
+          id: "kb-f-4",
+          name: "겨울 니쿠만(고기호빵) · 버터 메론빵",
+          jpName: "極旨 黒豚まん / メロンパン",
+          priceJpy: 180,
+          priceLabel: "약 ¥150~¥220",
+          tag: "겨울 별미",
+          tip: "추운 12월 밤 계산대 옆 찜기에서 꺼내주는 따뜻한 니쿠만과 바삭한 메론빵",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/8/87/Nikuman.jpg"
+        }
+      ]
+    }
+  ];
 
   const DAY_DATES = {
     day1: { date: "2026-12-26", cityKey: "beppu", cityLabel: "벳푸 간나와" },
@@ -33,9 +181,11 @@
     lastDayTab: "day1",
     categoryFilter: "전체",
     checklistFilter: "전체",
+    konbiniFilter: "all",
     searchQuery: "",
     accordionsExpanded: null, // null = auto (open on desktop, collapsed on mobile)
     checks: loadJSON(STORAGE_KEYS.checks, {}),
+    konbiniChecks: loadJSON(STORAGE_KEYS.konbiniChecks, {}),
     fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "9.3") || 9.3
   };
 
@@ -280,7 +430,7 @@
 
   function loadActiveTab() {
     const hash = window.location.hash.replace("#", "");
-    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist"];
+    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist", "convenience"];
     if (valid.includes(hash)) return hash;
     const todayTripDay = getTodayTripDayId();
     if (todayTripDay) return todayTripDay;
@@ -469,6 +619,7 @@
         isToday: d.id === todayDayId
       })),
       { id: "reservations", label: "확정 예약 · 비용", accent: true },
+      { id: "convenience", label: "편의점" },
       { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
     ];
 
@@ -1144,6 +1295,78 @@
     `;
   }
 
+  function renderConvenienceView() {
+    const allItems = KONBINI_DATA.flatMap(b => b.items);
+    const triedCount = allItems.filter(i => state.konbiniChecks[i.id]).length;
+    const brandsToShow = state.konbiniFilter === "all"
+      ? KONBINI_DATA
+      : KONBINI_DATA.filter(b => b.brandId === state.konbiniFilter);
+
+    const filterBtns = [
+      { id: "all", label: `전체 (${allItems.length})` },
+      ...KONBINI_DATA.map(b => ({ id: b.brandId, label: `${b.brandName} (${b.items.length})` }))
+    ];
+
+    return `
+      <div class="day-strip">
+        <h2 class="day-strip-title">🏪 일본 편의점 3사 추천 아이템</h2>
+        <span class="day-strip-stay mono-num">먹어본 아이템 ${triedCount} / ${allItems.length}</span>
+      </div>
+
+      <div class="filter-bar-wrap">
+        <div class="filter-bar" role="group" aria-label="편의점 브랜드 필터">
+          ${filterBtns.map(f => `
+            <button type="button" class="filter-chip ${state.konbiniFilter === f.id ? "active" : ""}" data-kb-filter="${f.id}">
+              ${escapeHtml(f.label)}
+            </button>
+          `).join("")}
+        </div>
+        <span class="konbini-fx-note">세금 포함 예상가 · 현재 환율(¥1=${state.fxRate}원) 기준 원화 병기</span>
+      </div>
+
+      <div class="konbini-sections">
+        ${brandsToShow.map(brand => `
+          <section class="konbini-brand-block">
+            <div class="konbini-brand-head" style="--brand-color: ${brand.brandColor}">
+              <span class="konbini-brand-pill">${escapeHtml(brand.brandEn)}</span>
+              <h3>${escapeHtml(brand.brandName)} 추천 4선</h3>
+            </div>
+            <div class="konbini-grid">
+              ${brand.items.map(item => {
+                const tried = !!state.konbiniChecks[item.id];
+                return `
+                  <article class="konbini-card ${tried ? "tried" : ""}">
+                    <div class="konbini-img-wrap" data-photo-url="${escapeHtml(item.photo)}" data-photo-caption="${escapeHtml(brand.brandName + " · " + item.name + " (" + item.priceLabel + ")")}" data-photo-map="">
+                      <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer" />
+                      <span class="konbini-tag">${escapeHtml(item.tag)}</span>
+                    </div>
+                    <div class="konbini-body">
+                      <div class="konbini-title-row">
+                        <div>
+                          <h4 class="konbini-name">${escapeHtml(item.name)}</h4>
+                          <div class="konbini-jp">${escapeHtml(item.jpName)}</div>
+                        </div>
+                        <label class="konbini-chk-label" title="먹어봄 체크">
+                          <input type="checkbox" class="konbini-chk" data-kb-chk="${item.id}" ${tried ? "checked" : ""} />
+                          <span>${tried ? "먹음" : "체크"}</span>
+                        </label>
+                      </div>
+                      <div class="konbini-price mono-num">
+                        <strong>${escapeHtml(item.priceLabel)}</strong>
+                        <span>(${formatKRW(item.priceJpy)})</span>
+                      </div>
+                      <p class="konbini-tip">${escapeHtml(item.tip)}</p>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `).join("")}
+      </div>
+    `;
+  }
+
   function renderChecklistView() {
     const total = DATA.checklist.length;
     const done = DATA.checklist.filter(i => state.checks[i.id]).length;
@@ -1263,6 +1486,27 @@
       });
     });
 
+    main.querySelectorAll("[data-kb-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.konbiniFilter = btn.dataset.kbFilter;
+        render();
+      });
+    });
+
+    main.querySelectorAll("[data-kb-chk]").forEach(box => {
+      box.addEventListener("change", () => {
+        state.konbiniChecks[box.dataset.kbChk] = box.checked;
+        localStorage.setItem(STORAGE_KEYS.konbiniChecks, JSON.stringify(state.konbiniChecks));
+        render();
+      });
+    });
+
+    main.querySelectorAll(".konbini-img-wrap[data-photo-url]").forEach(el => {
+      el.addEventListener("click", () => {
+        openPhotoLightbox(el.dataset.photoUrl, el.dataset.photoCaption, "");
+      });
+    });
+
     main.querySelectorAll("[data-chk-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.checklistFilter = btn.dataset.chkFilter;
@@ -1360,6 +1604,8 @@
       main.innerHTML = renderSearchResults(state.searchQuery);
     } else if (state.activeTab === "reservations") {
       main.innerHTML = renderReservationsView();
+    } else if (state.activeTab === "convenience") {
+      main.innerHTML = renderConvenienceView();
     } else if (state.activeTab === "checklist") {
       main.innerHTML = renderChecklistView();
     } else {
