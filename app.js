@@ -1658,7 +1658,7 @@
     }
     if (name.includes("니쿠이치")) {
       return {
-        photo: "https://www.yakiniku-nikuichi.com/shared_new/img/menu/sec2_img.jpg",
+        photo: "https://ximg.retty.me/crop/s700x700/q80/das/-/retty/img_repo/2l/01/8430119.jpg",
         dish: "특선 규슈 와규 7종 모듬",
         priceLabel: "7종 모듬(2~3인) ¥4,708 (1인 약 ¥3,500)",
         priceJpy: 4708
