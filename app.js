@@ -628,8 +628,8 @@
     if (t.includes("유노쓰보 거리")) {
       return [
         {
-          caption: "유후인 온천 & 유후다케 전망",
-          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Yufuin_Onsen_-Mus%C5%8Den_02.jpg/960px-Yufuin_Onsen_-Mus%C5%8Den_02.jpg",
+          caption: "유노쓰보 거리 & 유후다케 전망",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mount_Yufudake_from_Yunotsubo_Street.JPG/960px-Mount_Yufudake_from_Yunotsubo_Street.JPG",
           mapUrl: gmapSearch("湯の坪街道 由布院")
         }
       ];
