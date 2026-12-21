@@ -34,7 +34,7 @@
           priceLabel: "약 ¥150~¥170",
           tag: "규슈 소울푸드",
           tip: "폭신한 도넛이 아니라 단단하고 바삭한 식감에 진한 초코 코팅 · 흰 우유·커피와 환상 궁합",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glazed-Donut.jpg/960px-Glazed-Donut.jpg"
+          photo: "https://www.ryoyupan.co.jp/files/bgeditor/img/2864__MDBf44Oe44Oz44OP44OD44K-44OzXzI0MDc-d-.jpg"
         },
         {
           id: "kb-k-3",
@@ -44,7 +44,7 @@
           priceLabel: "약 ¥180~¥250",
           tag: "규슈 국민라면",
           tip: "규슈 방언으로 '진짜 맛있다'는 뜻 · 진한 돈코츠 국물에 참기름 풍미 · 야식·선물 1순위",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hakataramen222.jpg/960px-Hakataramen222.jpg"
+          photo: "https://housefoods.jp/products/special/umakachan/img/top/lineup_teiban.png"
         },
         {
           id: "kb-k-4",
@@ -54,7 +54,7 @@
           priceLabel: "약 ¥250~¥420",
           tag: "12월 제철",
           tip: "후쿠오카 최고급 딸기 '아마오우' 제철 시즌 · 3사 디저트 코너에서 'あまおう' 표시 있으면 무조건 픽!",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sembikiya_The_Amaou_%28Ama-oh%29_Strawberry_%284291003170%29.jpg/960px-Sembikiya_The_Amaou_%28Ama-oh%29_Strawberry_%284291003170%29.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/110589/18464DE9ACAC7BAF1BDEA4A5C6D42943.jpg"
         },
         {
           id: "kb-k-5",
@@ -64,7 +64,7 @@
           priceLabel: "약 ¥160~¥190",
           tag: "맥주 안주",
           tip: "규슈 특유의 달콤·짭조름한 간장 시즈닝 감자칩 · 도쿄엔 없는 규슈 한정 필수 과자",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/960px-Potato-Chips.jpg"
+          photo: "https://www.calbee.co.jp/common/utility/binout.php?db=products&f=6315"
         },
         {
           id: "kb-k-6",
@@ -74,7 +74,7 @@
           priceLabel: "약 ¥180~¥550",
           tag: "하카타 명물",
           tip: "규슈 편의점은 유명 명란 브랜드(카네후쿠·후쿠야)와 협업한 한정 명란 파스타·오니기리 판매",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Tarako_spaghetti.jpg/960px-Tarako_spaghetti.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/091850/ABECB3A63DD58C772392C364759AF880.jpg"
         }
       ]
     },
@@ -92,7 +92,7 @@
           priceLabel: "약 ¥280",
           tag: "부동의 1위",
           tip: "촉촉한 식빵에 진하고 부드러운 달걀 샐러드가 듬뿍 · 3사 중 달걀 풍미 1위",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Egg_salad_01.jpg/960px-Egg_salad_01.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/054037/732B812D0D811A6E4261E109C18FA077.jpg"
         },
         {
           id: "kb-7-2",
@@ -102,7 +102,7 @@
           priceLabel: "약 ¥190",
           tag: "디저트 필수",
           tip: "위는 부드러운 크림, 아래는 진한 우유 푸딩 · 부모님도 부담 없이 좋아하는 달콤함",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Japanese_pudding_from_Sonia_Coffee.jpg/960px-Japanese_pudding_from_Sonia_Coffee.jpg"
+          photo: "https://www.ohayo-milk.co.jp/dessert/14050_01.png"
         },
         {
           id: "kb-7-3",
@@ -112,7 +112,7 @@
           priceLabel: "약 ¥180~¥220",
           tag: "가성비 디저트",
           tip: "얇은 슈 안에 바닐라빈 향 진한 커스터드 크림이 꽉 차 있음 · 온천 후 간식 추천",
-          photo: "https://upload.wikimedia.org/wikipedia/commons/9/95/Shu-cream.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/114843/4A846642551957EFC594ADCB33AEC0A6.jpg"
         },
         {
           id: "kb-7-4",
@@ -122,7 +122,7 @@
           priceLabel: "약 ¥298~¥330",
           tag: "야식 · 선물",
           tip: "세븐 단독 협업 컵라멘 · 국물 퀄리티가 가게 수준이라 숙소 야식이나 기념품으로 인기",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Nissin_Cup_Noodles_shrimp_flavor_cooked.JPG/960px-Nissin_Cup_Noodles_shrimp_flavor_cooked.JPG"
+          photo: "https://7premium.jp/files/item/1705GMD/4902105280898.jpg"
         },
         {
           id: "kb-7-5",
@@ -132,7 +132,7 @@
           priceLabel: "약 ¥120~¥240",
           tag: "모닝 커피",
           tip: "갓 내린 원두 향과 고소한 우유 폼으로 가성비 최강 · 컵을 계산대에서 받아 머신에서 직접 추출",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Japanese_iced_coffee_-_01.jpg/960px-Japanese_iced_coffee_-_01.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/140469/AD9B8C5B9409AA25ACF610D38ECD9738.jpg"
         },
         {
           id: "kb-7-6",
@@ -142,7 +142,7 @@
           priceLabel: "약 ¥160",
           tag: "핫스낵 인기",
           tip: "계산대 옆 핫스낵 코너 · 겉은 바삭하고 속은 진한 일본식 소고기 카레가 듬뿍",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Deep_fried_curry_bread.jpg/960px-Deep_fried_curry_bread.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/150416/73A9CB644E78B141FC0B7195883AA835.jpg"
         },
         {
           id: "kb-7-7",
@@ -152,7 +152,7 @@
           priceLabel: "개당 약 ¥120~¥170",
           tag: "겨울 야식",
           tip: "추운 겨울밤 무(다이콘)·달걀·곤약에 따뜻한 다시 국물 조합 · 규슈 특제 유즈코쇼(유자후추) 추천",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Oden_001.jpg/960px-Oden_001.jpg"
+          photo: "https://www.sej.co.jp/library/component/products/a/images/oden/mainvisual202203.jpg"
         },
         {
           id: "kb-7-8",
@@ -162,7 +162,7 @@
           priceLabel: "약 ¥180~¥210",
           tag: "빵 · 간식",
           tip: "부드럽고 촉촉한 식감의 겹겹이 케이크 · 퍽퍽하지 않아 부모님 차·커피 간식으로 인기",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Baumkuchen%2Cdresden%2CDeutschland.JPG/960px-Baumkuchen%2Cdresden%2CDeutschland.JPG"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/115269/1D8E33559045527FAD594741EF5FF72F.jpg"
         },
         {
           id: "kb-7-9",
@@ -172,7 +172,7 @@
           priceLabel: "약 ¥420~¥480",
           tag: "든든한 한끼",
           tip: "고속버스 이동 전이나 공항 대기 중 간편 식사로 훌륭한 두툼한 등심 카츠산도",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/KatsuSando6515.jpg/960px-KatsuSando6515.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/054170/B7A565AF7DAD7DD416E8976D6D050A60.jpg"
         },
         {
           id: "kb-7-10",
@@ -182,7 +182,7 @@
           priceLabel: "약 ¥210~¥260",
           tag: "겨울 화과자",
           tip: "쫀득한 찹쌀떡 안에 팥앙금·생크림·통딸기가 들어있는 겨울 한정 일본식 디저트",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Sexy_ichigo.jpg/960px-Sexy_ichigo.jpg"
+          photo: "https://img-afd.7api-01.dp1.sej.co.jp/item-image/115696/76824FCB857A11BE5AB236AF74B89C47.jpg"
         }
       ]
     },
@@ -200,7 +200,7 @@
           priceLabel: "약 ¥227",
           tag: "로손 시그니처",
           tip: "진한 홋카이도 생크림을 숟가락으로 떠먹는 로손 대표 디저트 · 저녁엔 품절 잦음",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Swiss_roll_004.jpg/960px-Swiss_roll_004.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l788180.png"
         },
         {
           id: "kb-l-2",
@@ -210,7 +210,7 @@
           priceLabel: "약 ¥248~¥259",
           tag: "핫스낵 1위",
           tip: "계산대 옆 따뜻한 한입 치킨 너겟 · 레드(매콤)와 치즈 맛이 한국인에게 가장 인기",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Fast_foods_of_Lawson_convenience_store.jpg/960px-Fast_foods_of_Lawson_convenience_store.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l456071_8.png"
         },
         {
           id: "kb-l-3",
@@ -220,7 +220,7 @@
           priceLabel: "약 ¥286",
           tag: "꾸덕 치즈",
           tip: "겉은 은은한 카라멜, 속은 촉촉하고 진한 치즈 · 커피와 찰떡궁합",
-          photo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E3%81%AE%E5%8C%97%E9%83%A8%E3%81%AE%E7%94%BA%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%90%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%81%AB%E3%81%82%E3%82%8B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3La_Vi%C3%B1a%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD.jpg"
+          photo: "https://www.lawson.co.jp/lab/tsuushin/art/__icsFiles/afieldfile/2026/10/23/261124_product_008_800_600.jpg"
         },
         {
           id: "kb-l-4",
@@ -230,7 +230,7 @@
           priceLabel: "약 ¥200~¥230",
           tag: "든든한 간식",
           tip: "일본 특유의 짭조름한 볶음면이 들어간 빵 · 아침 대용이나 버스 이동 전 간식으로 딱",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Yakisobapan_001.jpg/960px-Yakisobapan_001.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l821554.png"
         },
         {
           id: "kb-l-5",
@@ -240,7 +240,7 @@
           priceLabel: "약 ¥397",
           tag: "가족 공유용",
           tip: "6조각으로 잘려 있어 가족 3명이 나눠 먹기 딱 좋은 쫀득한 떡 식감의 생크림 롤케이크",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Daifuku_001.jpg/960px-Daifuku_001.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l814228.png"
         },
         {
           id: "kb-l-6",
@@ -250,7 +250,7 @@
           priceLabel: "약 ¥200~¥225",
           tag: "쫀득 디저트",
           tip: "마(山芋)를 넣어 쫀득한 도라야키 피 안에 홋카이도 팥앙금과 생크림이 꽉 찬 인기템",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Dorayaki_001_%283%29.jpg/960px-Dorayaki_001_%283%29.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l825453.png"
         },
         {
           id: "kb-l-7",
@@ -260,7 +260,7 @@
           priceLabel: "약 ¥240",
           tag: "육즙 치킨",
           tip: "파미치키와 쌍벽을 이루는 로손 뼈 없는 치킨 · 바삭한 튀김옷과 육즙이 풍부함",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/960px-Fried-Chicken-Set.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l534447_3.png"
         },
         {
           id: "kb-l-8",
@@ -270,7 +270,7 @@
           priceLabel: "약 ¥180~¥210",
           tag: "초코 디저트",
           tip: "쌉싸름한 다크초콜릿 코팅과 진한 커스터드 크림 조합 · 디저트 강자 로손의 숨은 인기템",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Liebesknochen1.JPG/960px-Liebesknochen1.JPG"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l825776.png"
         },
         {
           id: "kb-l-9",
@@ -280,7 +280,7 @@
           priceLabel: "약 ¥290~¥340",
           tag: "부드러운 식감",
           tip: "쫀득한 크레페 반죽에 신선한 생크림과 초코/딸기를 감싼 간편 디저트",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Crepes_dsc07085.jpg/960px-Crepes_dsc07085.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l795290.png"
         },
         {
           id: "kb-l-10",
@@ -290,7 +290,7 @@
           priceLabel: "약 ¥110~¥130",
           tag: "100엔대 간식",
           tip: "계산대 옆 핫스낵 · 포슬포슬한 홋카이도 감자에 달콤한 다진 고기가 들어간 가성비 간식",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Potato_croquettes_001.jpg/960px-Potato_croquettes_001.jpg"
+          photo: "https://www.lawson.co.jp/recommend/original/detail/img/l791357.png"
         }
       ]
     },
@@ -308,7 +308,7 @@
           priceLabel: "약 ¥230~¥240",
           tag: "3사 치킨 1위",
           tip: "뼈 없는 바삭·촉촉 닭다리살 치킨 · 계산대에서 '파미치키 쿠다사이' 한 마디로 주문!",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Famichiki_of_FamilyMart.jpg/960px-Famichiki_of_FamilyMart.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/0253116.jpg"
         },
         {
           id: "kb-f-2",
@@ -318,7 +318,7 @@
           priceLabel: "약 ¥350~¥398",
           tag: "겨울 딸기",
           tip: "12월 겨울철 달콤한 딸기와 부드러운 생크림이 꽉 찬 인기 디저트 샌드위치",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Fruit_sandwich_in_Da-cafe%2C_Tokyo_2022-06-29_as%281%29.jpg/960px-Fruit_sandwich_in_Da-cafe%2C_Tokyo_2022-06-29_as%281%29.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/0911016.jpg"
         },
         {
           id: "kb-f-3",
@@ -328,7 +328,7 @@
           priceLabel: "약 ¥160~¥220",
           tag: "규슈 명란",
           tip: "후쿠오카·규슈 지역 한정 명란(멘타이코) 삼각김밥 · 바삭한 김과 짭조름한 명란 조합",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Onigiri_002.jpg/960px-Onigiri_002.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/0410113.jpg"
         },
         {
           id: "kb-f-4",
@@ -338,7 +338,7 @@
           priceLabel: "약 ¥180~¥240",
           tag: "겨울 별미",
           tip: "추운 12월 밤 계산대 옆 찜기에서 꺼내주는 육즙 가득 흑돼지 호빵 · 부모님 추천!",
-          photo: "https://upload.wikimedia.org/wikipedia/commons/8/87/Nikuman.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/0240611.jpg"
         },
         {
           id: "kb-f-5",
@@ -348,7 +348,7 @@
           priceLabel: "약 ¥320~¥348",
           tag: "파미마 1위",
           tip: "위는 폭신한 치즈 수플레 케이크, 아래는 부드러운 커스터드 푸딩 · 패밀리마트 디저트 판매 1위",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/A_Mint_Chocolate_Mocha_and_Japanese_Custard_Pudding.jpg/960px-A_Mint_Chocolate_Mocha_and_Japanese_Custard_Pudding.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/1940145.jpg"
         },
         {
           id: "kb-f-6",
@@ -358,7 +358,7 @@
           priceLabel: "약 ¥150~¥170",
           tag: "빵 1위",
           tip: "겉은 바삭한 쿠키 메론빵, 속은 버터 향 진한 크루아상 결이 살아있는 인기 빵",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Melonpan.jpg/960px-Melonpan.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/1530902.jpg"
         },
         {
           id: "kb-f-7",
@@ -368,7 +368,7 @@
           priceLabel: "개당 약 ¥140~¥160",
           tag: "야식 · 안주",
           tip: "계산대 옆 핫스낵 · 숯불 향이 살아있어 숙소에서 맥주·하이볼과 함께 즐기기 딱 좋습니다",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Typical_yakitori_001.jpg/960px-Typical_yakitori_001.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/0254786.jpg"
         },
         {
           id: "kb-f-8",
@@ -378,7 +378,7 @@
           priceLabel: "약 ¥170~¥190",
           tag: "냉장 디저트",
           tip: "차갑고 쫀득한 붕어빵 피 안에 진한 커스터드 크림이 가득 · 겨울에도 인기",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Taiyaki_003.jpg/960px-Taiyaki_003.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/goods/1941951.jpg"
         },
         {
           id: "kb-f-9",
@@ -388,7 +388,7 @@
           priceLabel: "약 ¥320~¥360",
           tag: "고급 디저트",
           tip: "홋카이도 마스카포네 치즈와 에스프레소 시럽이 어우러진 카페 퀄리티 컵 디저트",
-          photo: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Tiramisu_Fanes.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/company/news_releases/2024/tiramisu.jpg"
         },
         {
           id: "kb-f-10",
@@ -398,7 +398,7 @@
           priceLabel: "약 ¥250~¥320",
           tag: "달콤 간식",
           tip: "라즈베리·바닐라·피스타치오 등 쫀득한 꼬끄와 진한 필링 · 가벼운 디저트로 인기",
-          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Macaron_1.jpg/960px-Macaron_1.jpg"
+          photo: "https://www.family.co.jp/content/dam/family/company/news_releases/2025/macaronsand.jpg"
         }
       ]
     }
