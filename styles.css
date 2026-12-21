@@ -1663,6 +1663,17 @@ button {
   line-height: 1.45;
 }
 
+.souvenir-where {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  padding: 3px 8px;
+  border-radius: 5px;
+  width: fit-content;
+  line-height: 1.35;
+}
+
 /* ============================================================
    Packing List (준비물 탭)
    ============================================================ */

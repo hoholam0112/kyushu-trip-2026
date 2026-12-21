@@ -5,11 +5,215 @@
     konbiniChecks: "kyushu2026_konbini_checks",
     packingChecks: "kyushu2026_packing_checks",
     packingCustom: "kyushu2026_packing_custom",
+    souvenirChecks: "kyushu2026_souvenir_checks",
     fxRate: "kyushu2026_fxRate",
     activeTab: "kyushu2026_activeTab",
     savedPass: "kyushu2026_pass",
     weatherCache: "kyushu2026_weather_v1"
   };
+
+  const SOUVENIR_DATA = [
+    {
+      catId: "sweets",
+      catName: "과자 · 디저트 (선물 1순위)",
+      catEn: "SWEETS & BAKERY",
+      catColor: "#B45309",
+      items: [
+        {
+          id: "sv-s-1",
+          name: "하카타 토리몬 (명월당)",
+          jpName: "博多通りもん (明月堂)",
+          priceJpy: 1200,
+          priceLabel: "5입 ¥720 · 8입 ¥1,180",
+          tag: "부동의 1위",
+          where: "하카타역 데이토스 · 공항 면세점",
+          tip: "부드러운 버터 향과 촉촉한 백앙금이 녹는 후쿠오카 대표 만주 · 어르신·직장 선물 모두 실패 없음",
+          photo: "https://www.meigetsudo.co.jp/img/item/1708/1708_1st.jpg"
+        },
+        {
+          id: "sv-s-2",
+          name: "멘베이 (명란 센베이)",
+          jpName: "辛子めんたい風味 めんべい (福太郎)",
+          priceJpy: 600,
+          priceLabel: "16매(2×8봉) 약 ¥600",
+          tag: "가성비 · 대량 선물",
+          where: "하카타역 데이토스 · 공항 면세점",
+          tip: "바삭하고 짭짤·매콤한 명란 쌀과자 · 플레인·마요네즈·매운맛·파맛 인기 · 맥주 안주로도 최고",
+          photo: "https://www.fukutaro.co.jp/wp-content/uploads/2019/06/23936.jpg"
+        },
+        {
+          id: "sv-s-3",
+          name: "아만베리 (AMANBERRY)",
+          jpName: "アマンベリー (博多阪急限定)",
+          priceJpy: 1350,
+          priceLabel: "5입 ¥886 · 8입 ¥1,350",
+          tag: "하카타 한큐 한정",
+          where: "5일차 하카타 한큐 B1 (10시 오픈)",
+          tip: "아마오우 딸기+생크림+바삭한 랑그드샤 · 오후엔 품절 잦아 5일차 오전 10시 한큐 오픈 직후 구매 추천!",
+          photo: "https://storage.googleapis.com/studio-design-asset-files/projects/BRO3Q6ApaD/s-1050x750_d04846bb-874e-489d-be2e-a162b58967f3.webp"
+        },
+        {
+          id: "sv-s-4",
+          name: "히요코 만주 (병아리 만주)",
+          jpName: "名菓ひよ子",
+          priceJpy: 980,
+          priceLabel: "5입 ¥790 · 9입 ¥1,400",
+          tag: "후쿠오카 원조",
+          where: "하카타역 데이토스 · 공항 면세점",
+          tip: "도쿄보다 후쿠오카가 본고장인 귀여운 병아리 모양 만주 · 12월엔 후쿠오카 한정 딸기(아마오우) 맛도 체크!",
+          photo: "https://www.hiyoko.co.jp/hiyoko/img/mainimg.jpg"
+        },
+        {
+          id: "sv-s-5",
+          name: "티롤리안 롤 쿠키 (치도리야)",
+          jpName: "チロリアン (千鳥屋本家)",
+          priceJpy: 864,
+          priceLabel: "약 ¥648~¥1,296",
+          tag: "레트로 캔 인기",
+          where: "하카타역 마잉구 · 공항",
+          tip: "바삭한 롤 쿠키 안에 바닐라·커피·딸기·초코 크림이 듬뿍 · 예쁜 틴케이스 제품은 소장용 선물로 인기",
+          photo: "https://www.chidorishop.com/cdn/shop/files/1_e290f630-3599-48ba-bb53-3afc08cfbdb0.jpg?v=1788595023&width=400"
+        },
+        {
+          id: "sv-s-6",
+          name: "이토킹 도라킹 (아마오우 딸기)",
+          jpName: "伊都きんぐ どらきんぐ生",
+          priceJpy: 700,
+          priceLabel: "1개 약 ¥650~¥750",
+          tag: "12월 제철 한정",
+          where: "하카타역 데이토스 · 텐진 · 공항",
+          tip: "12월~5월에만 나오는 후쿠오카 명물 · 쫀득한 도라야키 안에 생크림과 통 아마오우 딸기가 통째로!",
+          photo: "https://www.itoking.jp/assets/img/shohin_top_01_.jpg"
+        }
+      ]
+    },
+    {
+      catId: "food",
+      catName: "명란 · 라멘 · 식료품 (부모님 · 집밥)",
+      catEn: "MENTAIKO & GOURMET",
+      catColor: "#C81E1E",
+      items: [
+        {
+          id: "sv-f-1",
+          name: "후쿠야 · 카네후쿠 명란젓 / 튜브",
+          jpName: "ふくや 味の明太子 / チューブ明太子",
+          priceJpy: 1200,
+          priceLabel: "약 ¥864~¥1,620",
+          tag: "하카타 명물",
+          where: "하카타역 데이토스 · 공항",
+          tip: "일본 명란 원조 후쿠오카의 대표 특산품 · 튜브형은 먹기 편함 · 냉장 보냉백 필수 & 반드시 위탁 수하물!",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/4/43/Fukuya_mentaiko_Fukkoku.JPG"
+        },
+        {
+          id: "sv-f-2",
+          name: "카야노야 다시팩 (茅乃舎 だし)",
+          jpName: "茅乃舎だし (久原本家)",
+          priceJpy: 2268,
+          priceLabel: "30포 약 ¥2,268 (12포 ¥972)",
+          tag: "부모님 만족도 1위",
+          where: "5일차 하카타역 데이토스 · 아뮤플라자",
+          tip: "구운 날치(아고)·가쓰오부시·다시마 천연 국물팩 · 국·찌개·우동에 넣으면 깊은 맛 · 어머님 선물 최강자",
+          photo: "https://www.kubara.jp/files/products/20260323143411_NSkKl9tX_410.jpg?1797492556"
+        },
+        {
+          id: "sv-f-3",
+          name: "이치란 라멘 밀키트 (5입 박스)",
+          jpName: "一蘭ラーメン 博多細麺 (5食入)",
+          priceJpy: 2100,
+          priceLabel: "5입 약 ¥2,000~¥2,200",
+          tag: "하카타 라멘",
+          where: "하카타역 · 공항 면세점 · 이치란 매장",
+          tip: "진한 돈코츠 육수와 비법 빨간 소스가 그대로 들어있는 5인분 박스 · 집에서 먹는 후쿠오카 추억",
+          photo: "https://www.ichiranstore.com/img/goods/1/9699004_a41284150bcf4c6a97f60846dd5b79b5.jpg"
+        },
+        {
+          id: "sv-f-4",
+          name: "야마야 명란 마요네즈 튜브",
+          jpName: "やまや めんたいマヨネーズタイプ",
+          priceJpy: 594,
+          priceLabel: "약 ¥540~¥650",
+          tag: "한국인 쟁여템",
+          where: "하카타역 데이토스 · 공항 · 돈키호테",
+          tip: "식빵이나 바게트에 발라 에어프라이어에 3분 구우면 하카타 명란 바게트 완성! (액체/튜브라 위탁 수하물)",
+          photo: "https://www.yamaya.com/assets_onlineshop/img/item_l/06323_03.webp"
+        },
+        {
+          id: "sv-f-5",
+          name: "야메차 (후쿠오카 고급 녹차)",
+          jpName: "八女茶 (福岡銘茶)",
+          priceJpy: 1080,
+          priceLabel: "약 ¥650~¥1,500",
+          tag: "고급 차 선물",
+          where: "하카타 한큐 B1 · 데이토스",
+          tip: "후쿠오카 야메 지역은 일본 최고급 옥로차 산지 · 떫지 않고 감칠맛이 깊어 부모님·어르신 선물로 제격",
+          photo: "https://www.hoshitea.com/storage/products/0328184403_6422b6e366809.jpg"
+        }
+      ]
+    },
+    {
+      catId: "regional",
+      catName: "벳푸 · 유후인 · 다자이후 · 한정 굿즈",
+      catEn: "REGIONAL & DUTY-FREE",
+      catColor: "#0D9488",
+      items: [
+        {
+          id: "sv-r-1",
+          name: "유후인 미르히 치즈케이크",
+          jpName: "由布院 ミルヒ ケーゼクーヘン",
+          priceJpy: 1440,
+          priceLabel: "1개 ¥240 · 6입 박스 약 ¥1,440",
+          tag: "2일차 유후인",
+          where: "2일차 유후인 유노쓰보 거리 · 하카타역",
+          tip: "유후인 우유로 만든 진한 미니 치즈케이크 · 현지에서 따뜻하게 1개 맛보고, 하카타역 지점에서 포장도 가능",
+          photo: "https://www.milch-japan.co.jp/wp-content/uploads/2024/01/products_01.jpg"
+        },
+        {
+          id: "sv-r-2",
+          name: "벳푸 유노하나 (천연 온천 입욕제)",
+          jpName: "別府 湯の花 (みょうばん湯の里)",
+          priceJpy: 1100,
+          priceLabel: "약 ¥800~¥1,500",
+          tag: "1~2일차 벳푸",
+          where: "1~2일차 벳푸 간나와 · 호텔 매점",
+          tip: "벳푸 명반온천의 천연 온천 성분을 그대로 결정화한 입욕제 · 욕조에 풀면 집에서도 유황 온천 기분!",
+          photo: "https://image.raku-uru.jp/01/29120/40/P005_1772957886232_400.jpg"
+        },
+        {
+          id: "sv-r-3",
+          name: "다자이후 우메가에모찌 (매화떡)",
+          jpName: "太宰府 梅ヶ枝餅",
+          priceJpy: 750,
+          priceLabel: "1개 ¥150 · 5입 약 ¥750",
+          tag: "3일차 다자이후",
+          where: "3일차 다자이후 텐만구 참배길 (카사노야 등)",
+          tip: "겉은 바삭하고 속은 따뜻한 팥앙금이 가득한 매화 도장 떡 · 참배길에서 갓 구운 걸 바로 드시는 게 최고!",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/2/27/Umegaemochi_in_Dazaifu.jpg"
+        },
+        {
+          id: "sv-r-4",
+          name: "치이카와 랜드 후쿠오카 한정 굿즈",
+          jpName: "ちいかわらんど 福岡パルコ限定",
+          priceJpy: 1100,
+          priceLabel: "키링·인형 약 ¥550~¥2,200",
+          tag: "4일차 파르코 8F",
+          where: "4일차 텐진 후쿠오카 파르코 본관 8층",
+          tip: "명란·아마오우 딸기·돈코츠 라멘 버전 후쿠오카 지역 한정 치이카와 키링·마스코트 · 10시 오픈 직후 방문!",
+          photo: "https://chiikawa-info.jp/chiikawaland/fukuoka/img/main.jpg"
+        },
+        {
+          id: "sv-r-5",
+          name: "로이스(ROYCE') 생초콜릿 (면세점)",
+          jpName: "ロイズ 生チョコレート (オーレ)",
+          priceJpy: 864,
+          priceLabel: "약 ¥800~¥900 (보냉백 ¥100)",
+          tag: "5일차 공항 면세",
+          where: "5일차 후쿠오카 공항 국제선 면세점",
+          tip: "귀국 직전 면세점에서 시로이 코이비토·도쿄바나나와 함께 구매 · 한국보다 절반 가격이라 필수 마감 쇼핑!",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/5/59/Ganache_%28ROYCE%27%29.jpg"
+        }
+      ]
+    }
+  ];
 
   const PACKING_DATA = [
     {
@@ -502,11 +706,13 @@
     categoryFilter: "전체",
     checklistFilter: "전체",
     konbiniFilter: "all",
+    souvenirFilter: "all",
     packingFilter: "전체",
     searchQuery: "",
     accordionsExpanded: null, // null = auto (open on desktop, collapsed on mobile)
     checks: loadJSON(STORAGE_KEYS.checks, {}),
     konbiniChecks: loadJSON(STORAGE_KEYS.konbiniChecks, {}),
+    souvenirChecks: loadJSON(STORAGE_KEYS.souvenirChecks, {}),
     packingChecks: loadJSON(STORAGE_KEYS.packingChecks, {}),
     packingCustom: loadJSON(STORAGE_KEYS.packingCustom, []),
     fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "9.3") || 9.3
@@ -753,7 +959,7 @@
 
   function loadActiveTab() {
     const hash = window.location.hash.replace("#", "");
-    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist", "convenience", "packing"];
+    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist", "convenience", "souvenirs", "packing"];
     if (valid.includes(hash)) return hash;
     const todayTripDay = getTodayTripDayId();
     if (todayTripDay) return todayTripDay;
@@ -946,6 +1152,7 @@
       })),
       { id: "reservations", label: "확정 예약 · 비용", accent: true },
       { id: "convenience", label: "편의점" },
+      { id: "souvenirs", label: "기념품" },
       { id: "packing", label: "준비물", badge: `${packedDone}/${packedTotal}` },
       { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
     ];
@@ -1694,6 +1901,94 @@
     `;
   }
 
+  function renderSouvenirsView() {
+    const totalItems = SOUVENIR_DATA.reduce((sum, c) => sum + c.items.length, 0);
+    const boughtCount = SOUVENIR_DATA.reduce(
+      (sum, c) => sum + c.items.filter(i => state.souvenirChecks[i.id]).length,
+      0
+    );
+
+    const filters = [
+      { id: "all", label: `전체 (${totalItems})` },
+      ...SOUVENIR_DATA.map(c => ({ id: c.catId, label: `${c.catName.split(" (")[0]} (${c.items.length})` })),
+      { id: "bought", label: `구매 완료 (${boughtCount})` }
+    ];
+
+    const groups = SOUVENIR_DATA
+      .filter(c => state.souvenirFilter === "all" || state.souvenirFilter === "bought" || c.catId === state.souvenirFilter)
+      .map(c => ({
+        ...c,
+        items: state.souvenirFilter === "bought"
+          ? c.items.filter(i => state.souvenirChecks[i.id])
+          : c.items
+      }))
+      .filter(c => c.items.length > 0);
+
+    return `
+      <div class="konbini-header-card">
+        <div class="progress-row" style="margin-bottom:8px;">
+          <div>
+            <strong style="font-size:1.05rem;">🎁 후쿠오카 · 규슈 특산품 & 기념품</strong>
+            <span class="mono-num" style="color:var(--text-muted);font-size:0.84rem;margin-left:8px;">구매 체크 ${boughtCount} / ${totalItems}</span>
+          </div>
+          ${boughtCount > 0 ? `<button type="button" id="resetSouvenirChecks" class="copy-btn">초기화</button>` : ""}
+        </div>
+        <div class="konbini-filter-row">
+          <div class="filter-bar" style="margin:0;">
+            ${filters.map(f => `
+              <button type="button" class="filter-chip ${state.souvenirFilter === f.id ? "active" : ""}" data-sv-filter="${f.id}">
+                ${f.label}
+              </button>
+            `).join("")}
+          </div>
+          <span class="konbini-rate-note">세금 포함 예상가 · 현재 환율(¥1=${state.fxRate}원) 기준 원화 병기 · 5일차 하카타역/공항 쇼핑 참고</span>
+        </div>
+      </div>
+
+      <div class="konbini-brands">
+        ${groups.length ? groups.map(group => `
+          <section class="konbini-brand-section">
+            <div class="konbini-brand-head" style="--brand-color:${group.catColor}">
+              <span class="konbini-brand-pill">${group.catEn}</span>
+              <h3>${escapeHtml(group.catName)}</h3>
+            </div>
+            <div class="konbini-grid">
+              ${group.items.map(item => {
+                const bought = !!state.souvenirChecks[item.id];
+                return `
+                  <article class="konbini-card ${bought ? "tried" : ""}">
+                    <div class="konbini-img-wrap" data-photo-url="${escapeHtml(item.photo)}" data-photo-caption="${escapeHtml(item.name + " (" + item.priceLabel + ") · " + item.where)}" data-photo-map="">
+                      <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer" />
+                      <span class="konbini-tag">${escapeHtml(item.tag)}</span>
+                    </div>
+                    <div class="konbini-body">
+                      <div class="konbini-title-row">
+                        <div>
+                          <h4 class="konbini-name">${escapeHtml(item.name)}</h4>
+                          <div class="konbini-jp">${escapeHtml(item.jpName)}</div>
+                        </div>
+                        <label class="konbini-chk-label" title="구매 완료 체크">
+                          <input type="checkbox" class="konbini-chk" data-sv-chk="${item.id}" ${bought ? "checked" : ""} />
+                          <span>${bought ? "구매" : "체크"}</span>
+                        </label>
+                      </div>
+                      <div class="konbini-price mono-num">
+                        <strong>${escapeHtml(item.priceLabel)}</strong>
+                        <span>(${formatKRW(item.priceJpy)})</span>
+                      </div>
+                      <div class="souvenir-where">📍 ${escapeHtml(item.where)}</div>
+                      <p class="konbini-tip">${escapeHtml(item.tip)}</p>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `).join("") : `<div class="empty-state">아직 구매 체크한 기념품이 없습니다.</div>`}
+      </div>
+    `;
+  }
+
   function renderPackingView() {
     const groups = [
       ...PACKING_DATA,
@@ -1935,6 +2230,31 @@
       });
     });
 
+    main.querySelectorAll("[data-sv-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.souvenirFilter = btn.dataset.svFilter;
+        render();
+      });
+    });
+
+    main.querySelectorAll("[data-sv-chk]").forEach(box => {
+      box.addEventListener("change", () => {
+        state.souvenirChecks[box.dataset.svChk] = box.checked;
+        localStorage.setItem(STORAGE_KEYS.souvenirChecks, JSON.stringify(state.souvenirChecks));
+        render();
+      });
+    });
+
+    const resetSouvenirBtn = document.getElementById("resetSouvenirChecks");
+    if (resetSouvenirBtn) {
+      resetSouvenirBtn.addEventListener("click", () => {
+        state.souvenirChecks = {};
+        localStorage.setItem(STORAGE_KEYS.souvenirChecks, JSON.stringify(state.souvenirChecks));
+        showToast("기념품 구매 체크를 초기화했습니다.");
+        render();
+      });
+    }
+
     main.querySelectorAll("[data-pk-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.packingFilter = btn.dataset.pkFilter;
@@ -2090,6 +2410,8 @@
       main.innerHTML = renderReservationsView();
     } else if (state.activeTab === "convenience") {
       main.innerHTML = renderConvenienceView();
+    } else if (state.activeTab === "souvenirs") {
+      main.innerHTML = renderSouvenirsView();
     } else if (state.activeTab === "packing") {
       main.innerHTML = renderPackingView();
     } else if (state.activeTab === "checklist") {
