@@ -2233,6 +2233,40 @@ button {
   padding-top: 8px;
 }
 
+.spot-guide-accordion > summary {
+  background: var(--mustard-soft);
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.spot-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spot-guide-item {
+  background: var(--inner);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--mustard);
+  border-radius: 6px;
+  padding: 8px 11px;
+}
+
+.spot-guide-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.spot-guide-text {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
 /* ============================================================
    Mobile Fixed Bottom Navigation & Contacts Sheet
    ============================================================ */
