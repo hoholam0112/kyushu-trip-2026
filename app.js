@@ -1469,6 +1469,24 @@
         }
       ];
     }
+    if (t.includes("치이카와 랜드")) {
+      return [
+        {
+          caption: "치이카와 랜드 후쿠오카 파르코점 (본관 8F)",
+          url: "https://chiikawa-info.jp/chiikawaland/fukuoka/img/main.jpg",
+          mapUrl: gmapSearch("ちいかわらんど 福岡パルコ店")
+        }
+      ];
+    }
+    if (t.includes("한큐 백화점") || t.includes("아뮤플라자")) {
+      return [
+        {
+          caption: "하카타 한큐 백화점 · JR 하카타 시티",
+          url: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Hakata_Hankyu_Depart_2011.jpg",
+          mapUrl: gmapSearch("博多阪急")
+        }
+      ];
+    }
     return [];
   }
 
