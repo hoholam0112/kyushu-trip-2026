@@ -583,8 +583,9 @@
     if (t.includes("에어비앤비 체크아웃")) {
       links.push({ label: "에어비앤비 숙소 지도", url: AIRBNB_MAP_URL });
     }
-    if (t.includes("아뮤플라자")) {
+    if (t.includes("아뮤플라자") || t.includes("한큐 백화점")) {
       links.push(
+        { label: "하카타 한큐 백화점 지도", url: gmapSearch("博多阪急") },
         { label: "아뮤플라자 하카타 지도", url: gmapSearch("アミュプラザ博多") },
         { label: "하카타 데이토스 지도", url: gmapSearch("博多デイトス") }
       );
