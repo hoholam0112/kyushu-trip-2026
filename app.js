@@ -11,6 +11,74 @@
 
   const KONBINI_DATA = [
     {
+      brandId: "kyushu",
+      brandName: "규슈 · 후쿠오카 한정",
+      brandEn: "KYUSHU ONLY",
+      brandColor: "#C81E1E",
+      items: [
+        {
+          id: "kb-k-1",
+          name: "블랙 몽블랑 (규슈 아이스크림 1위)",
+          jpName: "ブラックモンブラン",
+          priceJpy: 170,
+          priceLabel: "약 ¥160~¥173",
+          tag: "규슈 필수",
+          tip: "바닐라 아이스크림에 초콜릿과 바삭한 쿠키 크런치가 듬뿍 · 막대 당첨 뽑기 재미까지!",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ghiacciolo_alla_menta.jpg/960px-Ghiacciolo_alla_menta.jpg"
+        },
+        {
+          id: "kb-k-2",
+          name: "맨해튼 도넛 (료유빵)",
+          jpName: "マンハッタン (リョーユーパン)",
+          priceJpy: 160,
+          priceLabel: "약 ¥150~¥170",
+          tag: "규슈 소울푸드",
+          tip: "폭신한 도넛이 아니라 단단하고 바삭한 식감에 진한 초코 코팅 · 흰 우유·커피와 환상 궁합",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glazed-Donut.jpg/960px-Glazed-Donut.jpg"
+        },
+        {
+          id: "kb-k-3",
+          name: "우마캇짱 돈코츠 라면",
+          jpName: "うまかっちゃん",
+          priceJpy: 210,
+          priceLabel: "약 ¥180~¥250",
+          tag: "규슈 국민라면",
+          tip: "규슈 방언으로 '진짜 맛있다'는 뜻 · 진한 돈코츠 국물에 참기름 풍미 · 야식·선물 1순위",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hakataramen222.jpg/960px-Hakataramen222.jpg"
+        },
+        {
+          id: "kb-k-4",
+          name: "후쿠오카 아마오우 딸기 한정 디저트",
+          jpName: "あまおう苺スイーツ",
+          priceJpy: 350,
+          priceLabel: "약 ¥250~¥420",
+          tag: "12월 제철",
+          tip: "후쿠오카 최고급 딸기 '아마오우' 제철 시즌 · 3사 디저트 코너에서 'あまおう' 표시 있으면 무조건 픽!",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sembikiya_The_Amaou_%28Ama-oh%29_Strawberry_%284291003170%29.jpg/960px-Sembikiya_The_Amaou_%28Ama-oh%29_Strawberry_%284291003170%29.jpg"
+        },
+        {
+          id: "kb-k-5",
+          name: "가루비 포테토칩 규슈 간장맛",
+          jpName: "カルビー ポテトチップス 九州しょうゆ",
+          priceJpy: 175,
+          priceLabel: "약 ¥160~¥190",
+          tag: "맥주 안주",
+          tip: "규슈 특유의 달콤·짭조름한 간장 시즈닝 감자칩 · 도쿄엔 없는 규슈 한정 필수 과자",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/960px-Potato-Chips.jpg"
+        },
+        {
+          id: "kb-k-6",
+          name: "하카타 명란(카네후쿠) 파스타·오니기리",
+          jpName: "博多明太子パスタ / おにぎり",
+          priceJpy: 480,
+          priceLabel: "약 ¥180~¥550",
+          tag: "하카타 명물",
+          tip: "규슈 편의점은 유명 명란 브랜드(카네후쿠·후쿠야)와 협업한 한정 명란 파스타·오니기리 판매",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Tarako_spaghetti.jpg/960px-Tarako_spaghetti.jpg"
+        }
+      ]
+    },
+    {
       brandId: "seven",
       brandName: "세븐일레븐",
       brandEn: "7-Eleven",
@@ -55,6 +123,66 @@
           tag: "야식 · 선물",
           tip: "세븐 단독 협업 컵라멘 · 국물 퀄리티가 가게 수준이라 숙소 야식이나 기념품으로 인기",
           photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Nissin_Cup_Noodles_shrimp_flavor_cooked.JPG/960px-Nissin_Cup_Noodles_shrimp_flavor_cooked.JPG"
+        },
+        {
+          id: "kb-7-5",
+          name: "세븐 카페 커피 · 아이스 라떼",
+          jpName: "セブンカフェ コーヒー / カフェラテ",
+          priceJpy: 180,
+          priceLabel: "약 ¥120~¥240",
+          tag: "모닝 커피",
+          tip: "갓 내린 원두 향과 고소한 우유 폼으로 가성비 최강 · 컵을 계산대에서 받아 머신에서 직접 추출",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Japanese_iced_coffee_-_01.jpg/960px-Japanese_iced_coffee_-_01.jpg"
+        },
+        {
+          id: "kb-7-6",
+          name: "매장에서 직접 튀긴 카레빵",
+          jpName: "お店で揚げたカレーパン",
+          priceJpy: 160,
+          priceLabel: "약 ¥160",
+          tag: "핫스낵 인기",
+          tip: "계산대 옆 핫스낵 코너 · 겉은 바삭하고 속은 진한 일본식 소고기 카레가 듬뿍",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Deep_fried_curry_bread.jpg/960px-Deep_fried_curry_bread.jpg"
+        },
+        {
+          id: "kb-7-7",
+          name: "겨울 세븐 어묵 (오뎅)",
+          jpName: "セブンのおでん (大根・たまご・ちくわ)",
+          priceJpy: 140,
+          priceLabel: "개당 약 ¥120~¥170",
+          tag: "겨울 야식",
+          tip: "추운 겨울밤 무(다이콘)·달걀·곤약에 따뜻한 다시 국물 조합 · 규슈 특제 유즈코쇼(유자후추) 추천",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Oden_001.jpg/960px-Oden_001.jpg"
+        },
+        {
+          id: "kb-7-8",
+          name: "7프리미엄 촉촉 바움쿠헨",
+          jpName: "しっとりバウムクーヘン",
+          priceJpy: 195,
+          priceLabel: "약 ¥180~¥210",
+          tag: "빵 · 간식",
+          tip: "부드럽고 촉촉한 식감의 겹겹이 케이크 · 퍽퍽하지 않아 부모님 차·커피 간식으로 인기",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Baumkuchen%2Cdresden%2CDeutschland.JPG/960px-Baumkuchen%2Cdresden%2CDeutschland.JPG"
+        },
+        {
+          id: "kb-7-9",
+          name: "두툼한 돈카츠 샌드위치",
+          jpName: "ジューシーとんかつサンド",
+          priceJpy: 450,
+          priceLabel: "약 ¥420~¥480",
+          tag: "든든한 한끼",
+          tip: "고속버스 이동 전이나 공항 대기 중 간편 식사로 훌륭한 두툼한 등심 카츠산도",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/KatsuSando6515.jpg/960px-KatsuSando6515.jpg"
+        },
+        {
+          id: "kb-7-10",
+          name: "딸기 다이후쿠 · 크림 모찌",
+          jpName: "いちご大福 / クリーム大福",
+          priceJpy: 230,
+          priceLabel: "약 ¥210~¥260",
+          tag: "겨울 화과자",
+          tip: "쫀득한 찹쌀떡 안에 팥앙금·생크림·통딸기가 들어있는 겨울 한정 일본식 디저트",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Sexy_ichigo.jpg/960px-Sexy_ichigo.jpg"
         }
       ]
     },
@@ -103,6 +231,66 @@
           tag: "든든한 간식",
           tip: "일본 특유의 짭조름한 볶음면이 들어간 빵 · 아침 대용이나 버스 이동 전 간식으로 딱",
           photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Yakisobapan_001.jpg/960px-Yakisobapan_001.jpg"
+        },
+        {
+          id: "kb-l-5",
+          name: "우치카페 모찌롤 (쫀득 식감 롤)",
+          jpName: "もち食感ロール (北海道産生クリーム)",
+          priceJpy: 397,
+          priceLabel: "약 ¥397",
+          tag: "가족 공유용",
+          tip: "6조각으로 잘려 있어 가족 3명이 나눠 먹기 딱 좋은 쫀득한 떡 식감의 생크림 롤케이크",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Daifuku_001.jpg/960px-Daifuku_001.jpg"
+        },
+        {
+          id: "kb-l-6",
+          name: "우치카페 도라모찌 (생크림 도라야키)",
+          jpName: "どらもっち (あんこ＆ホイップ)",
+          priceJpy: 215,
+          priceLabel: "약 ¥200~¥225",
+          tag: "쫀득 디저트",
+          tip: "마(山芋)를 넣어 쫀득한 도라야키 피 안에 홋카이도 팥앙금과 생크림이 꽉 찬 인기템",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Dorayaki_001_%283%29.jpg/960px-Dorayaki_001_%283%29.jpg"
+        },
+        {
+          id: "kb-l-7",
+          name: "L치키 (로손 시그니처 치킨)",
+          jpName: "Lチキ (レギュラー / レッド)",
+          priceJpy: 240,
+          priceLabel: "약 ¥240",
+          tag: "육즙 치킨",
+          tip: "파미치키와 쌍벽을 이루는 로손 뼈 없는 치킨 · 바삭한 튀김옷과 육즙이 풍부함",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/960px-Fried-Chicken-Set.jpg"
+        },
+        {
+          id: "kb-l-8",
+          name: "우치카페 진한 커스터드 에클레어",
+          jpName: "濃厚カスタードエクレア",
+          priceJpy: 195,
+          priceLabel: "약 ¥180~¥210",
+          tag: "초코 디저트",
+          tip: "쌉싸름한 다크초콜릿 코팅과 진한 커스터드 크림 조합 · 디저트 강자 로손의 숨은 인기템",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Liebesknochen1.JPG/960px-Liebesknochen1.JPG"
+        },
+        {
+          id: "kb-l-9",
+          name: "우치카페 생크림 크레페",
+          jpName: "生クリームクレープ",
+          priceJpy: 310,
+          priceLabel: "약 ¥290~¥340",
+          tag: "부드러운 식감",
+          tip: "쫀득한 크레페 반죽에 신선한 생크림과 초코/딸기를 감싼 간편 디저트",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Crepes_dsc07085.jpg/960px-Crepes_dsc07085.jpg"
+        },
+        {
+          id: "kb-l-10",
+          name: "홋카이도 감자 고로케",
+          jpName: "北海道産じゃがいものコロッケ",
+          priceJpy: 120,
+          priceLabel: "약 ¥110~¥130",
+          tag: "100엔대 간식",
+          tip: "계산대 옆 핫스낵 · 포슬포슬한 홋카이도 감자에 달콤한 다진 고기가 들어간 가성비 간식",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Potato_croquettes_001.jpg/960px-Potato_croquettes_001.jpg"
         }
       ]
     },
@@ -144,13 +332,73 @@
         },
         {
           id: "kb-f-4",
-          name: "겨울 니쿠만(고기호빵) · 버터 메론빵",
-          jpName: "極旨 黒豚まん / メロンパン",
-          priceJpy: 180,
-          priceLabel: "약 ¥150~¥220",
+          name: "겨울 니쿠만 (흑돼지 고기호빵)",
+          jpName: "極旨 黒豚まん",
+          priceJpy: 210,
+          priceLabel: "약 ¥180~¥240",
           tag: "겨울 별미",
-          tip: "추운 12월 밤 계산대 옆 찜기에서 꺼내주는 따뜻한 니쿠만과 바삭한 메론빵",
+          tip: "추운 12월 밤 계산대 옆 찜기에서 꺼내주는 육즙 가득 흑돼지 호빵 · 부모님 추천!",
           photo: "https://upload.wikimedia.org/wikipedia/commons/8/87/Nikuman.jpg"
+        },
+        {
+          id: "kb-f-5",
+          name: "파미마 스플레 푸딩",
+          jpName: "スフレ・プリン",
+          priceJpy: 330,
+          priceLabel: "약 ¥320~¥348",
+          tag: "파미마 1위",
+          tip: "위는 폭신한 치즈 수플레 케이크, 아래는 부드러운 커스터드 푸딩 · 패밀리마트 디저트 판매 1위",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/A_Mint_Chocolate_Mocha_and_Japanese_Custard_Pudding.jpg/960px-A_Mint_Chocolate_Mocha_and_Japanese_Custard_Pudding.jpg"
+        },
+        {
+          id: "kb-f-6",
+          name: "버터 크루아상 메론빵",
+          jpName: "バタークロワッサンメロンパン",
+          priceJpy: 160,
+          priceLabel: "약 ¥150~¥170",
+          tag: "빵 1위",
+          tip: "겉은 바삭한 쿠키 메론빵, 속은 버터 향 진한 크루아상 결이 살아있는 인기 빵",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Melonpan.jpg/960px-Melonpan.jpg"
+        },
+        {
+          id: "kb-f-7",
+          name: "숯불 야키토리 꼬치 (닭다리·네기마)",
+          jpName: "炭火焼きとり (もも・かわ)",
+          priceJpy: 150,
+          priceLabel: "개당 약 ¥140~¥160",
+          tag: "야식 · 안주",
+          tip: "계산대 옆 핫스낵 · 숯불 향이 살아있어 숙소에서 맥주·하이볼과 함께 즐기기 딱 좋습니다",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Typical_yakitori_001.jpg/960px-Typical_yakitori_001.jpg"
+        },
+        {
+          id: "kb-f-8",
+          name: "쫀득 크림 타이야키 (붕어빵)",
+          jpName: "クリームたい焼き (カスタード)",
+          priceJpy: 180,
+          priceLabel: "약 ¥170~¥190",
+          tag: "냉장 디저트",
+          tip: "차갑고 쫀득한 붕어빵 피 안에 진한 커스터드 크림이 가득 · 겨울에도 인기",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Taiyaki_003.jpg/960px-Taiyaki_003.jpg"
+        },
+        {
+          id: "kb-f-9",
+          name: "부드러운 마스카포네 티라미수",
+          jpName: "とろけるティラミス",
+          priceJpy: 340,
+          priceLabel: "약 ¥320~¥360",
+          tag: "고급 디저트",
+          tip: "홋카이도 마스카포네 치즈와 에스프레소 시럽이 어우러진 카페 퀄리티 컵 디저트",
+          photo: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Tiramisu_Fanes.jpg"
+        },
+        {
+          id: "kb-f-10",
+          name: "파미마 스위츠 마카롱 (2입)",
+          jpName: "ファミマルSweets マカロン",
+          priceJpy: 290,
+          priceLabel: "약 ¥250~¥320",
+          tag: "달콤 간식",
+          tip: "라즈베리·바닐라·피스타치오 등 쫀득한 꼬끄와 진한 필링 · 가벼운 디저트로 인기",
+          photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Macaron_1.jpg/960px-Macaron_1.jpg"
         }
       ]
     }
@@ -1329,7 +1577,7 @@
           <section class="konbini-brand-block">
             <div class="konbini-brand-head" style="--brand-color: ${brand.brandColor}">
               <span class="konbini-brand-pill">${escapeHtml(brand.brandEn)}</span>
-              <h3>${escapeHtml(brand.brandName)} 추천 4선</h3>
+              <h3>${escapeHtml(brand.brandName)} 추천 ${brand.items.length}선</h3>
             </div>
             <div class="konbini-grid">
               ${brand.items.map(item => {
