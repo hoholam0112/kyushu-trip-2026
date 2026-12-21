@@ -3,11 +3,83 @@
     theme: "kyushu2026_theme_d1",
     checks: "kyushu2026_checks",
     konbiniChecks: "kyushu2026_konbini_checks",
+    packingChecks: "kyushu2026_packing_checks",
+    packingCustom: "kyushu2026_packing_custom",
     fxRate: "kyushu2026_fxRate",
     activeTab: "kyushu2026_activeTab",
     savedPass: "kyushu2026_pass",
     weatherCache: "kyushu2026_weather_v1"
   };
+
+  const PACKING_DATA = [
+    {
+      catId: "docs",
+      catName: "필수 서류 · 결제",
+      icon: "🛂",
+      items: [
+        { id: "pk-d-1", name: "여권 (3인 전원)", required: true, note: "유효기간 6개월 이상 확인 · 공항 출발 전 반드시 실물 체크" },
+        { id: "pk-d-2", name: "항공권 · 고속버스 모바일 티켓 캡처", required: true, note: "진에어 LJ467/LJ456, 고속버스 47910/47905 오프라인 대비 스크린샷" },
+        { id: "pk-d-3", name: "비짓재팬웹(Visit Japan Web) QR 코드", required: true, note: "입국심사·세관신고 사전 등록 후 QR 화면 캡처 (3인 각각)" },
+        { id: "pk-d-4", name: "엔화 현금 + 동전지갑", required: true, note: "유후인 간식·신사·코인락커·택시용 · 100엔 동전 챙기면 편리" },
+        { id: "pk-d-5", name: "해외결제 카드 (트래블월렛·신용카드)", required: true, note: "결제 오류 대비 2장 이상 분산 소지 · 해외결제 차단 해제 확인" },
+        { id: "pk-d-6", name: "여행자 보험 가입 증서 (3인)", required: true, note: "부모님 포함 가족 전원 가입 후 모바일 증서 저장" },
+        { id: "pk-d-7", name: "숙소 주소 · 체크인 안내문", required: true, note: "오니야마 호텔 & 미노시마 에어비앤비 셀프 체크인 코드 저장" }
+      ]
+    },
+    {
+      catId: "tech",
+      catName: "전자기기 · 통신",
+      icon: "🔌",
+      items: [
+        { id: "pk-t-1", name: "일본 eSIM / 유심 / 로밍", required: true, note: "3인 전원 데이터 개통 여부 및 현지 전환 방법 사전 확인" },
+        { id: "pk-t-2", name: "110V 돼지코 어댑터 (2~3개) + 멀티탭", required: true, note: "일본 110V 전용 · 멀티탭 1개 챙기면 가족 휴대폰·보조배터리 동시 충전" },
+        { id: "pk-t-3", name: "보조배터리 & 충전 케이블", required: true, note: "반드시 기내 수하물 휴대 (위탁 수하물 반입 금지!)" },
+        { id: "pk-t-4", name: "필수 여행 앱 설치 & 로그인", required: true, note: "구글맵, 파파고(번역), Uber/GO 택시, 카카오톡·라인" },
+        { id: "pk-t-5", name: "이어폰", required: false, note: "비행기 및 벳푸↔하카타 고속버스(약 2시간 30분) 이동 시 유용" },
+        { id: "pk-t-6", name: "카메라 / 미니 삼각대 · 셀카봉", required: false, note: "긴린코 호수·다자이후·후쿠오카 타워 가족 단체 사진용" }
+      ]
+    },
+    {
+      catId: "wear",
+      catName: "겨울 의류 · 온천 용품",
+      icon: "🧥",
+      items: [
+        { id: "pk-w-1", name: "따뜻한 겨울 외투 (패딩 · 코트)", required: true, note: "12월 말 규슈 최저 2~5℃ · 바람 막아주는 외투 필수" },
+        { id: "pk-w-2", name: "히트텍 · 기모 내의 & 겹쳐 입을 상의", required: true, note: "실내는 난방이 강하므로 탈착 편한 니트·경량패딩 레이어드 추천" },
+        { id: "pk-w-3", name: "목도리 · 장갑 · 모자(비니)", required: true, note: "유후인 이른 아침·후쿠오카 타워 바닷바람·나카스 야간 크루즈 대비" },
+        { id: "pk-w-4", name: "발 편한 운동화 / 워킹화", required: true, note: "부모님 필수 · 지옥순례·유후인·다자이후 도보 이동이 많음" },
+        { id: "pk-w-5", name: "속옷 · 두꺼운 양말 (5일분 + 여분)", required: true, note: "온천욕 후 새 양말·속옷으로 갈아입을 여분 1~2세트 추가" },
+        { id: "pk-w-6", name: "편한 실내복 · 잠옷", required: true, note: "3~4일차 에어비앤비 2박용 (1~2일차 오니야마 호텔은 유카타 제공)" },
+        { id: "pk-w-7", name: "온천용 작은 파우치 · 머리끈", required: false, note: "대욕장 이동 시 객실 키·스킨케어·안경 보관용" }
+      ]
+    },
+    {
+      catId: "health",
+      catName: "세면 · 화장품 · 상비약",
+      icon: "💊",
+      items: [
+        { id: "pk-h-1", name: "부모님 평소 복용 처방약", required: true, note: "혈압·당뇨 등 필수 약품은 1~2일분 넉넉히 기내 수하물에 보관" },
+        { id: "pk-h-2", name: "기본 상비약 세트", required: true, note: "소화제, 지사제, 진통제, 종합감기약, 반창고, 멀미약(고속버스 대비)" },
+        { id: "pk-h-3", name: "파스 / 휴족시간", required: false, note: "일정 후 부모님 다리·허리 피로 회복용 (현지 드럭스토어 구매도 가능)" },
+        { id: "pk-h-4", name: "칫솔 · 치약 · 개인 세면도구", required: true, note: "에어비앤비 비치 여부 대비 · 액체류 기내 반입 시 개당 100ml 이하" },
+        { id: "pk-h-5", name: "고보습 로션 · 립밤 · 핸드크림", required: true, note: "겨울철 건조함 + 잦은 온천욕 후 피부 보습 필수" },
+        { id: "pk-h-6", name: "선크림 · 선글라스", required: false, note: "겨울 맑은 날 유후인·모모치 해변 자외선 및 눈부심 차단" },
+        { id: "pk-h-7", name: "마스크 · 인공눈물", required: false, note: "비행기·버스·호텔 실내 건조함 및 겨울 감기 예방" }
+      ]
+    },
+    {
+      catId: "etc",
+      catName: "편의 · 이동 · 가족 용품",
+      icon: "🎒",
+      items: [
+        { id: "pk-e-1", name: "핫팩 (붙이는 핫팩 + 손난로)", required: true, note: "유후인 오전 산책과 4일차 나카스 리버크루즈 야간 탑승 시 필수!" },
+        { id: "pk-e-2", name: "초경량 접이식 우산", required: false, note: "규슈 겨울철 갑작스러운 소나기 대비" },
+        { id: "pk-e-3", name: "접이식 보조가방 / 에코백", required: true, note: "치이카와 랜드·하카타 한큐·편의점 쇼핑 시 비닐봉지 유료화 대비" },
+        { id: "pk-e-4", name: "지퍼백 · 여분 비닐봉지", required: false, note: "입은 빨래 분리, 젖은 물건, 기내 액체류 보관용" },
+        { id: "pk-e-5", name: "휴대용 물티슈 · 티슈", required: true, note: "일본 길거리 간식·편의점 식사 시 유용" }
+      ]
+    }
+  ];
 
   const KONBINI_DATA = [
     {
@@ -430,10 +502,13 @@
     categoryFilter: "전체",
     checklistFilter: "전체",
     konbiniFilter: "all",
+    packingFilter: "전체",
     searchQuery: "",
     accordionsExpanded: null, // null = auto (open on desktop, collapsed on mobile)
     checks: loadJSON(STORAGE_KEYS.checks, {}),
     konbiniChecks: loadJSON(STORAGE_KEYS.konbiniChecks, {}),
+    packingChecks: loadJSON(STORAGE_KEYS.packingChecks, {}),
+    packingCustom: loadJSON(STORAGE_KEYS.packingCustom, []),
     fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "9.3") || 9.3
   };
 
@@ -678,7 +753,7 @@
 
   function loadActiveTab() {
     const hash = window.location.hash.replace("#", "");
-    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist", "convenience"];
+    const valid = [...DATA.days.map(d => d.id), "reservations", "checklist", "convenience", "packing"];
     if (valid.includes(hash)) return hash;
     const todayTripDay = getTodayTripDayId();
     if (todayTripDay) return todayTripDay;
@@ -857,6 +932,9 @@
     const container = document.getElementById("tabsContainer");
     const doneCount = DATA.checklist.filter(i => state.checks[i.id]).length;
     const totalChecks = DATA.checklist.length;
+    const allPackingItems = [...PACKING_DATA.flatMap(c => c.items), ...state.packingCustom];
+    const packedDone = allPackingItems.filter(i => state.packingChecks[i.id]).length;
+    const packedTotal = allPackingItems.length;
 
     const todayDayId = getTodayTripDayId();
     const tabs = [
@@ -868,6 +946,7 @@
       })),
       { id: "reservations", label: "확정 예약 · 비용", accent: true },
       { id: "convenience", label: "편의점" },
+      { id: "packing", label: "준비물", badge: `${packedDone}/${packedTotal}` },
       { id: "checklist", label: "체크리스트", badge: `${doneCount}/${totalChecks}` }
     ];
 
@@ -1615,6 +1694,107 @@
     `;
   }
 
+  function renderPackingView() {
+    const groups = [
+      ...PACKING_DATA,
+      ...(state.packingCustom.length ? [{
+        catId: "custom",
+        catName: "직접 추가한 준비물",
+        icon: "📝",
+        items: state.packingCustom
+      }] : [])
+    ];
+
+    const allItems = groups.flatMap(g => g.items);
+    const total = allItems.length;
+    const done = allItems.filter(i => state.packingChecks[i.id]).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    const filters = [
+      { id: "전체", label: `전체 (${total})` },
+      { id: "미완료", label: `미완료 (${total - done})` },
+      { id: "필수", label: "필수만" },
+      ...PACKING_DATA.map(c => ({ id: c.catId, label: `${c.icon} ${c.catName}` }))
+    ];
+
+    const filteredGroups = groups
+      .filter(g => {
+        if (["전체", "미완료", "필수"].includes(state.packingFilter)) return true;
+        return g.catId === state.packingFilter;
+      })
+      .map(g => ({
+        ...g,
+        items: g.items.filter(item => {
+          if (state.packingFilter === "미완료") return !state.packingChecks[item.id];
+          if (state.packingFilter === "필수") return !!item.required;
+          return true;
+        })
+      }))
+      .filter(g => g.items.length > 0);
+
+    return `
+      <div class="checklist-header-card">
+        <div class="progress-row">
+          <div>
+            <strong style="font-size:1.05rem;">🧳 겨울 규슈 가족여행 준비물</strong>
+            <span class="mono-num" style="color:var(--text-muted);font-size:0.84rem;margin-left:8px;">${done} / ${total}개 챙김 (${pct}%)</span>
+          </div>
+          ${done > 0 ? `<button type="button" id="resetPackingChecks" class="copy-btn">체크 초기화</button>` : ""}
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+        <p class="packing-subnote">12월 말(12/26~30) 벳푸·유후인 온천 + 후쿠오카 4박 5일 · 부모님 동반 3인 기준 맞춤 목록 (체크 상태는 자동 저장됩니다)</p>
+      </div>
+
+      <form id="addPackingForm" class="packing-add-form" autocomplete="off">
+        <input id="customPackingInput" type="text" placeholder="개인 준비물 직접 추가 (예: 부모님 혈압약, 면세점 쇼핑백...)" aria-label="준비물 추가" maxlength="60" />
+        <button type="submit" class="packing-add-btn">+ 추가</button>
+      </form>
+
+      <div class="filter-bar">
+        ${filters.map(f => `
+          <button type="button" class="filter-chip ${state.packingFilter === f.id ? "active" : ""}" data-pk-filter="${f.id}">
+            ${f.label}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="packing-groups">
+        ${filteredGroups.length ? filteredGroups.map(g => {
+          const gDone = g.items.filter(i => state.packingChecks[i.id]).length;
+          return `
+            <section class="packing-group">
+              <div class="packing-group-head">
+                <h3><span>${g.icon}</span> ${escapeHtml(g.catName)}</h3>
+                <span class="packing-group-count mono-num">${gDone}/${g.items.length}</span>
+              </div>
+              <div class="packing-list">
+                ${g.items.map(item => {
+                  const isDone = !!state.packingChecks[item.id];
+                  const isCustom = item.id.startsWith("pk-c-");
+                  return `
+                    <div class="packing-item ${isDone ? "done" : ""}">
+                      <input type="checkbox" class="chk-box" id="${item.id}" data-pk-chk="${item.id}" ${isDone ? "checked" : ""} />
+                      <label class="packing-item-body" for="${item.id}">
+                        <div class="packing-item-top">
+                          <span class="packing-item-name">${escapeHtml(item.name)}</span>
+                          <span class="packing-badge ${item.required ? "req" : "opt"}">${item.required ? "필수" : "권장"}</span>
+                        </div>
+                        ${item.note ? `<p class="packing-item-note">${escapeHtml(item.note)}</p>` : ""}
+                      </label>
+                      ${isCustom ? `<button type="button" class="packing-del-btn" data-pk-del="${item.id}" title="삭제" aria-label="삭제">&times;</button>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `;
+        }).join("") : `<div class="empty-state">모든 준비물을 다 챙겼거나 해당 조건의 항목이 없습니다! 🎉</div>`}
+      </div>
+    `;
+  }
+
   function renderChecklistView() {
     const total = DATA.checklist.length;
     const done = DATA.checklist.filter(i => state.checks[i.id]).length;
@@ -1755,6 +1935,62 @@
       });
     });
 
+    main.querySelectorAll("[data-pk-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.packingFilter = btn.dataset.pkFilter;
+        render();
+      });
+    });
+
+    main.querySelectorAll("[data-pk-chk]").forEach(box => {
+      box.addEventListener("change", () => {
+        state.packingChecks[box.dataset.pkChk] = box.checked;
+        localStorage.setItem(STORAGE_KEYS.packingChecks, JSON.stringify(state.packingChecks));
+        render();
+      });
+    });
+
+    main.querySelectorAll("[data-pk-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.pkDel;
+        state.packingCustom = state.packingCustom.filter(i => i.id !== id);
+        delete state.packingChecks[id];
+        localStorage.setItem(STORAGE_KEYS.packingCustom, JSON.stringify(state.packingCustom));
+        localStorage.setItem(STORAGE_KEYS.packingChecks, JSON.stringify(state.packingChecks));
+        showToast("추가한 준비물을 삭제했습니다.");
+        render();
+      });
+    });
+
+    const addPackingForm = document.getElementById("addPackingForm");
+    if (addPackingForm) {
+      addPackingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("customPackingInput");
+        const val = input.value.trim();
+        if (!val) return;
+        state.packingCustom.push({
+          id: "pk-c-" + Date.now(),
+          name: val,
+          required: true,
+          note: "직접 추가한 항목"
+        });
+        localStorage.setItem(STORAGE_KEYS.packingCustom, JSON.stringify(state.packingCustom));
+        showToast(`"${val}" 준비물에 추가됨`);
+        render();
+      });
+    }
+
+    const resetPackingBtn = document.getElementById("resetPackingChecks");
+    if (resetPackingBtn) {
+      resetPackingBtn.addEventListener("click", () => {
+        state.packingChecks = {};
+        localStorage.setItem(STORAGE_KEYS.packingChecks, JSON.stringify(state.packingChecks));
+        showToast("준비물 체크를 초기화했습니다.");
+        render();
+      });
+    }
+
     main.querySelectorAll("[data-chk-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.checklistFilter = btn.dataset.chkFilter;
@@ -1854,6 +2090,8 @@
       main.innerHTML = renderReservationsView();
     } else if (state.activeTab === "convenience") {
       main.innerHTML = renderConvenienceView();
+    } else if (state.activeTab === "packing") {
+      main.innerHTML = renderPackingView();
     } else if (state.activeTab === "checklist") {
       main.innerHTML = renderChecklistView();
     } else {
