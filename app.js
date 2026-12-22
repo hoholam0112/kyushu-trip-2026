@@ -6,7 +6,8 @@
     packingChecks: "kyushu2026_packing_checks",
     packingCustom: "kyushu2026_packing_custom",
     souvenirChecks: "kyushu2026_souvenir_checks",
-    fxRate: "kyushu2026_fxRate",
+    fxRate: "kyushu2026_fxRate_v2",
+    fxCache: "kyushu2026_fxCache_v1",
     activeTab: "kyushu2026_activeTab",
     savedPass: "kyushu2026_pass",
     weatherCache: "kyushu2026_weather_v1"
@@ -717,7 +718,8 @@
     souvenirChecks: loadJSON(STORAGE_KEYS.souvenirChecks, {}),
     packingChecks: loadJSON(STORAGE_KEYS.packingChecks, {}),
     packingCustom: loadJSON(STORAGE_KEYS.packingCustom, []),
-    fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "9.3") || 9.3
+    fxRate: parseFloat(localStorage.getItem(STORAGE_KEYS.fxRate) || "8.3") || 8.3,
+    fxLiveDate: ""
   };
 
   function isMobileViewport() {
@@ -895,6 +897,53 @@
       // Keep cached weather or fail silently offline
     } finally {
       weatherLoading = false;
+    }
+  }
+
+  async function fetchLiveFxRate() {
+    if (localStorage.getItem(STORAGE_KEYS.fxRate)) return; // user manually customized
+    const cached = loadJSON(STORAGE_KEYS.fxCache, null);
+    if (cached && cached.rate && cached.fetchedAt && Date.now() - cached.fetchedAt < 6 * 3600 * 1000) {
+      state.fxRate = cached.rate;
+      state.fxLiveDate = cached.date || "";
+      if (DATA) render();
+      return;
+    }
+    if (!navigator.onLine) return;
+
+    try {
+      let rate = null;
+      let dateStr = "";
+      try {
+        const res = await fetch("https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW");
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.rates && json.rates.KRW) {
+            rate = Math.round(json.rates.KRW * 100) / 100;
+            dateStr = json.date || "";
+          }
+        }
+      } catch {
+        // Fallback below
+      }
+      if (!rate) {
+        const res2 = await fetch("https://open.er-api.com/v6/latest/JPY");
+        if (res2.ok) {
+          const json2 = await res2.json();
+          if (json2 && json2.rates && json2.rates.KRW) {
+            rate = Math.round(json2.rates.KRW * 100) / 100;
+            dateStr = "실시간";
+          }
+        }
+      }
+      if (rate && rate > 1 && rate < 30) {
+        state.fxRate = rate;
+        state.fxLiveDate = dateStr;
+        localStorage.setItem(STORAGE_KEYS.fxCache, JSON.stringify({ rate, date: dateStr, fetchedAt: Date.now() }));
+        if (DATA) render();
+      }
+    } catch {
+      // Keep default 8.3 offline
     }
   }
 
@@ -2115,8 +2164,9 @@
         <div class="fx-bar">
           <label class="fx-input-group">
             <span>적용 환율: ¥1 =</span>
-            <input id="fxRateInput" type="number" step="0.1" min="1" max="50" value="${state.fxRate}" />
+            <input id="fxRateInput" type="number" step="0.01" min="1" max="50" value="${state.fxRate}" />
             <span>원</span>
+            ${state.fxLiveDate ? `<span class="info-tag" style="margin-left:4px;">실시간 ${escapeHtml(state.fxLiveDate)}</span>` : ""}
           </label>
           <div class="fx-summary">
             <span>팀 합계: <strong class="mono-num">${formatJPY(totalJPY)}</strong> (<span id="fxTotalKRW" class="mono-num">${formatKRW(totalJPY)}</span>)</span>
@@ -2886,6 +2936,7 @@
     updateDDay();
     updateChecklistSummary();
     fetchKyushuWeather();
+    fetchLiveFxRate();
 
     if (!appInitialized) {
       appInitialized = true;
