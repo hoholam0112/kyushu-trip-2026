@@ -223,12 +223,9 @@
       icon: "🛂",
       items: [
         { id: "pk-d-1", name: "여권 (3인 전원)", required: true, note: "유효기간 6개월 이상 확인 · 공항 출발 전 반드시 실물 체크" },
-        { id: "pk-d-2", name: "항공권 · 고속버스 모바일 티켓 캡처", required: true, note: "진에어 LJ467/LJ456, 고속버스 47910/47905 오프라인 대비 스크린샷" },
-        { id: "pk-d-3", name: "비짓재팬웹(Visit Japan Web) QR 코드", required: true, note: "입국심사·세관신고 사전 등록 후 QR 화면 캡처 (3인 각각)" },
-        { id: "pk-d-4", name: "엔화 현금 + 동전지갑", required: true, note: "유후인 간식·신사·코인락커·택시용 · 100엔 동전 챙기면 편리" },
-        { id: "pk-d-5", name: "해외결제 카드 (트래블월렛·신용카드)", required: true, note: "결제 오류 대비 2장 이상 분산 소지 · 해외결제 차단 해제 확인" },
-        { id: "pk-d-6", name: "여행자 보험 가입 증서 (3인)", required: true, note: "부모님 포함 가족 전원 가입 후 모바일 증서 저장" },
-        { id: "pk-d-7", name: "숙소 주소 · 체크인 안내문", required: true, note: "오니야마 호텔 & 미노시마 에어비앤비 셀프 체크인 코드 저장" }
+        { id: "pk-d-4", name: "엔화 현금 + 동전지갑 (+ 지옥온천 쿠폰)", required: true, note: "현금 ¥4~5만 권장(1,000엔권 섞기) · 지옥온천 쿠폰 제시+현금 ¥2,200, 유후인 간식·코인락커용" },
+        { id: "pk-d-5", name: "해외결제 카드 · 일본 교통카드(IC)", required: true, note: "트래블월렛/트래블로그·컨택리스 신용카드 2장 이상 (벳푸·유후인·후쿠오카 버스/지하철 결제)" },
+        { id: "pk-d-6", name: "여행자 보험 가입 증서 (3인)", required: true, note: "부모님 포함 가족 전원 가입 후 모바일 증서 저장" }
       ]
     },
     {
