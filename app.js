@@ -1223,7 +1223,7 @@
 
     const primaryTabs = [
       { id: "itinerary", icon: "📅", label: "일정", target: state.lastDayTab || "day1" },
-      { id: "reservations", icon: "🎫", label: "예약 · 비용", target: "reservations" },
+      { id: "reservations", icon: "💴", label: "예산 · 환전", target: "reservations" },
       { id: "shopping", icon: "🛍️", label: "쇼핑 · 먹거리", target: state.lastShoppingTab || "convenience" },
       { id: "prep", icon: "✅", label: "출발 준비", target: state.lastPrepTab || "packing" }
     ];
@@ -2153,10 +2153,7 @@
     }).join("");
 
     return `
-      <h2 class="section-title">확정 예약 요약 <span class="info-tag">성인 3명 기준</span></h2>
-      <div class="res-grid">${resCards}</div>
-
-      <h2 class="section-title" style="margin-top:26px;">💱 현지 예상 지출 &amp; 환전 가이드 <span class="info-tag">첫날 호텔비 제외 · 성인 3명</span></h2>
+      <h2 class="section-title">💱 현지 예상 지출 &amp; 환전 가이드 <span class="info-tag">첫날 호텔비 제외 · 성인 3명</span></h2>
       <div class="budget-panel" style="margin-bottom:12px;">
         <div class="fx-bar" style="margin-bottom:0;">
           <label class="fx-input-group">
