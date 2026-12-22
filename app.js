@@ -2159,9 +2159,9 @@
       <h2 class="section-title">확정 예약 요약 <span class="info-tag">성인 3명 기준</span></h2>
       <div class="res-grid">${resCards}</div>
 
-      <h2 class="section-title">확정 비용 요약 &amp; 1/N 환산</h2>
-      <div class="budget-panel">
-        <div class="fx-bar">
+      <h2 class="section-title" style="margin-top:26px;">💱 현지 예상 지출 &amp; 환전 가이드 <span class="info-tag">첫날 호텔비 제외 · 성인 3명</span></h2>
+      <div class="budget-panel" style="margin-bottom:12px;">
+        <div class="fx-bar" style="margin-bottom:0;">
           <label class="fx-input-group">
             <span>적용 환율: ¥1 =</span>
             <input id="fxRateInput" type="number" step="0.01" min="1" max="50" value="${state.fxRate}" />
@@ -2169,48 +2169,12 @@
             ${state.fxLiveDate ? `<span class="info-tag" style="margin-left:4px;">실시간 ${escapeHtml(state.fxLiveDate)}</span>` : ""}
           </label>
           <div class="fx-summary">
-            <span>팀 합계: <strong class="mono-num">${formatJPY(totalJPY)}</strong> (<span id="fxTotalKRW" class="mono-num">${formatKRW(totalJPY)}</span>)</span>
-            <span>1인 (÷3): <strong class="mono-num">${formatJPY(perPersonJPY)}</strong> (<span id="fxPerPersonKRW" class="mono-num">${formatKRW(perPersonJPY)}</span>)</span>
+            <span>표준 합계: <strong class="mono-num">¥176,600</strong> (<span class="mono-num fx-cell" data-jpy="176600">${formatKRW(176600)}</span>)</span>
+            <span>1인 (÷3): <strong class="mono-num">¥58,867</strong> (<span class="mono-num fx-cell" data-jpy="58867">${formatKRW(58867)}</span>)</span>
           </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="cost-table">
-            <thead>
-              <tr>
-                <th>구분</th>
-                <th>항목</th>
-                <th class="num">단가</th>
-                <th class="num">수량</th>
-                <th class="num">금액 (JPY)</th>
-                <th class="num">원화 환산</th>
-                <th>비고</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${DATA.costs.confirmed.map(c => `
-                <tr>
-                  <td>${escapeHtml(c.category)}</td>
-                  <td><strong>${escapeHtml(c.item)}</strong></td>
-                  <td class="num">${formatJPY(c.unitPrice)}</td>
-                  <td class="num">${c.qty}</td>
-                  <td class="num">${formatJPY(c.total)}</td>
-                  <td class="num fx-cell" data-jpy="${c.total}">${formatKRW(c.total)}</td>
-                  <td style="color:var(--text-muted);font-size:0.8rem;">${escapeHtml(c.note)}</td>
-                </tr>
-              `).join("")}
-              <tr class="total-row">
-                <td colspan="4">확정 비용 합계 (${escapeHtml(DATA.costs.confirmedNote)})</td>
-                <td class="num">${formatJPY(totalJPY)}</td>
-                <td class="num fx-cell" data-jpy="${totalJPY}">${formatKRW(totalJPY)}</td>
-                <td>1인 ${formatJPY(perPersonJPY)}</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
 
-      <h2 class="section-title" style="margin-top:26px;">💱 현지 예상 지출 &amp; 환전 가이드 <span class="info-tag">첫날 호텔비 제외 · 성인 3명</span></h2>
       <div class="fx-guide-grid">
         <div class="fx-guide-card cash">
           <div class="fx-guide-top">
@@ -2279,38 +2243,6 @@
           </table>
         </div>
         <div class="fx-guide-footnote">※ 1일차 오니야마 호텔 가이세키 석식(3인 약 ¥25,000~¥30,000) 또는 호텔 조식(3인 ¥9,900) 추가 시 식비에 약 +¥15,000~¥25,000 별도 반영하세요.</div>
-      </div>
-
-      <h3 class="section-title" style="font-size:1rem;margin-top:22px;">참고 비용 (미확정 · 정가 기준, 합계 제외)</h3>
-      <div class="budget-panel">
-        <div class="table-wrap">
-          <table class="cost-table">
-            <thead>
-              <tr>
-                <th>구분</th>
-                <th>항목</th>
-                <th class="num">단가</th>
-                <th class="num">수량</th>
-                <th class="num">예상 금액</th>
-                <th class="num">원화 환산</th>
-                <th>비고</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${DATA.costs.reference.map(c => `
-                <tr>
-                  <td>${escapeHtml(c.category)}</td>
-                  <td>${escapeHtml(c.item)}</td>
-                  <td class="num">${formatJPY(c.unitPrice)}</td>
-                  <td class="num">${c.qty}</td>
-                  <td class="num">${formatJPY(c.total)}</td>
-                  <td class="num fx-cell" data-jpy="${c.total}">${formatKRW(c.total)}</td>
-                  <td style="color:var(--text-muted);font-size:0.8rem;">${escapeHtml(c.note)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
       </div>
     `;
   }
@@ -2870,10 +2802,6 @@
         if (!isNaN(val) && val > 0) {
           state.fxRate = val;
           localStorage.setItem(STORAGE_KEYS.fxRate, String(val));
-          const totalJPY = DATA.costs.confirmedTotal;
-          const perPersonJPY = Math.round(totalJPY / DATA.meta.travelerCount);
-          document.getElementById("fxTotalKRW").textContent = formatKRW(totalJPY);
-          document.getElementById("fxPerPersonKRW").textContent = formatKRW(perPersonJPY);
           main.querySelectorAll(".fx-cell").forEach(cell => {
             cell.textContent = formatKRW(cell.dataset.jpy);
           });
