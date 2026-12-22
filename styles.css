@@ -1496,6 +1496,83 @@ button {
   gap: 8px;
 }
 
+/* Exchange & Local Budget Guide */
+.fx-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.fx-guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fx-guide-card.cash {
+  border-left: 4px solid var(--mustard);
+}
+
+.fx-guide-card.card {
+  border-left: 4px solid var(--teal);
+}
+
+.fx-guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fx-guide-top strong {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.fx-guide-pill {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.fx-guide-pill.cash {
+  background: var(--mustard);
+  color: var(--mustard-text);
+}
+
+.fx-guide-pill.card {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.fx-guide-krw {
+  font-size: 0.82rem;
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+.fx-guide-desc {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.fx-guide-footnote {
+  padding: 10px 4px 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
 /* Budget Panel */
 .budget-panel {
   background: var(--surface);

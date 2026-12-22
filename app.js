@@ -2160,6 +2160,77 @@
         </div>
       </div>
 
+      <h2 class="section-title" style="margin-top:26px;">💱 현지 예상 지출 &amp; 환전 가이드 <span class="info-tag">첫날 호텔비 제외 · 성인 3명</span></h2>
+      <div class="fx-guide-grid">
+        <div class="fx-guide-card cash">
+          <div class="fx-guide-top">
+            <span class="fx-guide-pill cash">현금 환전</span>
+            <strong class="mono-num">¥40,000 ~ ¥50,000</strong>
+          </div>
+          <div class="fx-guide-krw mono-num">
+            기준 ¥45,000 ≈ <strong class="fx-cell" data-jpy="45000">${formatKRW(45000)}</strong>
+          </div>
+          <p class="fx-guide-desc">지옥온천 쿠폰가(¥6,600), 벳푸 온천세(¥1,500), 유후인·다자이후 간식, 코인락커, 일부 현금 위주 식당(카메쇼·다이치노 우동 등) · <strong>1,000엔권 15~20장 섞기 추천!</strong></p>
+        </div>
+        <div class="fx-guide-card card">
+          <div class="fx-guide-top">
+            <span class="fx-guide-pill card">트래블카드 충전</span>
+            <strong class="mono-num">¥110,000 ~ ¥150,000</strong>
+          </div>
+          <div class="fx-guide-krw mono-num">
+            기준 ¥130,000 ≈ <strong class="fx-cell" data-jpy="130000">${formatKRW(130000)}</strong>
+          </div>
+          <p class="fx-guide-desc">대부분 식당·택시(Uber/GO)·백화점·편의점·후쿠오카 타워·공항 면세점 카드 결제 · 부족하면 현지에서 앱으로 즉시 추가 충전</p>
+        </div>
+      </div>
+
+      <div class="budget-panel" style="margin-top:12px;">
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th>세부 내역 (성인 3명 · 4박 5일)</th>
+                <th class="num">예상 범위 (JPY)</th>
+                <th class="num">표준 원화 환산</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>교통 · 락커</strong></td>
+                <td style="font-size:0.82rem;color:var(--text-secondary);">벳푸↔유후인 버스(¥7,200) + 다자이후 버스(¥4,800) + 시내·공항 택시 6~7회(¥11,000~¥14,000) + 코인락커(¥2,800)</td>
+                <td class="num mono-num">¥25,000 ~ ¥29,000</td>
+                <td class="num mono-num fx-cell" data-jpy="27000">${formatKRW(27000)}</td>
+              </tr>
+              <tr>
+                <td><strong>입장료 · 온천세</strong></td>
+                <td style="font-size:0.82rem;color:var(--text-secondary);">지옥온천 쿠폰가(¥6,600) + 벳푸 온천세 2박(¥1,500) + 후쿠오카 타워(¥3,000) + 나카스 크루즈(¥4,500) + 족욕 등(¥1,000)</td>
+                <td class="num mono-num">¥16,600</td>
+                <td class="num mono-num fx-cell" data-jpy="16600">${formatKRW(16600)}</td>
+              </tr>
+              <tr>
+                <td><strong>식사 · 카페 · 편의점</strong></td>
+                <td style="font-size:0.82rem;color:var(--text-secondary);">1~5일차 점심·저녁·간단 조식 + 유후인·텐진 카페 + 편의점 야식 (일정 내 실제 식당 가격 기준)</td>
+                <td class="num mono-num">¥85,000 ~ ¥110,000</td>
+                <td class="num mono-num fx-cell" data-jpy="98000">${formatKRW(98000)}</td>
+              </tr>
+              <tr>
+                <td><strong>쇼핑 · 기념품</strong></td>
+                <td style="font-size:0.82rem;color:var(--text-secondary);">치이카와 랜드 + 하카타 한큐·데이토스 특산품 + 공항 면세점 (개인차 큼)</td>
+                <td class="num mono-num">¥25,000 ~ ¥50,000</td>
+                <td class="num mono-num fx-cell" data-jpy="35000">${formatKRW(35000)}</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2">현지 예상 지출 합계 (첫날 호텔비 제외 · 표준 ¥176,600 기준 / 1인 약 ¥58,900)</td>
+                <td class="num mono-num">¥152,000 ~ ¥205,000</td>
+                <td class="num mono-num fx-cell" data-jpy="176600">${formatKRW(176600)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fx-guide-footnote">※ 1일차 오니야마 호텔 가이세키 석식(3인 약 ¥25,000~¥30,000) 또는 호텔 조식(3인 ¥9,900) 추가 시 식비에 약 +¥15,000~¥25,000 별도 반영하세요.</div>
+      </div>
+
       <h3 class="section-title" style="font-size:1rem;margin-top:22px;">참고 비용 (미확정 · 정가 기준, 합계 제외)</h3>
       <div class="budget-panel">
         <div class="table-wrap">
