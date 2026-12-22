@@ -2876,7 +2876,7 @@
     document.title = `${DATA.meta.title} 4박 5일 가이드`;
     document.getElementById("heroTitle").textContent = DATA.meta.title;
     document.getElementById("heroSubtitle").textContent =
-      `${DATA.meta.dateRange} · ${DATA.meta.travelers} · 확정 예산 ${formatJPY(DATA.costs.confirmedTotal)} (1인 ${formatJPY(perPersonJPY)})`;
+      `${DATA.meta.dateRange} · ${DATA.meta.travelers}`;
     document.getElementById("footerTitle").textContent = `${DATA.meta.title} 4박 5일 포켓 가이드`;
     document.getElementById("sheetLink").href = DATA.meta.sheetUrl;
 
