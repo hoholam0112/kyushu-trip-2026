@@ -2351,6 +2351,47 @@ button {
   font-weight: 800;
 }
 
+.rest-modal-menu-guide {
+  margin-top: 12px;
+}
+
+.rest-modal-menu-guide > strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.rest-menu-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rest-menu-guide-item {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--mustard);
+}
+
+.rest-menu-guide-name {
+  display: block;
+  font-size: 0.81rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.rest-menu-guide-item p {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
 .rest-modal-tip-box {
   margin-top: 12px;
   padding: 10px 13px;
