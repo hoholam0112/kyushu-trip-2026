@@ -1704,7 +1704,7 @@
         priceJpy: 4500
       };
     }
-    if (name.includes("효탄")) {
+    if (name.includes("효탄 스시")) {
       return {
         photo: "https://ximg.retty.me/crop/s388x388/q80/das/-/retty/img_repo/2l/01/40096816.jpg",
         dish: "효탄 모듬 스시 · 런치 정식",
