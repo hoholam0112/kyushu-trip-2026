@@ -1,6 +1,6 @@
 // Service Worker for Kyushu 2026 Pocket Guide (Offline-first PWA)
-const CORE_CACHE = "kyushu2026-core-v41";
-const RUNTIME_CACHE = "kyushu2026-runtime-v41";
+const CORE_CACHE = "kyushu2026-core-v42";
+const RUNTIME_CACHE = "kyushu2026-runtime-v42";
 
 const CORE_ASSETS = [
   "./",
