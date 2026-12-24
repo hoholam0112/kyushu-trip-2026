@@ -64,10 +64,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   color: var(--text);
@@ -917,6 +919,7 @@ button {
 .row-body {
   flex: 1;
   min-width: 0;
+  max-width: 100%;
 }
 
 .row-title {
@@ -966,6 +969,9 @@ button {
   font-size: 0.83rem;
   margin-top: 8px;
   line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .callout-alert {
@@ -1178,6 +1184,10 @@ button {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .restaurants-carousel-head {
@@ -1233,6 +1243,8 @@ button {
 .restaurants-carousel-track {
   display: flex;
   gap: 10px;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -1297,6 +1309,9 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
 }
@@ -2946,6 +2961,9 @@ button {
 }
 
 @media (max-width: 680px) {
+  .container {
+    padding: 0 14px;
+  }
   .restaurants-carousel-track {
     scrollbar-width: none;
   }
@@ -2953,7 +2971,7 @@ button {
     display: none;
   }
   .restaurants-carousel-track .rest-card {
-    flex: 0 0 76%;
+    flex: 0 0 82%;
     max-width: 268px;
   }
   .restaurants-carousel-track .rest-photo-wrap {
@@ -2965,8 +2983,16 @@ button {
   }
   .schedule-row {
     flex-direction: column;
+    align-items: stretch;
     gap: 8px;
-    padding: 14px 15px;
+    padding: 14px 14px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .row-body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
   .row-left {
     width: 100%;
