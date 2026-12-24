@@ -1346,7 +1346,8 @@ button {
   position: relative;
   width: calc(100% + 26px);
   margin: -12px -13px 6px;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 132px;
   background: var(--surface);
   overflow: hidden;
   border-top-left-radius: 7px;
@@ -2952,7 +2953,12 @@ button {
     display: none;
   }
   .restaurants-carousel-track .rest-card {
-    flex: 0 0 82%;
+    flex: 0 0 76%;
+    max-width: 268px;
+  }
+  .restaurants-carousel-track .rest-photo-wrap {
+    height: 112px;
+    max-height: 112px;
   }
   .carousel-nav-btns {
     display: none;
