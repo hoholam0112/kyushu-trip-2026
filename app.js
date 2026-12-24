@@ -2377,9 +2377,8 @@
           return `
             <div class="rest-card" data-rest-idx="${restIdx}" data-map-url="${escapeHtml(mapUrl)}" role="button" tabindex="0" title="${escapeHtml(r.name)} — 상세 정보 및 대표 리뷰 보기">
               ${media && media.photo ? `
-                <div class="rest-photo-wrap" data-photo-url="${escapeHtml(media.photo)}" data-photo-caption="${escapeHtml(r.name + " · " + media.dish + " (" + media.priceLabel + ")")}" data-photo-map="${escapeHtml(mapUrl)}" title="대표 메뉴 사진 크게 보기">
+                <div class="rest-photo-wrap" title="가게 상세 정보 · 메뉴 설명 · 리뷰 보기">
                   <img src="${escapeHtml(media.photo)}" alt="${escapeHtml(r.name + " 대표 메뉴")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.rest-photo-wrap').style.display='none'" />
-                  <span class="rest-photo-zoom">확대</span>
                 </div>
               ` : ""}
               <div class="rest-top">
@@ -3243,13 +3242,6 @@
       });
     });
 
-    main.querySelectorAll(".rest-photo-wrap[data-photo-url]").forEach(el => {
-      el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openPhotoLightbox(el.dataset.photoUrl, el.dataset.photoCaption, el.dataset.photoMap || "");
-      });
-    });
-
     main.querySelectorAll(".rest-card[data-rest-idx]").forEach(card => {
       const openModal = () => {
         const idx = parseInt(card.dataset.restIdx, 10);
@@ -3257,7 +3249,7 @@
         if (restObj) openRestaurantModal(restObj);
       };
       card.addEventListener("click", (e) => {
-        if (e.target.closest("a") || e.target.closest(".rest-photo-wrap")) return;
+        if (e.target.closest("a")) return;
         openModal();
       });
       card.addEventListener("keydown", (e) => {
