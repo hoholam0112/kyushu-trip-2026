@@ -1585,7 +1585,7 @@
     return [];
   }
 
-  function openPhotoLightbox(url, caption, mapUrl) {
+  function openPhotoLightbox(url, caption, mapUrl, isQr = false) {
     let lb = document.getElementById("photoLightbox");
     if (!lb) {
       lb = document.createElement("div");
@@ -1611,8 +1611,11 @@
       });
       document.body.appendChild(lb);
     }
-    lb.querySelector(".lightbox-img").src = url;
-    lb.querySelector(".lightbox-img").alt = caption;
+    const imgEl = lb.querySelector(".lightbox-img");
+    imgEl.src = url;
+    imgEl.alt = caption;
+    imgEl.style.background = isQr ? "#FFFFFF" : "#111111";
+    imgEl.style.padding = isQr ? "16px" : "0";
     lb.querySelector(".lightbox-caption").textContent = caption;
     const mapA = lb.querySelector(".lightbox-map");
     if (mapUrl) {
@@ -2620,8 +2623,14 @@
       ...existingLinks.map(l => ({ ...l, isMap: isMapUrl(l.url) }))
     ];
 
-    const linksHtml = allLinks.length ? `
+    const qrBtnsHtml = item.qrImages && item.qrImages.length ? item.qrImages.map(qr => {
+      const qrIdx = (window.__qrRegistry = window.__qrRegistry || []).push(qr) - 1;
+      return `<button type="button" class="cta-link qr-view-btn" data-qr-idx="${qrIdx}">${escapeHtml(qr.label)}</button>`;
+    }).join("") : "";
+
+    const linksHtml = (qrBtnsHtml || allLinks.length) ? `
       <div class="action-links">
+        ${qrBtnsHtml}
         ${allLinks.map(l => {
           if (l.isMap) {
             const addr = extractMapCopyQuery(l.url, l.label);
@@ -3463,6 +3472,14 @@
           e.preventDefault();
           openModal();
         }
+      });
+    });
+
+    main.querySelectorAll(".qr-view-btn[data-qr-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.qrIdx, 10);
+        const qr = (window.__qrRegistry || [])[idx];
+        if (qr) openPhotoLightbox(qr.dataUrl, qr.title || qr.label, "", true);
       });
     });
 
