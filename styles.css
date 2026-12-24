@@ -2338,8 +2338,39 @@ button {
   border-color: var(--mustard);
 }
 
-.rest-card-actions a {
+.rest-card-actions a,
+.rest-copy-cta {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--cta-bg);
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s, opacity 0.14s;
+}
+
+.rest-copy-cta:hover {
+  opacity: 0.88;
+}
+
+.copy-map-btn.copied {
+  background: var(--teal) !important;
+  border-color: var(--teal) !important;
+  color: #FFFFFF !important;
+}
+
+.rest-modal-map-cta {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 /* Restaurant Detail & Reviews Modal */

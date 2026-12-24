@@ -1305,9 +1305,57 @@
 
   const ONIYAMA_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("おにやまホテル 大分県別府市鉄輪335-1");
   const AIRBNB_MAP_URL = "https://maps.app.goo.gl/2CszbbEwfZePvczN8";
+  const AIRBNB_COPY_ADDR = "福岡県福岡市博多区美野島3-22-42 アクシオン博多リバージュ";
 
   function gmapSearch(query) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  }
+
+  function isMapUrl(url = "") {
+    return url.includes("google.com/maps") || url.includes("maps.app.goo.gl");
+  }
+
+  function extractMapCopyQuery(url = "", fallbackName = "") {
+    if (url.includes("2CszbbEwfZePvczN8")) return AIRBNB_COPY_ADDR;
+    const m = url.match(/[?&]query=([^&]+)/);
+    if (m && m[1]) {
+      try {
+        return decodeURIComponent(m[1].replace(/\+/g, " "));
+      } catch {
+        return m[1];
+      }
+    }
+    const n = fallbackName || "";
+    if (n.includes("유후마부시")) return "由布まぶし 心 金鱗湖本店";
+    if (n.includes("탄야")) return "たんやHAKATA 博多1番街";
+    if (n.includes("효탄 스시")) return "ひょうたん寿司 天神 福岡";
+    if (n.includes("마에다야 총본점")) return "博多もつ鍋 前田屋 総本店";
+    if (n.includes("마에다야")) return "博多もつ鍋 前田屋 博多店";
+    if (n.includes("하나미도리 KITTE")) return "博多華味鳥 KITTE博多店";
+    if (n.includes("하나미도리")) return "博多華味鳥 博多駅前店";
+    if (n.includes("오니야마")) return "おにやまホテル 大分県別府市鉄輪335-1";
+    if (n.includes("에어비앤비") || n.includes("숙소")) return AIRBNB_COPY_ADDR;
+    return n.replace(/\s*(구글\s*)?지도(\s*열기)?$/g, "").trim() || "福岡";
+  }
+
+  function formatCopyMapLabel(label = "") {
+    const clean = label.replace(/\s*(구글\s*)?지도(\s*열기)?$/g, "").trim();
+    return clean ? `${clean} 주소 복사` : "주소 복사";
+  }
+
+  function triggerMapCopy(btn, addr) {
+    copyText(addr, `「${addr}」`);
+    showToast(`📋 「${addr}」 복사됨 · 구글 지도에 붙여넣기 하세요`);
+    if (btn) {
+      if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+      btn.classList.add("copied");
+      btn.textContent = "✓ 복사됨!";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+      }, 1800);
+    }
   }
 
   function getPlaceMapLinks(item) {
@@ -2347,7 +2395,7 @@
         ` : ""}
 
         <div class="rest-modal-footer">
-          <a class="rest-modal-map-cta" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">📍 구글 지도 · 최신 원문 리뷰 보기 ↗</a>
+          <button type="button" class="rest-modal-map-cta copy-map-btn" id="copyRestModalAddr" data-copy-addr="${escapeHtml(extractMapCopyQuery(mapUrl, rest.name))}">📋 구글 지도용 주소 복사</button>
           <button type="button" class="btn-outline" id="closeRestModalBottom">닫기</button>
         </div>
       </div>
@@ -2355,6 +2403,12 @@
 
     panel.querySelector("#closeRestModal").addEventListener("click", closeRestaurantModal);
     panel.querySelector("#closeRestModalBottom").addEventListener("click", closeRestaurantModal);
+    const modalCopyBtn = panel.querySelector("#copyRestModalAddr");
+    if (modalCopyBtn) {
+      modalCopyBtn.addEventListener("click", () => {
+        triggerMapCopy(modalCopyBtn, modalCopyBtn.dataset.copyAddr);
+      });
+    }
 
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -2534,7 +2588,7 @@
               ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
               <div class="rest-map-btn rest-card-actions">
                 <button type="button" class="rest-detail-trigger" data-rest-idx="${restIdx}">💬 상세 · 리뷰</button>
-                <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">구글 지도 ↗</a>
+                <button type="button" class="rest-copy-cta copy-map-btn" data-copy-addr="${escapeHtml(extractMapCopyQuery(mapUrl, r.name))}" title="구글 지도에 붙여넣을 주소 복사">📋 주소 복사</button>
               </div>
             </div>
           `;
@@ -2561,13 +2615,20 @@
     const autoMapLinks = getPlaceMapLinks(item).filter(
       ml => !existingLinks.some(el => el.url === ml.url)
     );
-    const allLinks = [...autoMapLinks.map(l => ({ ...l, isMap: true })), ...existingLinks];
+    const allLinks = [
+      ...autoMapLinks.map(l => ({ ...l, isMap: true })),
+      ...existingLinks.map(l => ({ ...l, isMap: isMapUrl(l.url) }))
+    ];
 
     const linksHtml = allLinks.length ? `
       <div class="action-links">
-        ${allLinks.map(l => `
-          <a class="${l.isMap ? "map-pill-link" : "cta-link"}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${l.isMap ? "📍 " : ""}${escapeHtml(l.label)} ↗</a>
-        `).join("")}
+        ${allLinks.map(l => {
+          if (l.isMap) {
+            const addr = extractMapCopyQuery(l.url, l.label);
+            return `<button type="button" class="map-pill-link copy-map-btn" data-copy-addr="${escapeHtml(addr)}" title="클릭 시 구글 지도 검색용 주소 복사: ${escapeHtml(addr)}">📋 ${escapeHtml(formatCopyMapLabel(l.label))}</button>`;
+          }
+          return `<a class="cta-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`;
+        }).join("")}
       </div>
     ` : "";
 
@@ -3394,7 +3455,7 @@
         if (restObj) openRestaurantModal(restObj);
       };
       card.addEventListener("click", (e) => {
-        if (e.target.closest("a")) return;
+        if (e.target.closest("a, .copy-map-btn")) return;
         openModal();
       });
       card.addEventListener("keydown", (e) => {
@@ -3402,6 +3463,13 @@
           e.preventDefault();
           openModal();
         }
+      });
+    });
+
+    main.querySelectorAll(".copy-map-btn[data-copy-addr]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerMapCopy(btn, btn.dataset.copyAddr);
       });
     });
 
