@@ -1324,7 +1324,7 @@
         { label: "가마도 지옥 지도", url: gmapSearch("かまど地獄 別府") }
       );
     }
-    if (t.includes("긴린코 호수")) {
+    if (t.includes("긴린코 호수") && item.category !== "이동") {
       links.push({ label: "긴린코 호수 지도", url: gmapSearch("金鱗湖 由布院") });
     }
     if (t.includes("유노쓰보 거리")) {
@@ -1412,7 +1412,7 @@
         }
       ];
     }
-    if (t.includes("긴린코 호수")) {
+    if (t.includes("긴린코 호수") && item.category !== "이동") {
       return [
         {
           caption: "긴린코 호수 (金鱗湖)",
@@ -2151,7 +2151,7 @@
         ]
       };
     }
-    if (t.includes("긴린코 호수")) {
+    if (t.includes("긴린코 호수") && item.category !== "이동") {
       return {
         summary: "📖 알고 보면 더 재밌는 긴린코 호수 이야기",
         facts: [
