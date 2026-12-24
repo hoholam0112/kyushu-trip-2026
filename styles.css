@@ -1174,6 +1174,115 @@ button {
   letter-spacing: 0.02em;
 }
 
+.restaurants-carousel-section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.restaurants-carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.restaurants-carousel-title {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.restaurants-carousel-title em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 3px;
+}
+
+.carousel-nav-btns {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.carousel-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--inner);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.carousel-nav-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.restaurants-carousel-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.restaurants-carousel-track .rest-card {
+  flex: 0 0 265px;
+  scroll-snap-align: start;
+}
+
+.rest-card-confirmed {
+  border: 2px solid var(--teal) !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.14);
+}
+
+.rest-card-backup {
+  opacity: 0.9;
+}
+
+.rest-photo-ribbon {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 0.71rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.rest-photo-ribbon.confirmed {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.rest-photo-ribbon.backup {
+  background: rgba(17, 17, 17, 0.78);
+  color: #FFFFFF;
+}
+
+.badge-confirmed {
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
 .restaurants-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
@@ -2836,6 +2945,18 @@ button {
 }
 
 @media (max-width: 680px) {
+  .restaurants-carousel-track {
+    scrollbar-width: none;
+  }
+  .restaurants-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .restaurants-carousel-track .rest-card {
+    flex: 0 0 82%;
+  }
+  .carousel-nav-btns {
+    display: none;
+  }
   .schedule-row {
     flex-direction: column;
     gap: 8px;

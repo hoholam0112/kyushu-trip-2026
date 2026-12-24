@@ -2363,22 +2363,28 @@
     const expandOpen = shouldExpandDetails(forceExpand || (liveStatus && (liveStatus.kind === "now" || liveStatus.kind === "next")));
 
     const restCardsHtml = item.restaurants && item.restaurants.length ? `
-      <div class="restaurants-grid">
+      <div class="restaurants-carousel-track" role="region" aria-label="추천 식당 캐러셀">
         ${item.restaurants.map(r => {
           const mapUrl = getRestaurantMapUrl(r);
           const waitInfo = getRestaurantWaitInfo(r.name);
           const media = getRestaurantMedia(r.name);
           const restIdx = restModalRegistry.push(r) - 1;
-          const badgeCls = r.badge.includes("필수")
-            ? "badge-required"
-            : r.badge.includes("권장") || r.badge.includes("부분")
-              ? "badge-recommended"
-              : "badge-walkin";
+          const isConfirmed = !!r.confirmed || (r.badge && r.badge.includes("확정"));
+          const isBackup = !!r.backup || (r.badge && r.badge.includes("백업"));
+          const badgeCls = isConfirmed
+            ? "badge-confirmed"
+            : r.badge.includes("필수")
+              ? "badge-required"
+              : r.badge.includes("권장") || r.badge.includes("부분")
+                ? "badge-recommended"
+                : "badge-walkin";
           return `
-            <div class="rest-card" data-rest-idx="${restIdx}" data-map-url="${escapeHtml(mapUrl)}" role="button" tabindex="0" title="${escapeHtml(r.name)} — 상세 정보 및 대표 리뷰 보기">
+            <div class="rest-card ${isConfirmed ? "rest-card-confirmed" : ""} ${isBackup ? "rest-card-backup" : ""}" data-rest-idx="${restIdx}" data-map-url="${escapeHtml(mapUrl)}" role="button" tabindex="0" title="${escapeHtml(r.name)} — 상세 정보 및 대표 리뷰 보기">
               ${media && media.photo ? `
                 <div class="rest-photo-wrap" title="가게 상세 정보 · 메뉴 설명 · 리뷰 보기">
                   <img src="${escapeHtml(media.photo)}" alt="${escapeHtml(r.name + " 대표 메뉴")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.rest-photo-wrap').style.display='none'" />
+                  ${isConfirmed ? `<span class="rest-photo-ribbon confirmed">${escapeHtml(r.confirmedBadge || "✓ 예약 확정")}</span>` : ""}
+                  ${!isConfirmed && isBackup ? `<span class="rest-photo-ribbon backup">백업 후보</span>` : ""}
                 </div>
               ` : ""}
               <div class="rest-top">
@@ -2416,10 +2422,18 @@
     ` : "";
 
     const restHtml = item.restaurants && item.restaurants.length ? `
-      <details class="detail-accordion" ${expandOpen ? "open" : ""}>
-        <summary>🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")} (${item.restaurants.length}곳 · 지도 이동)</summary>
-        <div class="detail-accordion-body">${restCardsHtml}</div>
-      </details>
+      <div class="restaurants-carousel-section">
+        <div class="restaurants-carousel-head">
+          <span class="restaurants-carousel-title">🍽️ ${escapeHtml(item.restaurantsLabel || "추천 식당 후보")} <em>(${item.restaurants.length}곳 · 옆으로 넘기기)</em></span>
+          ${item.restaurants.length > 1 ? `
+            <div class="carousel-nav-btns">
+              <button type="button" class="carousel-nav-btn" data-carousel-dir="-1" aria-label="이전 식당">‹</button>
+              <button type="button" class="carousel-nav-btn" data-carousel-dir="1" aria-label="다음 식당">›</button>
+            </div>
+          ` : ""}
+        </div>
+        ${restCardsHtml}
+      </div>
     ` : "";
 
     const existingLinks = item.links || [];
@@ -3239,6 +3253,16 @@
           e.preventDefault();
           open();
         }
+      });
+    });
+
+    main.querySelectorAll(".carousel-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const section = btn.closest(".restaurants-carousel-section");
+        const track = section && section.querySelector(".restaurants-carousel-track");
+        if (!track) return;
+        const dir = parseInt(btn.dataset.carouselDir, 10) || 1;
+        track.scrollBy({ left: dir * 285, behavior: "smooth" });
       });
     });
 
