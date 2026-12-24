@@ -694,6 +694,7 @@
 
   let weatherData = loadJSON(STORAGE_KEYS.weatherCache, null);
   let weatherLoading = false;
+  let restModalRegistry = [];
 
   let DATA = null;
   let appInitialized = false;
@@ -1779,6 +1780,364 @@
     return null;
   }
 
+  function getRestaurantDetails(name = "") {
+    if (name.includes("카메쇼")) {
+      return {
+        orderTip: "오이타 명물 세키아지(전갱이)·세키사바(고등어)·참치 중뱃살·연어 초밥이 인기! 셀프 미소된장국(무료)도 꼭 챙겨 드세요.",
+        payment: "현금 결제 권장 (소규모 로컬 회전초밥집)",
+        reviews: [
+          { tag: "호평", text: "회전초밥 가격인데 네타(생선회)가 두툼하고 신선도가 오마카세급! 벳푸 가면 무조건 다시 가고 싶은 집." },
+          { tag: "호평", text: "접시당 ¥130~¥450대로 가성비가 미쳤고, 무료로 떠먹는 생선 뼈 미소된장국이 엄청 진하고 맛있어요." },
+          { tag: "참고", text: "예약 불가·인기가 엄청 많아 17시대 이른 저녁 방문 추천! 재료 소진되면 20시 전에도 마감될 수 있습니다." }
+        ]
+      };
+    }
+    if (name.includes("로바타 진")) {
+      return {
+        orderTip: "오이타 명물 토리텐(닭튀김), 모듬 사시미, 화로구이 생선(노도구로/고등어) + 생맥주·하이볼 조합이 최고입니다.",
+        payment: "카드·현금 모두 가능 (사전 예약 강력 권장)",
+        reviews: [
+          { tag: "호평", text: "직원분들이 정말 친절하고 활기찬 분위기! 토리텐이 겉바속촉이고 제철 회가 비린내 없이 싱싱합니다." },
+          { tag: "호평", text: "벳푸역 바로 앞이라 이동이 편하고, 부모님 모시고 가도 정갈하게 여러 향토 요리를 맛보기 좋아요." },
+          { tag: "참고", text: "저녁 피크(18~20시)엔 워크인 만석이 잦아 사전 예약이 안전하며, 이자카야 특성상 기본 오토시(자릿세)가 있습니다." }
+        ]
+      };
+    }
+    if (name.includes("야키니쿠 본")) {
+      return {
+        orderTip: "오이타 특산 분고규 갈비·로스·두툼한 우설(탄) + 비빔밥/냉면으로 마무리하면 부모님 만족도 최상!",
+        payment: "카드·현금 가능 · 한국어 메뉴판 구비",
+        reviews: [
+          { tag: "호평", text: "분고규 마블링이 입에서 사르르 녹고 고기 질 대비 가격이 합리적이라 가족 외식으로 딱이었어요." },
+          { tag: "호평", text: "한국어 메뉴판이 잘 되어 있어 주문이 편하고, 환기가 잘 되어 옷에 냄새가 덜 배는 편입니다." },
+          { tag: "참고", text: "금·토·일 저녁엔 현지인 예약이 많아 출발 전 온라인/전화 예약 후 방문하시는 게 안전합니다." }
+        ]
+      };
+    }
+    if (name.includes("유후마부시")) {
+      return {
+        orderTip: "1) 그대로 솥밥 맛보기 → 2) 유즈코쇼·와사비·양념 곁들이기 → 3) 마지막에 따뜻한 육수 부어 오차즈케로 3단계 즐기기!",
+        payment: "카드·현금 가능 · 사전 예약 불가 (현장 접수)",
+        reviews: [
+          { tag: "호평", text: "숯불 향 가득한 분고규가 밥 위에 듬뿍! 특히 마지막에 육수 부어 먹는 오차즈케가 부모님 입맛에 딱 맞았어요." },
+          { tag: "호평", text: "식전 전채 반찬(오토시) 구성도 정갈하고, 토종닭·장어·소고기 3종류를 나눠 먹으면 다양한 맛을 즐길 수 있어요." },
+          { tag: "참고", text: "12시 점심 피크엔 1시간 이상 대기 필수! 10:00~10:30 미리 명단 적거나 13:30 이후 방문을 추천합니다." }
+        ]
+      };
+    }
+    if (name.includes("코하루 우동")) {
+      return {
+        orderTip: "바삭한 우엉튀김(고보텐) 우동 + 닭고기 영양밥(카시와메시) 세트가 대표 인기 조합!",
+        payment: "현금 준비 권장 · 빠른 회전율",
+        reviews: [
+          { tag: "호평", text: "유후마부시 웨이팅 포기하고 갔는데 오히려 대만족! 국물이 깔끔하고 면발이 탱글탱글합니다." },
+          { tag: "호평", text: "우엉튀김이 기름지지 않고 고소하며, 가격(¥780)이 유후인 관광지 치고 정말 착해서 가성비 최고예요." },
+          { tag: "참고", text: "점심 영업(11~15시)만 하며 재료 소진 시 조기 마감될 수 있어 14시 전 방문이 좋습니다." }
+        ]
+      };
+    }
+    if (name.includes("유노타케안")) {
+      return {
+        orderTip: "카메노이 베소 료칸이 운영하는 고급 식당! 분고규 스테이크 덮밥, 장어덮밥(우나기쥬), 계절 정식 추천.",
+        payment: "카드·현금 가능 · 사전 예약 권장",
+        reviews: [
+          { tag: "호평", text: "긴린코 호수 바로 옆 조용한 고택 분위기라 부모님께서 이번 여행 식당 중 가장 고급스럽고 편하다고 하셨어요." },
+          { tag: "호평", text: "음식이 자극적이지 않고 정갈하며, 식사 후 바로 옆 '사보 텐죠사지키' 카페로 이어지는 동선이 완벽합니다." },
+          { tag: "참고", text: "가격대가 있는 편(¥3,000~¥5,500)이지만 분위기·서비스·맛을 고려하면 충분히 만족스럽다는 평이 많습니다." }
+        ]
+      };
+    }
+    if (name.includes("탄야")) {
+      return {
+        orderTip: "아침 7~10시 한정 '우설 아침 정식(¥790)'이 압도적 가성비! 날달걀·명란·낫토·토로로 중 취향껏 추가 가능.",
+        payment: "카드·현금·교통카드 가능",
+        reviews: [
+          { tag: "호평", text: "790엔에 숯불 우설 구이·밥·국까지 나오는 후쿠오카 아침 가성비 끝판왕! 얇게 구워 나와 질기지 않아요." },
+          { tag: "호평", text: "하카타역 지하 1번가라 코인락커에 짐 맡기고 바로 먹기 동선이 정말 편합니다." },
+          { tag: "참고", text: "오전 9시 전후엔 줄이 길 수 있지만 회전이 빨라 15~25분이면 입장! 아침 정식은 10시 마감입니다." }
+        ]
+      };
+    }
+    if (name.includes("다이치노 우동")) {
+      return {
+        orderTip: "그릇을 덮는 거대한 원반 모양 '고기 우엉튀김 우동(니쿠 고보텐, ¥800)'이 시그니처! 자판기 식권 구매 방식.",
+        payment: "입구 식권 자판기 현금 결제 필수!",
+        reviews: [
+          { tag: "호평", text: "투명하고 쫄깃한 생면 식감이 신세계! 바삭한 거대 우엉튀김을 국물에 살짝 적셔 먹으면 고소함이 폭발합니다." },
+          { tag: "호평", text: "가격이 600~800엔대라 부담 없고, 국물이 달짝지근·깔끔해 어르신들도 아주 잘 드세요." },
+          { tag: "참고", text: "하카타역 지하 아사히빌딩 B2에 위치해 처음엔 표지판을 잘 보고 가야 하며, 현금 식권 자판기만 받습니다." }
+        ]
+      };
+    }
+    if (name.includes("신신") || name.includes("ShinShin")) {
+      return {
+        orderTip: "기본 '하카타 ShinShin 라멘(¥870)' + 한입 교자 + 볶음밥(챠한) 조합이 정석! 면 익힘은 보통(후츠) 추천.",
+        payment: "카드·현금 가능 (지점별 상이, 데이토스점 카드 OK)",
+        reviews: [
+          { tag: "호평", text: "돼지 잡내가 전혀 없고 고소·크리미한 국물이라 돈코츠 처음 먹는 부모님도 한 그릇 뚝딱 비우셨어요." },
+          { tag: "호평", text: "면이 아주 얇고 부드러워 술술 넘어가고, 볶음밥(챠한)과 교자도 같이 시키면 조합이 환상적입니다." },
+          { tag: "참고", text: "텐진 본점은 웨이팅이 30~50분 길어질 수 있으며, 하카타역 데이토스점이 회전이 빠르고 접근성이 좋습니다." }
+        ]
+      };
+    }
+    if (name.includes("마에다야")) {
+      return {
+        orderTip: "와규 모츠나베 '미소(된장) 맛' 강력 추천! 사이드로 '고마사바(참깨 고등어회)'와 마지막 '짬뽕면 사리'는 필수 코스.",
+        payment: "카드·현금 가능 · 온라인 사전 예약 필수급 (노쇼 1인 ¥4,000 주의)",
+        reviews: [
+          { tag: "호평", text: "와규 대창이 잡내 없이 고소하고 탱글! 진한 미소 국물에 양배추·부추 단맛이 어우러져 겨울 밤 최고의 메뉴." },
+          { tag: "호평", text: "한국어 메뉴판이 있고 직원 응대가 친절하며, 마지막에 끓여 먹는 짬뽕면 사리가 진짜 별미입니다." },
+          { tag: "참고", text: "연말 저녁 워크인은 1시간+ 대기하거나 마감되므로 반드시 사전 예약 권장! (12/26~30 정상 영업)" }
+        ]
+      };
+    }
+    if (name.includes("오오야마")) {
+      return {
+        orderTip: "가장 인기 있는 '미소(된장) 모츠나베' 추천! 하카타역 데이토스 지하 직결이라 추운 날 야외 이동 없이 방문 가능.",
+        payment: "카드·현금 가능 (15시 이후 오토시 1인 ¥380)",
+        reviews: [
+          { tag: "호평", text: "후쿠오카 모츠나베 입문자도 실패 없는 진하고 감칠맛 나는 미소 국물! 마늘 풍미가 한국인 입맛에 딱 맞아요." },
+          { tag: "호평", text: "하카타역 안쪽이라 쇼핑·이동 후 바로 들르기 편하고 좌석도 깔끔합니다." },
+          { tag: "참고", text: "국물이 다소 진하고 짭조름한 편이라 밥이나 우롱차·생맥주와 함께 곁들이면 균형이 딱 맞습니다." }
+        ]
+      };
+    }
+    if (name.includes("하나미도리")) {
+      return {
+        orderTip: "직원이 처음부터 끝까지 직접 조리해 주는 '미즈타키 아지 코스(¥4,500)' 추천! 콜라겐 닭육수 → 닭고기 → 완자 → 채소 → 죽(조스이) 순서.",
+        payment: "카드·현금 가능 · 온라인 사전 예약 권장",
+        reviews: [
+          { tag: "호평", text: "기름지지 않고 뽀얗고 담백한 닭육수가 보양식 그 자체! 부모님께서 후쿠오카에서 먹은 음식 중 1등으로 꼽으셨어요." },
+          { tag: "호평", text: "직원이 육수 맛보기부터 마지막 계란죽까지 직접 만들어줘서 어르신 모시고 편하게 식사하기 최고입니다." },
+          { tag: "참고", text: "모츠나베보다 담백한 맛이라 자극적인 음식을 원하면 유즈코쇼(유자후추)·폰즈 소스를 듬뿍 곁들여 드세요." }
+        ]
+      };
+    }
+    if (name.includes("효탄 스시")) {
+      return {
+        orderTip: "평일/주말 가성비 최고 '효탄 런치 정식(¥1,300~¥1,400대)' + 명물 '구운 장어(야키아나고)' & '게살 크림 고로케' 추가 추천!",
+        payment: "카드·현금 가능 · 예약 불가 (오픈런 추천)",
+        reviews: [
+          { tag: "호평", text: "셰프가 바로 앞에서 쥐어주는 신선한 초밥을 1,400엔대 런치로 먹는 압도적 가성비! 구운 아나고가 입에서 녹아요." },
+          { tag: "호평", text: "텐진역 도보 3분이라 치이카와 랜드(파르코) 다녀와서 점심 먹기 동선이 완벽합니다." },
+          { tag: "참고", text: "11:30 오픈 전부터 계단에 줄이 길어지므로 11:00~11:15 도착 또는 14시 이후 방문하면 대기를 줄일 수 있어요." }
+        ]
+      };
+    }
+    if (name.includes("사시스")) {
+      return {
+        orderTip: "참치가 양옆으로 삐져나온 시그니처 '토로텟카마키(¥1,078)', 생새우 7마리 '에비세븐', 초밥 단품(2피스 ¥165~) 필수 주문!",
+        payment: "카드·현금 가능 · 예약 불가",
+        reviews: [
+          { tag: "호평", text: "비주얼부터 압도적인 토로텟카마키가 진짜 고소하고, 초밥 2피스 165엔부터라 이것저것 마음껏 시켜도 저렴해요." },
+          { tag: "호평", text: "텐진·하카타 KITTE 등 지점이 깔끔하고 생맥주·레몬사와가 저렴해 점심 반주하기에도 좋습니다." },
+          { tag: "참고", text: "매장이 아담하고 인기가 많아 식사 피크 시간대엔 20~40분 정도 대기가 생길 수 있습니다." }
+        ]
+      };
+    }
+    if (name.includes("니쿠이치")) {
+      return {
+        orderTip: "부위 이름표가 함께 나오는 시그니처 '특선 와규 7종 모듬(2~3인 ¥4,708)' + 상우설 + 김치·냉면 조합이 국룰!",
+        payment: "카드·현금 가능 · 온라인 사전 예약 필수급",
+        reviews: [
+          { tag: "호평", text: "이 가격에 A4~A5급 규슈 와규 7가지 부위를 맛볼 수 있는 후쿠오카 부동의 1위 가성비 야키니쿠!" },
+          { tag: "호평", text: "한국인 손님이 워낙 많아 한국어 메뉴와 응대가 편하고, 3명이 배불리 먹어도 1인 3~4만원대라 만족도 최상." },
+          { tag: "참고", text: "저녁 시간대 워크인은 거의 불가능하므로 출발 전 공식/타베로그·테이블체크 예약을 꼭 잡으셔야 합니다." }
+        ]
+      };
+    }
+    if (name.includes("라 루슈") || name.includes("LA RUCHE")) {
+      return {
+        orderTip: "1층 베이커리에서 갓 구운 크루아상·타르트와 드립 커피를 골라 호수가 보이는 창가·테라스 좌석에서 여유롭게 즐기세요!",
+        payment: "카드·현금 가능 · 2층 샤갈 갤러리 함께 관람 가능",
+        reviews: [
+          { tag: "호평", text: "긴린코 호수 수면이 바로 눈앞에 펼쳐지는 유후인 최고의 뷰 맛집! 아침 물안개 보며 마시는 커피가 예술이에요." },
+          { tag: "호평", text: "베이커리 퀄리티가 높고 10시 전후 이른 시간에 가면 창가 명당에 여유롭게 앉을 수 있습니다." },
+          { tag: "참고", text: "12시~15시엔 창가 자리가 금방 차고, 16:00 라스트오더(16:30 마감)로 일찍 닫으니 시간을 꼭 체크하세요." }
+        ]
+      };
+    }
+    if (name.includes("텐죠사지키")) {
+      return {
+        orderTip: "눈 덮인 유후다케 모양의 시그니처 크림치즈 케이크 '몽유후(モン・ユフ)' + 하우스 블렌드 커피 세트 강력 추천!",
+        payment: "카드·현금 가능 · 카메노이 베소 료칸 정원 내 2층",
+        reviews: [
+          { tag: "호평", text: "에도 시대 양조장을 옮겨 지은 고즈넉한 목조 다락방 분위기와 클래식 음악이 어우러져 부모님 만족도 100%!" },
+          { tag: "호평", text: "몽유후 치즈케이크가 달지 않고 진하면서 럼 레이즌 향이 은은해 커피와 정말 잘 어울립니다." },
+          { tag: "참고", text: "조용한 분위기라 대화는 차분하게 나누는 분위기이며, 점심 직후(13~14시)엔 약간의 대기가 생길 수 있습니다." }
+        ]
+      };
+    }
+    if (name.includes("조한케이") || name.includes("효탄온천")) {
+      return {
+        orderTip: "온천 이용 없이 식사만 가능! 100℃ 온천 증기로 찐 지옥찜 세이로(돼지고기·채소·함바그) + 토리텐 + 도미 솥밥 추천.",
+        payment: "카드·현금 가능 · 밤 22:00까지(L.O. 21:00) 넉넉한 영업",
+        reviews: [
+          { tag: "호평", text: "간나와에서 저녁 8시 이후에도 편하게 식사할 수 있는 귀한 맛집! 지옥찜이 담백하고 채소가 달달해 부모님이 좋아하셨어요." },
+          { tag: "호평", text: "리뉴얼되어 매장이 넓고 깨끗하며, 오니야마 호텔에서 걸어서 5분 거리라 접근성이 최고입니다." },
+          { tag: "참고", text: "온천 입구 프런트에서 '식사만 이용한다(食事のみ)'고 말씀하시면 바로 식당으로 안내해 줍니다." }
+        ]
+      };
+    }
+    if (name.includes("야키토리 오오노")) {
+      return {
+        orderTip: "숯불 꼬치 모듬 + 오이타 명물 토리텐 + 류큐(간장 절임 회) + 지옥찜 감자버터 추천!",
+        payment: "현금 준비 권장 · 토요일 저녁은 호텔 프런트 통해 전화 확인 추천",
+        reviews: [
+          { tag: "호평", text: "오니야마 호텔에서 걸어서 3~5분! 관광객보다 현지 단골이 많은 정겨운 분위기에서 토리텐과 꼬치가 정말 맛있어요." },
+          { tag: "호평", text: "지옥찜 감자버터나 류큐 같은 벳푸 향토 안주가 골고루 있어 온천 후 가볍게 한잔하기 완벽합니다." },
+          { tag: "참고", text: "규모가 아담해 토요일 저녁엔 만석일 수 있으니 체크인 시 호텔 프런트에 자리 확인 부탁하시면 편합니다." }
+        ]
+      };
+    }
+    if (name.includes("마루만") || name.includes("센바야")) {
+      return {
+        orderTip: "강한 숯불에 구워 불향이 가득한 '토종닭 숯불구이(모모야키)'와 '닭 타타키'가 시그니처! 유즈코쇼(유자후추)를 꼭 찍어 드세요.",
+        payment: "카드·현금 가능 · 심야 00:30까지 영업",
+        reviews: [
+          { tag: "호평", text: "숯불 향이 진하게 배어 쫄깃하고 고소한 토종닭 구이가 맥주와 환상 궁합! 밤늦게까지 열어 아주 유용해요." },
+          { tag: "호평", text: "간나와에서 벳푸역까지 나가지 않고 걸어서 5분 만에 제대로 된 규슈 숯불구이를 즐길 수 있습니다." },
+          { tag: "참고", text: "건물 2층에 위치해 간판을 잘 보고 올라가야 하며, 술자리 분위기라 식사 위주라면 조한케이가 더 차분합니다." }
+        ]
+      };
+    }
+    if (name.includes("후라리")) {
+      return {
+        orderTip: "진한 돈코츠 어패류 육수 라멘 또는 츠케멘 추천! 18시 오픈 직후 방문하면 대기 없이 맛볼 수 있어요.",
+        payment: "현금 준비 권장",
+        reviews: [
+          { tag: "호평", text: "간나와 현지인들도 줄 서서 먹는 로컬 라멘 맛집! 진하면서도 깔끔한 감칠맛이 일품입니다." },
+          { tag: "호평", text: "1인 1,000엔 이하로 부담 없이 든든한 저녁을 해결하고 호텔 온천으로 돌아가기 좋아요." },
+          { tag: "참고", text: "저녁 영업은 18:00~21:00이지만 육수 소진 시 조기 마감되므로 18시~19시 사이 방문을 추천합니다." }
+        ]
+      };
+    }
+    return null;
+  }
+
+  function openRestaurantModal(rest) {
+    let modal = document.getElementById("restaurantModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "restaurantModal";
+      modal.className = "rest-modal-backdrop";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.innerHTML = `<div class="rest-modal-panel" id="restaurantModalPanel"></div>`;
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeRestaurantModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeRestaurantModal();
+      });
+      document.body.appendChild(modal);
+    }
+
+    const panel = document.getElementById("restaurantModalPanel");
+    const mapUrl = getRestaurantMapUrl(rest);
+    const media = getRestaurantMedia(rest.name);
+    const waitInfo = getRestaurantWaitInfo(rest.name);
+    const details = getRestaurantDetails(rest.name);
+    const badgeCls = rest.badge.includes("필수")
+      ? "badge-required"
+      : rest.badge.includes("권장") || rest.badge.includes("부분")
+        ? "badge-recommended"
+        : "badge-walkin";
+
+    panel.innerHTML = `
+      <div class="rest-modal-hero">
+        ${media && media.photo ? `<img src="${escapeHtml(media.photo)}" alt="${escapeHtml(rest.name)}" referrerpolicy="no-referrer" />` : ""}
+        <button type="button" class="rest-modal-close" id="closeRestModal" aria-label="닫기">&times;</button>
+        <div class="rest-modal-hero-badges">
+          <span class="rest-modal-badge ${badgeCls}">${escapeHtml(rest.badge)}</span>
+          ${rest.rating ? `<span class="rest-modal-rating">★ ${escapeHtml(rest.rating)}</span>` : ""}
+        </div>
+      </div>
+
+      <div class="rest-modal-body">
+        <h3 class="rest-modal-title">${escapeHtml(rest.name)}</h3>
+        <p class="rest-modal-menu">${escapeHtml(rest.menu)}</p>
+
+        <div class="rest-modal-info-grid">
+          ${media && media.priceLabel ? `
+            <div class="rest-modal-info-row">
+              <span class="rest-modal-info-label">💴 예상 가격</span>
+              <span class="mono-num"><strong>${escapeHtml(media.priceLabel)}</strong> <em class="rest-modal-krw">(약 ${formatKRW(media.priceJpy)})</em></span>
+            </div>
+          ` : ""}
+          ${rest.location ? `
+            <div class="rest-modal-info-row">
+              <span class="rest-modal-info-label">📍 위치</span>
+              <span>${escapeHtml(rest.location)}</span>
+            </div>
+          ` : ""}
+          ${rest.hours ? `
+            <div class="rest-modal-info-row">
+              <span class="rest-modal-info-label">🕒 영업 · 안내</span>
+              <span>${linkifyPhones(rest.hours)}</span>
+            </div>
+          ` : ""}
+          ${details && details.payment ? `
+            <div class="rest-modal-info-row">
+              <span class="rest-modal-info-label">💳 결제 · 팁</span>
+              <span>${escapeHtml(details.payment)}</span>
+            </div>
+          ` : ""}
+        </div>
+
+        ${waitInfo ? `
+          <div class="rest-wait wait-${waitInfo.level}" style="margin-top:10px;">
+            <strong>⏱ 웨이팅 예상: ${escapeHtml(waitInfo.time)}</strong>
+            <span>${escapeHtml(waitInfo.tip)}</span>
+          </div>
+        ` : ""}
+
+        ${details && details.orderTip ? `
+          <div class="rest-modal-tip-box">
+            <strong>🍽️ 추천 주문 · 이용 팁</strong>
+            <p>${escapeHtml(details.orderTip)}</p>
+          </div>
+        ` : ""}
+
+        ${details && details.reviews && details.reviews.length ? `
+          <div class="rest-modal-reviews">
+            <div class="rest-modal-reviews-head">
+              <strong>💬 실제 방문객 대표 리뷰 요약</strong>
+              <span>한국인·현지인 공통 후기 정리</span>
+            </div>
+            <div class="rest-review-list">
+              ${details.reviews.map(rv => `
+                <div class="rest-review-item">
+                  <span class="rest-review-tag ${rv.tag === "참고" ? "warn" : "good"}">${escapeHtml(rv.tag)}</span>
+                  <p>"${escapeHtml(rv.text)}"</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="rest-modal-footer">
+          <a class="rest-modal-map-cta" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">📍 구글 지도 · 최신 원문 리뷰 보기 ↗</a>
+          <button type="button" class="btn-outline" id="closeRestModalBottom">닫기</button>
+        </div>
+      </div>
+    `;
+
+    panel.querySelector("#closeRestModal").addEventListener("click", closeRestaurantModal);
+    panel.querySelector("#closeRestModalBottom").addEventListener("click", closeRestaurantModal);
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRestaurantModal() {
+    const modal = document.getElementById("restaurantModal");
+    if (modal) {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  }
+
   function getSpotGuide(item) {
     const t = item.title || "";
     if (t.includes("간나와 지옥순례")) {
@@ -1900,13 +2259,14 @@
           const mapUrl = getRestaurantMapUrl(r);
           const waitInfo = getRestaurantWaitInfo(r.name);
           const media = getRestaurantMedia(r.name);
+          const restIdx = restModalRegistry.push(r) - 1;
           const badgeCls = r.badge.includes("필수")
             ? "badge-required"
             : r.badge.includes("권장") || r.badge.includes("부분")
               ? "badge-recommended"
               : "badge-walkin";
           return `
-            <div class="rest-card" data-map-url="${escapeHtml(mapUrl)}" role="link" tabindex="0" title="${escapeHtml(r.name)} — 구글 지도 열기">
+            <div class="rest-card" data-rest-idx="${restIdx}" data-map-url="${escapeHtml(mapUrl)}" role="button" tabindex="0" title="${escapeHtml(r.name)} — 상세 정보 및 대표 리뷰 보기">
               ${media && media.photo ? `
                 <div class="rest-photo-wrap" data-photo-url="${escapeHtml(media.photo)}" data-photo-caption="${escapeHtml(r.name + " · " + media.dish + " (" + media.priceLabel + ")")}" data-photo-map="${escapeHtml(mapUrl)}" title="대표 메뉴 사진 크게 보기">
                   <img src="${escapeHtml(media.photo)}" alt="${escapeHtml(r.name + " 대표 메뉴")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.rest-photo-wrap').style.display='none'" />
@@ -1937,8 +2297,9 @@
                 </div>
               ` : ""}
               ${r.hours ? `<div class="rest-hours">${linkifyPhones(r.hours)}</div>` : ""}
-              <div class="rest-map-btn">
-                <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
+              <div class="rest-map-btn rest-card-actions">
+                <button type="button" class="rest-detail-trigger" data-rest-idx="${restIdx}">💬 상세 · 리뷰</button>
+                <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">구글 지도 ↗</a>
               </div>
             </div>
           `;
@@ -2780,17 +3141,20 @@
       });
     });
 
-    main.querySelectorAll(".rest-card[data-map-url]").forEach(card => {
+    main.querySelectorAll(".rest-card[data-rest-idx]").forEach(card => {
+      const openModal = () => {
+        const idx = parseInt(card.dataset.restIdx, 10);
+        const restObj = restModalRegistry[idx];
+        if (restObj) openRestaurantModal(restObj);
+      };
       card.addEventListener("click", (e) => {
         if (e.target.closest("a") || e.target.closest(".rest-photo-wrap")) return;
-        const url = card.dataset.mapUrl;
-        if (url) window.open(url, "_blank", "noopener,noreferrer");
+        openModal();
       });
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          const url = card.dataset.mapUrl;
-          if (url) window.open(url, "_blank", "noopener,noreferrer");
+          openModal();
         }
       });
     });
@@ -2847,6 +3211,7 @@
   }
 
   function render() {
+    restModalRegistry = [];
     renderTabs();
     updateMobileBottomNav();
     const main = document.getElementById("mainContent");

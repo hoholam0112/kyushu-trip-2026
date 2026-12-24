@@ -2188,6 +2188,283 @@ button {
   border-radius: var(--radius-md);
 }
 
+.rest-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.rest-detail-trigger {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.rest-detail-trigger:hover {
+  background: var(--mustard);
+  color: var(--mustard-text);
+  border-color: var(--mustard);
+}
+
+.rest-card-actions a {
+  flex: 1;
+}
+
+/* Restaurant Detail & Reviews Modal */
+.rest-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(17, 17, 17, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+
+.rest-modal-backdrop.open {
+  display: flex;
+}
+
+.rest-modal-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.rest-modal-hero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rest-modal-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rest-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(17, 17, 17, 0.72);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rest-modal-hero-badges {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rest-modal-badge,
+.rest-modal-rating {
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 0.73rem;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111111;
+}
+
+.rest-modal-rating {
+  background: var(--mustard);
+  color: var(--mustard-text);
+}
+
+.rest-modal-body {
+  padding: 16px 18px 20px;
+}
+
+.rest-modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.rest-modal-menu {
+  margin: 4px 0 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.rest-modal-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.81rem;
+}
+
+.rest-modal-info-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.rest-modal-info-label {
+  flex-shrink: 0;
+  width: 82px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.rest-modal-krw {
+  font-style: normal;
+  color: var(--teal-dark);
+  font-weight: 800;
+}
+
+.rest-modal-tip-box {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--teal-soft);
+  border-left: 3px solid var(--teal);
+}
+
+.rest-modal-tip-box strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--teal-dark);
+  margin-bottom: 3px;
+}
+
+.rest-modal-tip-box p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.rest-modal-reviews {
+  margin-top: 14px;
+}
+
+.rest-modal-reviews-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rest-modal-reviews-head strong {
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.rest-modal-reviews-head span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.rest-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rest-review-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.rest-review-tag {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+.rest-review-tag.good {
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+}
+
+.rest-review-tag.warn {
+  background: var(--mustard-soft);
+  color: var(--mustard-text);
+}
+
+.rest-review-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.rest-modal-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+
+.rest-modal-map-cta {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.rest-modal-map-cta:hover {
+  opacity: 0.9;
+  text-decoration: none;
+}
+
 /* ============================================================
    Footer & Toast
    ============================================================ */
