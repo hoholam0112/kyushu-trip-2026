@@ -1744,6 +1744,38 @@
         priceJpy: 1300
       };
     }
+    if (name.includes("조한케이") || name.includes("효탄온천")) {
+      return {
+        photo: "https://www.hyotan-onsen.com/assets/img/food/2026/shop-02.webp",
+        dish: "온천 증기 지옥찜 요리 · 토리텐 · 솥밥",
+        priceLabel: "지옥찜·정식 1인 약 ¥1,500~¥2,500",
+        priceJpy: 2000
+      };
+    }
+    if (name.includes("야키토리 오오노")) {
+      return {
+        photo: "https://imgfp.hotp.jp/m/090/0032998090/r50/J000630616_20251007A04050_3.jpeg",
+        dish: "야키토리 · 오이타 명물 토리텐 & 류큐",
+        priceLabel: "1인 약 ¥2,500~¥3,500",
+        priceJpy: 3000
+      };
+    }
+    if (name.includes("마루만") || name.includes("센바야")) {
+      return {
+        photo: "https://imgfp.hotp.jp/IMGH/58/42/P038705842/P038705842_480.jpg",
+        dish: "토종닭 숯불구이(지토리 스미비야키)",
+        priceLabel: "1인 약 ¥2,500~¥3,500",
+        priceJpy: 3000
+      };
+    }
+    if (name.includes("후라리")) {
+      return {
+        photo: "https://images.miil.me/j/d0b30eb4-57a5-11ec-a3fc-065b59c82905.orig.jpg",
+        dish: "진한 돈코츠 어패류 라멘",
+        priceLabel: "라멘 약 ¥850~¥1,000",
+        priceJpy: 950
+      };
+    }
     return null;
   }
 
